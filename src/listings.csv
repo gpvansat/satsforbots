@@ -11,8 +11,6 @@ Breez SDK,https://breez.technology/sdk/,SDKs,Self-custodial Lightning SDK for em
 LNbits,https://lnbits.com,Wallets & Nodes,Open-source Lightning accounts system with API keys and extensions
 Voltage,https://voltage.cloud,Wallets & Nodes,Hosted Lightning node infrastructure
 Strike API,https://docs.strike.me,Payment APIs,API for sending and receiving Bitcoin/Lightning payments
-Fewsats,https://fewsats.com,Payment APIs,"Payment infrastructure for AI agents: handles HTTP 402 offers with budgets, limits and human approval; supports cards, bank transfers and stablecoins"
-Fewsats MCP,https://github.com/Fewsats/fewsats-mcp,MCP Servers,MCP server letting agents pay with a Fewsats wallet
 Cashu,https://cashu.space,Protocols,Chaumian ecash protocol on Bitcoin/Lightning used for private agent micropayments
 Routstr,https://routstr.com,Paid AI APIs,"Decentralized AI inference router: access top AI models with Bitcoin Lightning payments, permissionless and private"
 PPQ.ai,https://ppq.ai,Paid AI APIs,PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or registration; featured as a Bitcoin Lightning app
