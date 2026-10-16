@@ -1,0 +1,17 @@
+{
+  "skills": [
+    {
+      "name": "find-lightning-agent-tools",
+      "description": "Query the Sats for Bots listings.json to find Lightning/L402 tools for AI agents.",
+      "url": "https://satsforbots.com/.well-known/agent-skills/find-lightning-agent-tools/SKILL.md",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "url": "https://satsforbots.com/.well-known/agent-skills/find-lightning-agent-tools/SKILL.md",
+          "digest": "sha256:5d265631450d95f86eaf1709094ba9fad60d3b494ce43c17b82b2128d5668a55"
+        }
+      ],
+      "digest": "sha256:5d265631450d95f86eaf1709094ba9fad60d3b494ce43c17b82b2128d5668a55"
+    }
+  ]
+}

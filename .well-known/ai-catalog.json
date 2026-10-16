@@ -1,0 +1,36 @@
+{
+  "name": "Sats for Bots",
+  "description": "Curated directory of Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents that pay in Bitcoin.",
+  "url": "https://satsforbots.com/",
+  "contact": "hello@satsforbots.com",
+  "entries": [
+    {
+      "id": "directory-dataset",
+      "type": "dataset",
+      "name": "Sats for Bots listings",
+      "description": "Read-only JSON array of 18 hand-verified Lightning agent tools (name, url, category, description).",
+      "url": "https://satsforbots.com/listings.json",
+      "mediaType": "application/json",
+      "documentation": "https://satsforbots.com/about-data/",
+      "representativeQueries": [
+        "Which tools let an AI agent pay L402 APIs?",
+        "MCP servers that give an agent a Lightning wallet",
+        "Paid AI APIs I can pay per request with Lightning",
+        "How do I put my API behind Lightning payments?"
+      ]
+    },
+    {
+      "id": "llms-txt",
+      "type": "documentation",
+      "name": "llms.txt",
+      "description": "Plain-text site summary with links to markdown versions of every page.",
+      "url": "https://satsforbots.com/llms.txt",
+      "mediaType": "text/plain",
+      "representativeQueries": [
+        "What is Sats for Bots?",
+        "Explain L402 vs x402 vs NWC",
+        "Latest Bitcoin x AI agent launches"
+      ]
+    }
+  ]
+}

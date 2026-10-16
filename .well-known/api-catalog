@@ -1,0 +1,31 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://satsforbots.com/listings.json",
+      "item": [
+        {
+          "href": "https://satsforbots.com/listings.json",
+          "type": "application/json",
+          "title": "Sats for Bots directory dataset (read-only)"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://satsforbots.com/listings.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://satsforbots.com/about-data/",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://satsforbots.com/listings.json"
+        }
+      ]
+    }
+  ]
+}

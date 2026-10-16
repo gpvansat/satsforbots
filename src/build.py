@@ -10,6 +10,7 @@ cats=sorted({x['category'] for x in L})
 TODAY=datetime.date.today().isoformat()
 SITE='https://satsforbots.com/'
 PAGES=[]
+MDS=[]
 CSS="""*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1c1c1c;background:#fbfaf7}
 a{color:#c25a00}header{background:#111;color:#fff}header .w{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;padding:.8rem 1rem}
 header a{color:#ddd;text-decoration:none}header .logo{color:#f7931a;font-weight:800;font-size:1.2rem;margin-right:auto;display:flex;align-items:center;gap:.5rem}
@@ -27,14 +28,24 @@ def page(path,title,body,desc="Directory and weekly newsletter for AI agents tha
     depth=path.count('/'); pre='../'*depth
     url=SITE+path.replace('index.html','')
     PAGES.append(url)
+    mdp=('index' if path=='index.html' else path[:-len('/index.html')])+'.md'
     nav=''.join(f'<a href="{pre}{h}">{t}</a>' for h,t in [('directory/','Directory'),('learn/','Learn'),('launches/','Launch log'),('submit/','Submit'),('sponsor/','Sponsor'),('about/','About')])
     doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} · Sats for Bots</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Sats for Bots"><meta property="og:title" content="{E(title)} · Sats for Bots"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}og-image.png"><meta name="twitter:title" content="{E(title)} · Sats for Bots"><meta name="twitter:description" content="{E(desc)}"><link rel="stylesheet" href="{pre}style.css"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="icon" href="{pre}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{pre}apple-touch-icon.png"></head><body>
+<meta property="og:image" content="{SITE}og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}og-image.png"><meta name="twitter:title" content="{E(title)} · Sats for Bots"><meta name="twitter:description" content="{E(desc)}"><link rel="alternate" type="text/markdown" href="/{mdp}"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="stylesheet" href="{pre}style.css"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="icon" href="{pre}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{pre}apple-touch-icon.png"></head><body>
 <header><div class="w"><a class="logo" href="{pre}index.html"><img src="{pre}logo.svg" alt="" width="32" height="32">Sats for Bots</a>{nav}</div></header><main class="w">{body.replace('{pre}',pre)}</main>
 <footer><div class="w">Sats for Bots · tools for AI agents that pay in sats · <a href="{pre}newsletter/">Newsletter</a> · <a href="mailto:hello@satsforbots.com">hello@satsforbots.com</a> · Listings last verified {TODAY}</div></footer></body></html>"""
     f=os.path.join(OUT,path); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w').write(doc)
+    md=f'# {title}\n\n> {desc}\n\nCanonical: {url}\n\n'+html2md(body.replace('{pre}',SITE),url)
+    f=os.path.join(OUT,mdp); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w').write(md); MDS.append((title,SITE+mdp,desc))
+def html2md(h,base):
+    import urllib.parse
+    h=re.sub(r'<script.*?</script>','',h,flags=re.S); h=re.sub(r'<form.*?</form>','',h,flags=re.S); h=re.sub(r'<(select|style).*?</\1>','',h,flags=re.S)
+    h=re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>',lambda m:f'[{re.sub("<[^>]+>","",m.group(2))}]({urllib.parse.urljoin(base,m.group(1))})',h,flags=re.S)
+    for n in (1,2,3): h=re.sub(rf'<h{n}[^>]*>(.*?)</h{n}>',lambda m,n=n:'\n'+'#'*(n if n>1 else 2)+' '+m.group(1)+'\n',h,flags=re.S)
+    h=re.sub(r'<li>','\n- ',h); h=re.sub(r'</(p|div|tr|table|ul)>','\n',h); h=re.sub(r'<(td|th)[^>]*>',' | ',h); h=re.sub(r'<br>','\n',h)
+    h=html.unescape(re.sub(r'<[^>]+>','',h)); return re.sub(r'\n\s*\n+','\n\n',h).strip()+'\n'
 def card(x): return f'<div class="card"><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3><div>{E(x["description"])}</div></div>'
 SIGNUP='''<div class="box"><h2 style="margin-top:0">Get the weekly Sats for Bots brief</h2><p>New L402 tools, paid agent APIs and launches. One email a week.</p>
 <form action="https://buttondown.com/api/emails/embed-subscribe/gvansit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/gvansit','popupwindow')"><input type="email" name="email" id="bd-email" required placeholder="you@example.com" aria-label="Email"><input type="hidden" value="1" name="embed"> <button type="submit">Subscribe</button></form>
@@ -51,13 +62,14 @@ page('index.html','Tools for AI agents that pay in Bitcoin',f'''<section class="
 <h2>Categories</h2><p>{" ".join(f'<a class="tag" href="{{pre}}category/{slug(c)}/">{E(c)} ({sum(x["category"]==c for x in L)})</a>' for c in cats)}</p>
 <h2>New this week</h2><p>Lightning Labs' agent toolkit (7 skills + MCP server) is the anchor of our first launch log. <a href="{{pre}}launches/">See the launch log →</a></p>{SIGNUP}''')
 opts=''.join(f'<option>{E(c)}</option>' for c in cats)
-page('directory/index.html','Directory',desc='Search and filter Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents.',body=f'''<h1>Directory</h1><div class="filters"><input id="q" type="search" placeholder="Search tools…" aria-label="Search">
-<select id="c" aria-label="Category"><option value="">All categories</option>{opts}</select></div><p id="n"></p><div class="grid" id="g">{"".join(map(card,L))}</div>
+page('directory/index.html','Directory',desc='Search and filter Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents.',body=f'''<h1>Directory</h1><form class="filters" id="sf" toolname="search_tools" tooldescription="Search the Sats for Bots directory of Lightning/L402 tools for AI agents by keyword and optional category." onsubmit="event.preventDefault()"><input id="q" name="query" type="search" placeholder="Search tools…" aria-label="Search" toolparamdescription="Keyword to match against tool name, description and category, e.g. 'L402', 'wallet', 'MCP'.">
+<select id="c" name="category" aria-label="Category" toolparamdescription="Optional exact category name to filter by; empty for all."><option value="">All categories</option>{opts}</select></form><p id="n"></p><div class="grid" id="g">{"".join(map(card,L))}</div>
 <script>let D=[];const g=document.getElementById('g'),q=document.getElementById('q'),c=document.getElementById('c'),n=document.getElementById('n');
 const e=s=>s.replace(/[&<>"]/g,m=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[m]);
 function r(){{const t=q.value.toLowerCase(),k=c.value;const f=D.filter(x=>(!k||x.category==k)&&(x.name+' '+x.description+' '+x.category).toLowerCase().includes(t));
 n.textContent=f.length+' tools';g.innerHTML=f.map(x=>`<div class="card"><a class="tag" href="../category/${{x.cslug}}/">${{e(x.category)}}</a><h3><a href="../tool/${{x.slug}}/">${{e(x.name)}}</a></h3><div>${{e(x.description)}}</div></div>`).join('')}}
-fetch('../listings.json').then(r=>r.json()).then(d=>{{D=d;const p=new URLSearchParams(location.search);if(p.get('c'))c.value=p.get('c');r()}});q.oninput=r;c.onchange=r;</script>''')
+fetch('../listings.json').then(r=>r.json()).then(d=>{{D=d;const p=new URLSearchParams(location.search);if(p.get('c'))c.value=p.get('c');r()}});q.oninput=r;c.onchange=r;
+if(document.modelContext&&document.modelContext.registerTool){{document.modelContext.registerTool({{name:'search_tools',description:'Search the Sats for Bots directory of Lightning/L402 tools for AI agents.',inputSchema:{{type:'object',properties:{{query:{{type:'string',description:'Keyword'}},category:{{type:'string',description:'Optional category'}}}}}},async execute({{query='',category=''}}){{const d=D.length?D:await (await fetch('../listings.json')).json();const t=query.toLowerCase();return {{content:[{{type:'text',text:JSON.stringify(d.filter(x=>(!category||x.category==category)&&(x.name+' '+x.description+' '+x.category).toLowerCase().includes(t)).map(x=>({{name:x.name,url:x.url,category:x.category,description:x.description,page:'https://satsforbots.com/tool/'+x.slug+'/'}})))}}]}}}}}})}}</script>''')
 for ct in cats:
     xs=[x for x in L if x['category']==ct]
     page(f'category/{slug(ct)}/index.html',ct,desc=f'{ct}: Lightning tools for AI agents that pay in Bitcoin.',body=f'<h1>{E(ct)}</h1><p>{len(xs)} tools. <a href="{{pre}}directory/">All tools</a></p><div class="grid">{"".join(map(card,xs))}</div>')
@@ -85,7 +97,50 @@ page('sponsor/index.html','Sponsor','''<h1>Sponsor Sats for Bots</h1><p>Reach bu
 <p class="note">Pricing and audience numbers coming soon. Contact: <a href="mailto:hello@satsforbots.com?subject=Sponsorship">hello@satsforbots.com</a>.</p>''')
 page('about/index.html','About','''<h1>About</h1><p>Sats for Bots is an independent, curated directory of tools that let AI agents pay and get paid in Bitcoin over Lightning: L402, NWC, ecash and more. Every listing links to the project's own site and is re-checked regularly. Sponsored placements are always labeled.</p><p>Contact: <a href="mailto:hello@satsforbots.com">hello@satsforbots.com</a></p>''')
 page('newsletter/index.html','Newsletter','<h1>Newsletter</h1><p>One email a week: new tools, launches, and a hands-on build.</p>'+SIGNUP+'<h2>Archive</h2><p>Issue #1 coming soon.</p>')
+page('about-data/index.html','About the data',desc='How to use the Sats for Bots listings dataset (listings.json): fields, license and update cadence.',body=f"""<h1>About the data</h1><p>The full directory is published as a read-only JSON dataset at <a href="{SITE}listings.json">{SITE}listings.json</a>. It is a JSON array; each item has these fields:</p>
+<ul><li><code>name</code>: tool name</li><li><code>url</code>: official website or repo</li><li><code>category</code>: one of {', '.join(cats)}</li><li><code>description</code>: one-line summary</li><li><code>slug</code>: page id; the detail page is <code>{SITE}tool/&lt;slug&gt;/</code></li><li><code>cslug</code>: category page id</li></ul>
+<p>No authentication, no rate limits beyond GitHub Pages. Updated weekly; listings are Lightning-only and hand-verified. Free to use with attribution to satsforbots.com. Discovery: <a href="{SITE}.well-known/api-catalog">api-catalog</a>, <a href="{SITE}llms.txt">llms.txt</a>, <a href="{SITE}.well-known/agent-skills/index.json">agent skills</a>.</p>""")
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in PAGES)+'</urlset>\n')
-open(os.path.join(OUT,'robots.txt'),'w').write('User-agent: *\nAllow: /\nSitemap: '+SITE+'sitemap.xml\n')
+open(os.path.join(OUT,'robots.txt'),'w').write('User-agent: *\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\nSitemap: '+SITE+'sitemap.xml\n')
 open(os.path.join(OUT,'CNAME'),'w').write('satsforbots.com\n')
+open(os.path.join(OUT,'.nojekyll'),'w').write('')
+wk=os.path.join(OUT,'.well-known'); os.makedirs(os.path.join(wk,'agent-skills','find-lightning-agent-tools'),exist_ok=True)
+open(os.path.join(wk,'api-catalog'),'w').write(json.dumps({"linkset":[{"anchor":SITE+"listings.json","item":[{"href":SITE+"listings.json","type":"application/json","title":"Sats for Bots directory dataset (read-only)"}],"service-desc":[{"href":SITE+"listings.json","type":"application/json"}],"service-doc":[{"href":SITE+"about-data/","type":"text/html"}],"status":[{"href":SITE+"listings.json"}]}]},indent=2))
+open(os.path.join(wk,'ai-catalog.json'),'w').write(json.dumps({"name":"Sats for Bots","description":"Curated directory of Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents that pay in Bitcoin.","url":SITE,"contact":"hello@satsforbots.com","entries":[
+ {"id":"directory-dataset","type":"dataset","name":"Sats for Bots listings","description":f"Read-only JSON array of {len(L)} hand-verified Lightning agent tools (name, url, category, description).","url":SITE+"listings.json","mediaType":"application/json","documentation":SITE+"about-data/","representativeQueries":["Which tools let an AI agent pay L402 APIs?","MCP servers that give an agent a Lightning wallet","Paid AI APIs I can pay per request with Lightning","How do I put my API behind Lightning payments?"]},
+ {"id":"llms-txt","type":"documentation","name":"llms.txt","description":"Plain-text site summary with links to markdown versions of every page.","url":SITE+"llms.txt","mediaType":"text/plain","representativeQueries":["What is Sats for Bots?","Explain L402 vs x402 vs NWC","Latest Bitcoin x AI agent launches"]}]},indent=2))
+SK=f"""---
+name: find-lightning-agent-tools
+description: Find Lightning/L402 tools, wallets, MCP servers and paid APIs that let AI agents pay or get paid in Bitcoin, using the Sats for Bots directory.
+---
+# Find Lightning agent tools
+
+Use this skill when a user or agent needs a tool for Bitcoin Lightning payments by AI agents (L402 clients, paywalls, wallets, MCP servers, SDKs, paid AI APIs).
+
+## Data source
+GET {SITE}listings.json (no auth). Returns a JSON array of objects:
+`name`, `url`, `category`, `description`, `slug`, `cslug`.
+Categories: {', '.join(cats)}.
+
+## Steps
+1. Fetch the JSON once and cache it for the session.
+2. Filter case-insensitively: keyword match on name + description + category; optionally exact `category`.
+3. Return name, url, one-line description, and the detail page `{SITE}tool/<slug>/`.
+4. If nothing matches, suggest {SITE}directory/ or submitting via hello@satsforbots.com.
+
+## Example (shell)
+curl -s {SITE}listings.json | jq '[.[] | select((.name+" "+.description)|test("L402";"i")) | {{name,url,category}}]'
+
+Data is Lightning-only and hand-verified; always link to the tool's own url before use.
+"""
+skp=os.path.join(wk,'agent-skills','find-lightning-agent-tools','SKILL.md'); open(skp,'w').write(SK)
+import hashlib
+open(os.path.join(wk,'agent-skills','index.json'),'w').write(json.dumps({"skills":[{"name":"find-lightning-agent-tools","description":"Query the Sats for Bots listings.json to find Lightning/L402 tools for AI agents.","url":SITE+".well-known/agent-skills/find-lightning-agent-tools/SKILL.md","files":[{"path":"SKILL.md","url":SITE+".well-known/agent-skills/find-lightning-agent-tools/SKILL.md","digest":"sha256:"+hashlib.sha256(SK.encode()).hexdigest()}],"digest":"sha256:"+hashlib.sha256(SK.encode()).hexdigest()}]},indent=2))
+LT="# Sats for Bots\n\n> Curated directory and weekly newsletter of tools that let AI agents pay and get paid in Bitcoin over Lightning (L402, NWC, Cashu, MCP servers, paid APIs).\n\nAll listings are Lightning-only and hand-verified. Dataset: "+SITE+"listings.json (read-only JSON). Contact: hello@satsforbots.com\n\n## Key pages\n"
+order=lambda t:(0 if t[1].endswith(('index.md','directory.md','learn.md','about-data.md','launches.md')) else 1)
+LT+=''.join(f"- [{t}]({u}): {d}\n" for t,u,d in sorted(MDS,key=order) if '/tool/' not in u and '/category/' not in u)
+LT+="\n## Tools\n"+''.join(f"- [{t}]({u}): {d}\n" for t,u,d in MDS if '/tool/' in u)
+LT+="\n## Categories\n"+''.join(f"- [{t}]({u})\n" for t,u,d in MDS if '/category/' in u)
+LT+=f"\n## Machine-readable\n- [listings.json]({SITE}listings.json)\n- [API catalog]({SITE}.well-known/api-catalog)\n- [AI catalog]({SITE}.well-known/ai-catalog.json)\n- [Agent skills]({SITE}.well-known/agent-skills/index.json)\n"
+open(os.path.join(OUT,'llms.txt'),'w').write(LT)
 print('built',len(L),'listings ->',OUT)
