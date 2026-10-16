@@ -1,0 +1,21 @@
+name,url,category,description
+Lightning Agent Tools,https://github.com/lightninglabs/lightning-agent-tools,Frameworks & Skills,"Lightning Labs' 7 open-source agent skills + MCP server to run a node, pay L402 APIs and host paid endpoints"
+lnget,https://github.com/lightninglabs/lnget,Clients,L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402
+Aperture,https://github.com/lightninglabs/aperture,Seller Tools,L402 reverse proxy that gates any API behind Lightning payments
+L402 Protocol Spec,https://github.com/lightninglabs/L402,Protocols,Specification for HTTP 402 Lightning payment authentication with macaroons
+LangChainBitcoin,https://github.com/lightninglabs/LangChainBitcoin,Frameworks & Skills,LangChain tools letting agents hold sats and pay L402 APIs
+Alby MCP Server,https://github.com/getAlby/mcp,MCP Servers,MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
+Nostr Wallet Connect (NWC),https://nwc.dev,Protocols,Open protocol for apps and agents to control a remote Lightning wallet with scoped permissions
+Alby JS SDK,https://github.com/getAlby/js-sdk,SDKs,JavaScript SDK for NWC wallet payments from apps and agents
+Breez SDK,https://breez.technology/sdk/,SDKs,Self-custodial Lightning SDK for embedding payments in apps and agents
+LNbits,https://lnbits.com,Wallets & Nodes,Open-source Lightning accounts system with API keys and extensions
+Voltage,https://voltage.cloud,Wallets & Nodes,Hosted Lightning node infrastructure
+Strike API,https://docs.strike.me,Payment APIs,API for sending and receiving Bitcoin/Lightning payments
+Fewsats,https://fewsats.com,Payment APIs,"Payment infrastructure for AI agents: handles HTTP 402 offers with budgets, limits and human approval; supports cards, bank transfers and stablecoins"
+Fewsats MCP,https://github.com/Fewsats/fewsats-mcp,MCP Servers,MCP server letting agents pay with a Fewsats wallet
+Cashu,https://cashu.space,Protocols,Chaumian ecash protocol on Bitcoin/Lightning used for private agent micropayments
+Routstr,https://routstr.com,Paid AI APIs,"Decentralized AI inference router: access top AI models with Bitcoin Lightning payments, permissionless and private"
+PPQ.ai,https://ppq.ai,Paid AI APIs,PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or registration; featured as a Bitcoin Lightning app
+402 Index,https://402index.io,Directories,Index of paid L402/x402 API endpoints with health checks and MCP search
+Satring,https://satring.com,Directories,Curated directory of L402/x402 paid APIs for AI agents
+HAL Market,https://directory.halmarket.dev,Marketplaces,Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
