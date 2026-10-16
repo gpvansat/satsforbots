@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>Sats for Bots: Bolt Visor</title>
+<rect width="512" height="512" rx="112" fill="#111"/>
+<line x1="256" y1="58" x2="256" y2="112" stroke="#f7931a" stroke-width="18" stroke-linecap="round"/><circle cx="256" cy="52" r="20" fill="#f7931a"/>
+<rect x="96" y="112" width="320" height="300" rx="72" fill="none" stroke="#f7931a" stroke-width="26"/>
+<rect x="66" y="210" width="30" height="96" rx="12" fill="#f7931a"/><rect x="416" y="210" width="30" height="96" rx="12" fill="#f7931a"/>
+<path d="M286 150 L188 282 H250 L222 378 L330 232 H266 Z" fill="#f7931a"/>
+</svg>
