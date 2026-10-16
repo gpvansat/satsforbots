@@ -27,7 +27,7 @@ def page(path,title,body,desc="Directory and weekly newsletter for AI agents tha
     doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} · Sats for Bots</title><meta name="description" content="{E(desc)}"><link rel="stylesheet" href="{pre}style.css"></head><body>
 <header><div class="w"><a class="logo" href="{pre}index.html">⚡ Sats for Bots</a>{nav}</div></header><main class="w">{body.replace('{pre}',pre)}</main>
-<footer><div class="w">Sats for Bots · tools for AI agents that pay in sats · <a href="{pre}newsletter/">Newsletter</a> · Listings last verified {TODAY}</div></footer></body></html>"""
+<footer><div class="w">Sats for Bots · tools for AI agents that pay in sats · <a href="{pre}newsletter/">Newsletter</a> · <a href="mailto:hello@satsforbots.com">hello@satsforbots.com</a> · Listings last verified {TODAY}</div></footer></body></html>"""
     f=os.path.join(OUT,path); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w').write(doc)
 def card(x): return f'<div class="card"><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3><div>{E(x["description"])}</div></div>'
 SIGNUP='''<div class="box"><h2 style="margin-top:0">Get the weekly Sats for Bots brief</h2><p>New L402 tools, paid agent APIs and launches. One email a week.</p>
@@ -69,12 +69,12 @@ page('launches/index.html','Launch log','''<h1>Launch log</h1><p>Notable release
 <div class="card"><strong>Feb 11, 2026</strong>: Lightning Labs open-sources <a href="{pre}tool/lightning-agent-tools/">Lightning Agent Tools</a>: 7 composable skills, an MCP server, and <a href="{pre}tool/lnget/">lnget</a>. <a href="https://lightning.engineering/posts/2026-02-11-ln-agent-tools/">Announcement</a></div>
 <p class="note">Seed entry only. The log is updated each week alongside the newsletter.</p>''')
 page('submit/index.html','Submit a tool','''<h1>Submit a tool</h1><p>Built something agents can pay with sats? Tell us. Free listings are reviewed weekly. Featured placement is available.</p>
-<p class="note">Placeholder form: submissions are not sent anywhere yet.</p><form onsubmit="alert('Thanks! (Placeholder: not connected yet.)');return false">
-<label>Tool name<input required></label><label>URL<input type="url" required></label><label>Category<select>'''+opts+'''</select></label>
-<label>One-line description<textarea rows="3" required></textarea></label><label>Your email<input type="email" required></label><p><button>Submit</button></p></form>''')
+<p><a class="btn" href="mailto:hello@satsforbots.com?subject=Tool%20submission">Email your submission</a></p>
+<p>Send it to <a href="mailto:hello@satsforbots.com?subject=Tool%20submission">hello@satsforbots.com</a> with the subject "Tool submission" and include:</p>
+<ul><li>Tool name</li><li>URL</li><li>Category (e.g. '''+', '.join(cats)+''')</li><li>One-line description</li><li>Payment rails (Lightning/L402, NWC, Cashu…)</li></ul>''')
 page('sponsor/index.html','Sponsor','''<h1>Sponsor Sats for Bots</h1><p>Reach builders who are wiring Bitcoin payments into AI agents.</p>
 <div class="grid"><div class="card"><h3>Newsletter sponsor</h3><p>Top slot in the weekly email.</p></div><div class="card"><h3>Featured listing</h3><p>Pinned at the top of the directory and the matching category.</p></div><div class="card"><h3>Launch spotlight</h3><p>A highlighted entry in the launch log and on the home page.</p></div></div>
-<p class="note">Pricing and audience numbers coming soon. Contact: placeholder@satsforbots.com (placeholder).</p>''')
-page('about/index.html','About','''<h1>About</h1><p>Sats for Bots is an independent, curated directory of tools that let AI agents pay and get paid in Bitcoin over Lightning: L402, NWC, ecash and more. Every listing links to the project's own site and is re-checked regularly. Sponsored placements are always labeled.</p>''')
+<p class="note">Pricing and audience numbers coming soon. Contact: <a href="mailto:hello@satsforbots.com?subject=Sponsorship">hello@satsforbots.com</a>.</p>''')
+page('about/index.html','About','''<h1>About</h1><p>Sats for Bots is an independent, curated directory of tools that let AI agents pay and get paid in Bitcoin over Lightning: L402, NWC, ecash and more. Every listing links to the project's own site and is re-checked regularly. Sponsored placements are always labeled.</p><p>Contact: <a href="mailto:hello@satsforbots.com">hello@satsforbots.com</a></p>''')
 page('newsletter/index.html','Newsletter','<h1>Newsletter</h1><p>One email a week: new tools, launches, and a hands-on build.</p>'+SIGNUP+'<h2>Archive</h2><p>Issue #1 coming soon.</p>')
 print('built',len(L),'listings ->',OUT)
