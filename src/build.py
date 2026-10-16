@@ -8,6 +8,8 @@ L=list(csv.DictReader(open(os.path.join(ROOT,'listings.csv'))))
 for x in L: x['slug']=slug(x['name']); x['cslug']=slug(x['category'])
 cats=sorted({x['category'] for x in L})
 TODAY=datetime.date.today().isoformat()
+SITE='https://satsforbots.com/'
+PAGES=[]
 CSS="""*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1c1c1c;background:#fbfaf7}
 a{color:#c25a00}header{background:#111;color:#fff}header .w{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;padding:.8rem 1rem}
 header a{color:#ddd;text-decoration:none}header .logo{color:#f7931a;font-weight:800;font-size:1.2rem;margin-right:auto}
@@ -23,9 +25,13 @@ form input,form textarea,form select{width:100%;padding:.6rem;border:1px solid #
 table{border-collapse:collapse;width:100%}td,th{border:1px solid #e7e3da;padding:.5rem;text-align:left;vertical-align:top}"""
 def page(path,title,body,desc="Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning."):
     depth=path.count('/'); pre='../'*depth
+    url=SITE+path.replace('index.html','')
+    PAGES.append(url)
     nav=''.join(f'<a href="{pre}{h}">{t}</a>' for h,t in [('directory/','Directory'),('learn/','Learn'),('launches/','Launch log'),('submit/','Submit'),('sponsor/','Sponsor'),('about/','About')])
     doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)} · Sats for Bots</title><meta name="description" content="{E(desc)}"><link rel="stylesheet" href="{pre}style.css"></head><body>
+<title>{E(title)} · Sats for Bots</title><meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Sats for Bots"><meta property="og:title" content="{E(title)} · Sats for Bots"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(title)} · Sats for Bots"><meta name="twitter:description" content="{E(desc)}"><link rel="stylesheet" href="{pre}style.css"></head><body>
 <header><div class="w"><a class="logo" href="{pre}index.html">⚡ Sats for Bots</a>{nav}</div></header><main class="w">{body.replace('{pre}',pre)}</main>
 <footer><div class="w">Sats for Bots · tools for AI agents that pay in sats · <a href="{pre}newsletter/">Newsletter</a> · <a href="mailto:hello@satsforbots.com">hello@satsforbots.com</a> · Listings last verified {TODAY}</div></footer></body></html>"""
     f=os.path.join(OUT,path); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w').write(doc)
@@ -43,7 +49,7 @@ page('index.html','Tools for AI agents that pay in Bitcoin',f'''<section class="
 <h2>Categories</h2><p>{" ".join(f'<a class="tag" href="{{pre}}category/{slug(c)}/">{E(c)} ({sum(x["category"]==c for x in L)})</a>' for c in cats)}</p>
 <h2>New this week</h2><p>Lightning Labs' agent toolkit (7 skills + MCP server) is the anchor of our first launch log. <a href="{{pre}}launches/">See the launch log →</a></p>{SIGNUP}''')
 opts=''.join(f'<option>{E(c)}</option>' for c in cats)
-page('directory/index.html','Directory',f'''<h1>Directory</h1><div class="filters"><input id="q" type="search" placeholder="Search tools…" aria-label="Search">
+page('directory/index.html','Directory',desc='Search and filter Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents.',body=f'''<h1>Directory</h1><div class="filters"><input id="q" type="search" placeholder="Search tools…" aria-label="Search">
 <select id="c" aria-label="Category"><option value="">All categories</option>{opts}</select></div><p id="n"></p><div class="grid" id="g">{"".join(map(card,L))}</div>
 <script>let D=[];const g=document.getElementById('g'),q=document.getElementById('q'),c=document.getElementById('c'),n=document.getElementById('n');
 const e=s=>s.replace(/[&<>"]/g,m=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[m]);
@@ -52,14 +58,14 @@ n.textContent=f.length+' tools';g.innerHTML=f.map(x=>`<div class="card"><a class
 fetch('../listings.json').then(r=>r.json()).then(d=>{{D=d;const p=new URLSearchParams(location.search);if(p.get('c'))c.value=p.get('c');r()}});q.oninput=r;c.onchange=r;</script>''')
 for ct in cats:
     xs=[x for x in L if x['category']==ct]
-    page(f'category/{slug(ct)}/index.html',ct,f'<h1>{E(ct)}</h1><p>{len(xs)} tools. <a href="{{pre}}directory/">All tools</a></p><div class="grid">{"".join(map(card,xs))}</div>')
+    page(f'category/{slug(ct)}/index.html',ct,desc=f'{ct}: Lightning tools for AI agents that pay in Bitcoin.',body=f'<h1>{E(ct)}</h1><p>{len(xs)} tools. <a href="{{pre}}directory/">All tools</a></p><div class="grid">{"".join(map(card,xs))}</div>')
 for x in L:
     rel=[y for y in L if y['category']==x['category'] and y is not x]
     page(f'tool/{x["slug"]}/index.html',x['name'],f'''<p><a href="{{pre}}directory/">← Directory</a></p><h1>{E(x["name"])}</h1><p><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a></p>
 <p style="font-size:1.15rem">{E(x["description"])}</p><p><a class="btn" href="{E(x["url"])}" rel="noopener" target="_blank">Visit {E(x["name"])} ↗</a></p>
 <table><tr><th>Website</th><td><a href="{E(x["url"])}">{E(x["url"])}</a></td></tr><tr><th>Category</th><td>{E(x["category"])}</td></tr><tr><th>Last verified</th><td>{TODAY}</td></tr></table>
 {"<h2>Related</h2><div class='grid'>"+"".join(map(card,rel))+"</div>" if rel else ""}''',x['description'])
-page('learn/index.html','Learn',''''<h1>Learn</h1>
+page('learn/index.html','Learn',desc='Plain-English explainers: L402, Nostr Wallet Connect, Cashu, and L402 vs x402 vs MPP.',body=''''<h1>Learn</h1>
 <h2 id="l402">What is L402?</h2><p>L402 revives HTTP status 402 "Payment Required". A server answers a request with a 402, a Lightning invoice and a macaroon (a scoped token). The agent pays the invoice, then retries with the macaroon plus the payment preimage as proof. No accounts or API keys. Spec: <a href="https://github.com/lightninglabs/L402">lightninglabs/L402</a>.</p>
 <h2 id="nwc">What is Nostr Wallet Connect?</h2><p>NWC lets an app or agent control a remote Lightning wallet over Nostr relays, with permissions and budgets the owner sets. It is a common way to give an agent a spending wallet. See <a href="https://nwc.dev">nwc.dev</a>.</p>
 <h2 id="cashu">What is Cashu?</h2><p>Cashu is a Chaumian ecash protocol backed by Bitcoin via Lightning mints. Tokens are bearer and private, which suits tiny per-request payments. See <a href="https://cashu.space">cashu.space</a>.</p>
@@ -77,4 +83,7 @@ page('sponsor/index.html','Sponsor','''<h1>Sponsor Sats for Bots</h1><p>Reach bu
 <p class="note">Pricing and audience numbers coming soon. Contact: <a href="mailto:hello@satsforbots.com?subject=Sponsorship">hello@satsforbots.com</a>.</p>''')
 page('about/index.html','About','''<h1>About</h1><p>Sats for Bots is an independent, curated directory of tools that let AI agents pay and get paid in Bitcoin over Lightning: L402, NWC, ecash and more. Every listing links to the project's own site and is re-checked regularly. Sponsored placements are always labeled.</p><p>Contact: <a href="mailto:hello@satsforbots.com">hello@satsforbots.com</a></p>''')
 page('newsletter/index.html','Newsletter','<h1>Newsletter</h1><p>One email a week: new tools, launches, and a hands-on build.</p>'+SIGNUP+'<h2>Archive</h2><p>Issue #1 coming soon.</p>')
+open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in PAGES)+'</urlset>\n')
+open(os.path.join(OUT,'robots.txt'),'w').write('User-agent: *\nAllow: /\nSitemap: '+SITE+'sitemap.xml\n')
+open(os.path.join(OUT,'CNAME'),'w').write('satsforbots.com\n')
 print('built',len(L),'listings ->',OUT)
