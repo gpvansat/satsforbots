@@ -31,8 +31,8 @@ def page(path,title,body,desc="Directory and weekly newsletter for AI agents tha
     f=os.path.join(OUT,path); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w').write(doc)
 def card(x): return f'<div class="card"><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3><div>{E(x["description"])}</div></div>'
 SIGNUP='''<div class="box"><h2 style="margin-top:0">Get the weekly Sats for Bots brief</h2><p>New L402 tools, paid agent APIs and launches. One email a week.</p>
-<form onsubmit="alert('Newsletter signup coming soon (placeholder).');return false"><input type="email" required placeholder="you@example.com" aria-label="Email"> <button>Subscribe</button></form>
-<small>Placeholder: not connected to a newsletter provider yet.</small></div>'''
+<form action="https://buttondown.com/api/emails/embed-subscribe/gvansit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/gvansit','popupwindow')"><input type="email" name="email" id="bd-email" required placeholder="you@example.com" aria-label="Email"><input type="hidden" value="1" name="embed"> <button type="submit">Subscribe</button></form>
+<small>Free. Unsubscribe anytime. Powered by Buttondown.</small></div>'''
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT); open(os.path.join(OUT,'style.css'),'w').write(CSS)
 open(os.path.join(OUT,'listings.json'),'w').write(json.dumps(L))
