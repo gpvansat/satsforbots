@@ -97,3 +97,7 @@ Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 AP
 [SDKs](https://satsforbots.com/category/sdks/)
 ### [agent-bitcoin](https://satsforbots.com/tool/agent-bitcoin/)
 Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your own LND, with an L402 client and Nostr coordination
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Spark MCP](https://satsforbots.com/tool/spark-mcp/)
+Official MCP server for Spark wallets: agents create and pay Lightning invoices. Spark is a separate Bitcoin layer that connects to Lightning; keys stay local, but transfers rely on Spark operators

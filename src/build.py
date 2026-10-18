@@ -8,6 +8,7 @@ L=list(csv.DictReader(open(os.path.join(ROOT,'listings.csv'))))
 for x in L: x['slug']=slug(x['name']); x['cslug']=slug(x['category'])
 cats=sorted({x['category'] for x in L})
 TODAY=datetime.date.today().isoformat()
+NOTES={'spark-mcp':'Not a Lightning node. Spark connects to Lightning, so agents can pay and receive normal Lightning invoices, but funds move on Spark, run by a group of operators led by Lightspark. No L402 tool built in yet. Defaults to a test network, so set mainnet explicitly.'}
 SITE='https://satsforbots.com/'
 PAGES=[]
 MDS=[]
@@ -76,7 +77,7 @@ for ct in cats:
 for x in L:
     rel=[y for y in L if y['category']==x['category'] and y is not x]
     page(f'tool/{x["slug"]}/index.html',x['name'],f'''<p><a href="{{pre}}directory/">← Directory</a></p><h1>{E(x["name"])}</h1><p><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a></p>
-<p style="font-size:1.15rem">{E(x["description"])}</p><p><a class="btn" href="{E(x["url"])}" rel="noopener" target="_blank">Visit {E(x["name"])} ↗</a></p>
+<p style="font-size:1.15rem">{E(x["description"])}</p>{('<p class="note"><strong>Note:</strong> '+E(NOTES[x["slug"]])+'</p>') if x["slug"] in NOTES else ""}<p><a class="btn" href="{E(x["url"])}" rel="noopener" target="_blank">Visit {E(x["name"])} ↗</a></p>
 <table><tr><th>Website</th><td><a href="{E(x["url"])}">{E(x["url"])}</a></td></tr><tr><th>Category</th><td>{E(x["category"])}</td></tr><tr><th>Last verified</th><td>{TODAY}</td></tr></table>
 {"<h2>Related</h2><div class='grid'>"+"".join(map(card,rel))+"</div>" if rel else ""}''',x['description'])
 page('learn/index.html','Learn',desc='Plain-English explainers: L402, Nostr Wallet Connect, Cashu, and L402 vs x402 vs MPP.',body=''''<h1>Learn</h1>

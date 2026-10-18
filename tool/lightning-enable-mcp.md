@@ -24,3 +24,7 @@ MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)
 Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Spark MCP](https://satsforbots.com/tool/spark-mcp/)
+Official MCP server for Spark wallets: agents create and pay Lightning invoices. Spark is a separate Bitcoin layer that connects to Lightning; keys stay local, but transfers rely on Spark operators
