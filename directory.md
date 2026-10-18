@@ -81,3 +81,15 @@ Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [SaturnZap](https://satsforbots.com/tool/saturnzap/)
 Open-source, non-custodial Lightning wallet for autonomous agents: runs its own node, pays L402 APIs via CLI or a 25-tool MCP server
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/)
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets and paid seller tools
+
+[SDKs](https://satsforbots.com/category/sdks/)
+### [L402sdk](https://satsforbots.com/tool/l402sdk/)
+Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and LangChain bindings and spend budgets
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)
+Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets

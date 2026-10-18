@@ -1,0 +1,26 @@
+# L402sdk
+
+> Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and LangChain bindings and spend budgets
+
+Canonical: https://satsforbots.com/tool/l402sdk/
+
+[← Directory](https://satsforbots.com/directory/)
+
+## L402sdk
+[SDKs](https://satsforbots.com/category/sdks/)
+
+Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and LangChain bindings and spend budgets
+[Visit L402sdk ↗](https://github.com/lightninglabs/L402sdk)
+
+ | Website | [https://github.com/lightninglabs/L402sdk](https://github.com/lightninglabs/L402sdk)
+ | Category | SDKs
+ | Last verified | 2026-10-18
+
+## Related
+[SDKs](https://satsforbots.com/category/sdks/)
+### [Alby JS SDK](https://satsforbots.com/tool/alby-js-sdk/)
+JavaScript SDK for NWC wallet payments from apps and agents
+
+[SDKs](https://satsforbots.com/category/sdks/)
+### [Breez SDK](https://satsforbots.com/tool/breez-sdk/)
+Self-custodial Lightning SDK for embedding payments in apps and agents

@@ -1,0 +1,26 @@
+# Lightning Enable MCP
+
+> Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets and paid seller tools
+
+Canonical: https://satsforbots.com/tool/lightning-enable-mcp/
+
+[← Directory](https://satsforbots.com/directory/)
+
+## Lightning Enable MCP
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets and paid seller tools
+[Visit Lightning Enable MCP ↗](https://docs.lightningenable.com)
+
+ | Website | [https://docs.lightningenable.com](https://docs.lightningenable.com)
+ | Category | MCP Servers
+ | Last verified | 2026-10-18
+
+## Related
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/)
+MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)
+Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets
