@@ -57,7 +57,7 @@ open(os.path.join(OUT,'style.css'),'w').write(CSS)
 open(os.path.join(OUT,'listings.json'),'w').write(json.dumps(L))
 feat=[x for x in L if x['name'] in ('Lightning Agent Tools','lnget','Alby MCP Server','Routstr','402 Index','Aperture')]
 page('index.html','Tools for AI agents that pay in Bitcoin',f'''<section class="hero"><h1>Tools for AI agents that pay in Bitcoin</h1>
-<p>A curated directory of {len(L)} Lightning/L402 frameworks, wallets, MCP servers and paid APIs, plus a weekly newsletter.</p>
+<p>A curated directory of Lightning/L402 frameworks, wallets, MCP servers and paid APIs, plus a weekly newsletter.</p>
 <a class="btn" href="{{pre}}directory/">Browse the directory</a></section><h2>Featured</h2><div class="grid">{"".join(map(card,feat))}</div>
 <h2>Categories</h2><p>{" ".join(f'<a class="tag" href="{{pre}}category/{slug(c)}/">{E(c)} ({sum(x["category"]==c for x in L)})</a>' for c in cats)}</p>
 <h2>New this week</h2><p>Lightning Labs' agent toolkit (7 skills + MCP server) is the anchor of our first launch log. <a href="{{pre}}launches/">See the launch log →</a></p>{SIGNUP}''')

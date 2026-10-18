@@ -6,7 +6,7 @@ Canonical: https://satsforbots.com/
 
 ## Tools for AI agents that pay in Bitcoin
 
-A curated directory of 18 Lightning/L402 frameworks, wallets, MCP servers and paid APIs, plus a weekly newsletter.
+A curated directory of Lightning/L402 frameworks, wallets, MCP servers and paid APIs, plus a weekly newsletter.
 
 [Browse the directory](https://satsforbots.com/directory/)
 ## Featured
