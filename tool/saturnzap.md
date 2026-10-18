@@ -1,0 +1,26 @@
+# SaturnZap
+
+> Open-source, non-custodial Lightning wallet for autonomous agents: runs its own node, pays L402 APIs via CLI or a 25-tool MCP server
+
+Canonical: https://satsforbots.com/tool/saturnzap/
+
+[← Directory](https://satsforbots.com/directory/)
+
+## SaturnZap
+[Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
+
+Open-source, non-custodial Lightning wallet for autonomous agents: runs its own node, pays L402 APIs via CLI or a 25-tool MCP server
+[Visit SaturnZap ↗](https://github.com/lqwdtech/SaturnZap)
+
+ | Website | [https://github.com/lqwdtech/SaturnZap](https://github.com/lqwdtech/SaturnZap)
+ | Category | Wallets & Nodes
+ | Last verified | 2026-10-18
+
+## Related
+[Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
+### [LNbits](https://satsforbots.com/tool/lnbits/)
+Open-source Lightning accounts system with API keys and extensions
+
+[Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
+### [Voltage](https://satsforbots.com/tool/voltage/)
+Hosted Lightning node infrastructure

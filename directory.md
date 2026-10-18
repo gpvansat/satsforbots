@@ -77,3 +77,7 @@ Curated directory of L402/x402 paid APIs for AI agents
 [Marketplaces](https://satsforbots.com/category/marketplaces/)
 ### [HAL Market](https://satsforbots.com/tool/hal-market/)
 Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
+
+[Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
+### [SaturnZap](https://satsforbots.com/tool/saturnzap/)
+Open-source, non-custodial Lightning wallet for autonomous agents: runs its own node, pays L402 APIs via CLI or a 25-tool MCP server

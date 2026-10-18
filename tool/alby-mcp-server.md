@@ -14,4 +14,4 @@ MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
 
  | Website | [https://github.com/getAlby/mcp](https://github.com/getAlby/mcp)
  | Category | MCP Servers
- | Last verified | 2026-10-16
+ | Last verified | 2026-10-18

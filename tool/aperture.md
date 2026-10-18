@@ -14,4 +14,4 @@ L402 reverse proxy that gates any API behind Lightning payments
 
  | Website | [https://github.com/lightninglabs/aperture](https://github.com/lightninglabs/aperture)
  | Category | Seller Tools
- | Last verified | 2026-10-16
+ | Last verified | 2026-10-18

@@ -14,9 +14,13 @@ Open-source Lightning accounts system with API keys and extensions
 
  | Website | [https://lnbits.com](https://lnbits.com)
  | Category | Wallets & Nodes
- | Last verified | 2026-10-16
+ | Last verified | 2026-10-18
 
 ## Related
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [Voltage](https://satsforbots.com/tool/voltage/)
 Hosted Lightning node infrastructure
+
+[Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
+### [SaturnZap](https://satsforbots.com/tool/saturnzap/)
+Open-source, non-custodial Lightning wallet for autonomous agents: runs its own node, pays L402 APIs via CLI or a 25-tool MCP server

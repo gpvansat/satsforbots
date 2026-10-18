@@ -34,6 +34,7 @@ All listings are Lightning-only and hand-verified. Dataset: https://satsforbots.
 - [402 Index](https://satsforbots.com/tool/402-index.md): Index of paid L402/x402 API endpoints with health checks and MCP search
 - [Satring](https://satsforbots.com/tool/satring.md): Curated directory of L402/x402 paid APIs for AI agents
 - [HAL Market](https://satsforbots.com/tool/hal-market.md): Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
+- [SaturnZap](https://satsforbots.com/tool/saturnzap.md): Open-source, non-custodial Lightning wallet for autonomous agents: runs its own node, pays L402 APIs via CLI or a 25-tool MCP server
 
 ## Categories
 - [Clients](https://satsforbots.com/category/clients.md)

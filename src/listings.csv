@@ -17,3 +17,4 @@ PPQ.ai,https://ppq.ai,Paid AI APIs,PayPerQ: pay-per-prompt access to hundreds of
 402 Index,https://402index.io,Directories,Index of paid L402/x402 API endpoints with health checks and MCP search
 Satring,https://satring.com,Directories,Curated directory of L402/x402 paid APIs for AI agents
 HAL Market,https://directory.halmarket.dev,Marketplaces,Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
+SaturnZap,https://github.com/lqwdtech/SaturnZap,Wallets & Nodes,"Open-source, non-custodial Lightning wallet for autonomous agents: runs its own node, pays L402 APIs via CLI or a 25-tool MCP server"

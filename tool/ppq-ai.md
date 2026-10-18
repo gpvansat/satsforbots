@@ -14,7 +14,7 @@ PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or 
 
  | Website | [https://ppq.ai](https://ppq.ai)
  | Category | Paid AI APIs
- | Last verified | 2026-10-16
+ | Last verified | 2026-10-18
 
 ## Related
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)

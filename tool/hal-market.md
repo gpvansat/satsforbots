@@ -14,4 +14,4 @@ Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
 
  | Website | [https://directory.halmarket.dev](https://directory.halmarket.dev)
  | Category | Marketplaces
- | Last verified | 2026-10-16
+ | Last verified | 2026-10-18
