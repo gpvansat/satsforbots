@@ -93,3 +93,7 @@ Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)
 Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets
+
+[SDKs](https://satsforbots.com/category/sdks/)
+### [agent-bitcoin](https://satsforbots.com/tool/agent-bitcoin/)
+Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your own LND, with an L402 client and Nostr coordination

@@ -24,3 +24,7 @@ JavaScript SDK for NWC wallet payments from apps and agents
 [SDKs](https://satsforbots.com/category/sdks/)
 ### [Breez SDK](https://satsforbots.com/tool/breez-sdk/)
 Self-custodial Lightning SDK for embedding payments in apps and agents
+
+[SDKs](https://satsforbots.com/category/sdks/)
+### [agent-bitcoin](https://satsforbots.com/tool/agent-bitcoin/)
+Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your own LND, with an L402 client and Nostr coordination
