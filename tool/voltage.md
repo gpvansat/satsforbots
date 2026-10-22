@@ -10,6 +10,7 @@ Canonical: https://satsforbots.com/tool/voltage/
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 
 Hosted Lightning node infrastructure
+Note: Agent Skill Pack: Voltage now ships a voltage-api skill for Claude Code, Codex, Cursor, Gemini CLI, Hermes and OpenCode (npx skills add voltagecloud/agent-skills --global --yes). It covers wallets, Lightning invoices, payments, USD quotes, webhooks, balances and hosted checkout; test examples run on Mutinynet. Docs: https://docs.voltage.cloud/agent-skills
 [Visit Voltage ↗](https://voltage.cloud)
 
  | Website | [https://voltage.cloud](https://voltage.cloud)
