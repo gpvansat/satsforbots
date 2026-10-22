@@ -5,7 +5,7 @@
 Canonical: https://satsforbots.com/category/mcp-servers/
 
 ## MCP Servers
-4 tools. [All tools](https://satsforbots.com/directory/)
+5 tools. [All tools](https://satsforbots.com/directory/)
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/)
 MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
@@ -21,3 +21,7 @@ Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 AP
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Spark MCP](https://satsforbots.com/tool/spark-mcp/)
 Official MCP server for Spark wallets: agents create and pay Lightning invoices. Spark is a separate Bitcoin layer that connects to Lightning; keys stay local, but transfers rely on Spark operators
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [402-mcp](https://satsforbots.com/tool/402-mcp/)
+MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated endpoints over NWC within spend limits you set

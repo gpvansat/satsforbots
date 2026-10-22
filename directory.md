@@ -101,3 +101,7 @@ Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Spark MCP](https://satsforbots.com/tool/spark-mcp/)
 Official MCP server for Spark wallets: agents create and pay Lightning invoices. Spark is a separate Bitcoin layer that connects to Lightning; keys stay local, but transfers rely on Spark operators
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [402-mcp](https://satsforbots.com/tool/402-mcp/)
+MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated endpoints over NWC within spend limits you set

@@ -14,7 +14,7 @@ Chaumian ecash protocol on Bitcoin/Lightning used for private agent micropayment
 
  | Website | [https://cashu.space](https://cashu.space)
  | Category | Protocols
- | Last verified | 2026-10-18
+ | Last verified | 2026-10-22
 
 ## Related
 [Protocols](https://satsforbots.com/category/protocols/)

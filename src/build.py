@@ -9,7 +9,7 @@ for x in L: x['slug']=slug(x['name']); x['cslug']=slug(x['category'])
 cats=sorted({x['category'] for x in L})
 TODAY=datetime.date.today().isoformat()
 NOTE_LINKS={'voltage':'https://docs.voltage.cloud/agent-skills'}
-NOTES={'voltage':'Agent Skill Pack: Voltage now ships a voltage-api skill for Claude Code, Codex, Cursor, Gemini CLI, Hermes and OpenCode (npx skills add voltagecloud/agent-skills --global --yes). It covers wallets, Lightning invoices, payments, USD quotes, webhooks, balances and hosted checkout; test examples run on Mutinynet.','spark-mcp':'Not a Lightning node. Spark connects to Lightning, so agents can pay and receive normal Lightning invoices, but funds move on Spark, run by a group of operators led by Lightspark. No L402 tool built in yet. Defaults to a test network, so set mainnet explicitly.'}
+NOTES={'402-mcp':'Listed for its Lightning (L402 over NWC) and Cashu payments. It also has experimental x402 support, which Sats for Bots does not cover.','voltage':'Agent Skill Pack: Voltage now ships a voltage-api skill for Claude Code, Codex, Cursor, Gemini CLI, Hermes and OpenCode (npx skills add voltagecloud/agent-skills --global --yes). It covers wallets, Lightning invoices, payments, USD quotes, webhooks, balances and hosted checkout; test examples run on Mutinynet.','spark-mcp':'Not a Lightning node. Spark connects to Lightning, so agents can pay and receive normal Lightning invoices, but funds move on Spark, run by a group of operators led by Lightspark. No L402 tool built in yet. Defaults to a test network, so set mainnet explicitly.'}
 SITE='https://satsforbots.com/'
 PAGES=[]
 MDS=[]

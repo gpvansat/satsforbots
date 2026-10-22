@@ -14,7 +14,7 @@ Open-source Lightning accounts system with API keys and extensions
 
  | Website | [https://lnbits.com](https://lnbits.com)
  | Category | Wallets & Nodes
- | Last verified | 2026-10-18
+ | Last verified | 2026-10-22
 
 ## Related
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
