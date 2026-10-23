@@ -10,8 +10,8 @@ Canonical: https://satsforbots.com/tool/hal-market/
 [Marketplaces](https://satsforbots.com/category/marketplaces/)
 
 Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
-[Visit HAL Market ↗](https://directory.halmarket.dev)
+[Visit HAL Market ↗](https://halmarket.dev)
 
- | Website | [https://directory.halmarket.dev](https://directory.halmarket.dev)
+ | Website | [https://halmarket.dev](https://halmarket.dev)
  | Category | Marketplaces
- | Last verified | 2026-10-18
+ | Last verified | 2026-10-22
