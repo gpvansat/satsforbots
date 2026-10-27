@@ -24,3 +24,7 @@ Open-source Lightning accounts system with API keys and extensions
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [Voltage](https://satsforbots.com/tool/voltage/)
 Hosted Lightning node infrastructure
+
+[Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
+### [Wavelength](https://satsforbots.com/tool/wavelength/)
+Lightning Labs' self-custodial wallet toolkit for apps and agents: no node or channels to run, per-request L402 payments, MCP tools via wavecli mcp serve and receive-only keys

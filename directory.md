@@ -105,3 +105,7 @@ Official MCP server for Spark wallets: agents create and pay Lightning invoices.
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [402-mcp](https://satsforbots.com/tool/402-mcp/)
 MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated endpoints over NWC within spend limits you set
+
+[Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
+### [Wavelength](https://satsforbots.com/tool/wavelength/)
+Lightning Labs' self-custodial wallet toolkit for apps and agents: no node or channels to run, per-request L402 payments, MCP tools via wavecli mcp serve and receive-only keys

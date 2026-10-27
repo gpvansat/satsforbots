@@ -24,3 +24,7 @@ Hosted Lightning node infrastructure
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [SaturnZap](https://satsforbots.com/tool/saturnzap/)
 Open-source, non-custodial Lightning wallet for autonomous agents: runs its own node, pays L402 APIs via CLI or a 25-tool MCP server
+
+[Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
+### [Wavelength](https://satsforbots.com/tool/wavelength/)
+Lightning Labs' self-custodial wallet toolkit for apps and agents: no node or channels to run, per-request L402 payments, MCP tools via wavecli mcp serve and receive-only keys

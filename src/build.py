@@ -7,9 +7,9 @@ def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 L=list(csv.DictReader(open(os.path.join(ROOT,'listings.csv'))))
 for x in L: x['slug']=slug(x['name']); x['cslug']=slug(x['category'])
 cats=sorted({x['category'] for x in L})
-TODAY=datetime.date.today().isoformat()
-NOTE_LINKS={'voltage':'https://docs.voltage.cloud/agent-skills'}
-NOTES={'402-mcp':'Listed for its Lightning (L402 over NWC) and Cashu payments. It also has experimental x402 support, which Sats for Bots does not cover.','voltage':'Agent Skill Pack: Voltage now ships a voltage-api skill for Claude Code, Codex, Cursor, Gemini CLI, Hermes and OpenCode (npx skills add voltagecloud/agent-skills --global --yes). It covers wallets, Lightning invoices, payments, USD quotes, webhooks, balances and hosted checkout; test examples run on Mutinynet.','spark-mcp':'Not a Lightning node. Spark connects to Lightning, so agents can pay and receive normal Lightning invoices, but funds move on Spark, run by a group of operators led by Lightspark. No L402 tool built in yet. Defaults to a test network, so set mainnet explicitly.'}
+TODAY=os.environ.get('BUILD_DATE') or datetime.date.today().isoformat()
+NOTE_LINKS={'wavelength':'https://lightning.engineering/posts/2026-10-23-wavelength-mainnet-launch/','voltage':'https://docs.voltage.cloud/agent-skills'}
+NOTES={'wavelength':'Alpha on mainnet (launched Oct 23, 2026). For now each account holds up to 300,000 sats, and Lightning sends and receives carry a 0.25% service fee plus routing fees. Funds sit on an Ark-like layer with a self-serve exit to the Bitcoin blockchain.','402-mcp':'Listed for its Lightning (L402 over NWC) and Cashu payments. It also has experimental x402 support, which Sats for Bots does not cover.','voltage':'Agent Skill Pack: Voltage now ships a voltage-api skill for Claude Code, Codex, Cursor, Gemini CLI, Hermes and OpenCode (npx skills add voltagecloud/agent-skills --global --yes). It covers wallets, Lightning invoices, payments, USD quotes, webhooks, balances and hosted checkout; test examples run on Mutinynet.','spark-mcp':'Not a Lightning node. Spark connects to Lightning, so agents can pay and receive normal Lightning invoices, but funds move on Spark, run by a group of operators led by Lightspark. No L402 tool built in yet. Defaults to a test network, so set mainnet explicitly.'}
 SITE='https://satsforbots.com/'
 PAGES=[]
 MDS=[]
