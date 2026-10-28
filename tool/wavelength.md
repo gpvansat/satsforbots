@@ -15,7 +15,7 @@ Note: Alpha on mainnet (launched Oct 23, 2026). For now each account holds up to
 
  | Website | [https://github.com/lightninglabs/wavelength](https://github.com/lightninglabs/wavelength)
  | Category | Wallets & Nodes
- | Last verified | 2026-10-27
+ | Last verified | 2026-10-22
 
 ## Related
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
@@ -29,3 +29,7 @@ Hosted Lightning node infrastructure
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [SaturnZap](https://satsforbots.com/tool/saturnzap/)
 Open-source, non-custodial Lightning wallet for autonomous agents: runs its own node, pays L402 APIs via CLI or a 25-tool MCP server
+
+[Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
+### [Bark](https://satsforbots.com/tool/bark/)
+Second's self-custodial Ark wallet for apps and agents: the barkd daemon exposes a local REST API (TypeScript, Python and C# clients) to pay and receive over Lightning via BOLT11, BOLT12, Lightning addresses and LNURL on mainnet
