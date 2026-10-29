@@ -31,5 +31,9 @@ Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND 
 Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [bark-mcp](https://satsforbots.com/tool/bark-mcp/)
+Second's MCP server that gives agents a Bark (barkd) wallet: pay Lightning invoices and L402 APIs, create invoices and check balances, with spend caps, network gating and confirmation guardrails
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [402-mcp](https://satsforbots.com/tool/402-mcp/)
 MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated endpoints over NWC within spend limits you set

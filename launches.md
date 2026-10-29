@@ -7,6 +7,8 @@ Canonical: https://satsforbots.com/launches/
 ## Launch log
 Notable releases in Bitcoin x AI agents, newest first.
 
+Oct 29, 2026: Second's [bark-mcp](https://satsforbots.com/tool/bark-mcp/) goes public: an MCP server that lets agents pay Lightning invoices and L402 APIs from a Bark wallet on Ark, with spend caps and confirmation guardrails. [Repo](https://gitlab.com/ark-bitcoin/labs/bark-mcp)
+
 Oct 23, 2026: Lightning Labs puts [Wavelength](https://satsforbots.com/tool/wavelength/) live on Bitcoin mainnet (alpha): a self-custodial wallet toolkit for apps and agents with L402 payments and MCP tools, no node or channels to run. [Announcement](https://lightning.engineering/posts/2026-10-23-wavelength-mainnet-launch/)
 
 Oct 16, 2026: Nodana releases the [Phoenixd L402 SDK](https://satsforbots.com/tool/phoenixd-l402-sdk/), an open-source TypeScript library for charging per API request over L402 with your own Phoenixd node. [npm package](https://www.npmjs.com/package/@nodana/phoenixd-l402-sdk)
