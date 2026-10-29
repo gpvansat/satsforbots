@@ -113,3 +113,7 @@ Lightning Labs' self-custodial wallet toolkit for apps and agents: no node or ch
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [Bark](https://satsforbots.com/tool/bark/)
 Second's self-custodial Ark wallet for apps and agents: the barkd daemon exposes a local REST API (TypeScript, Python and C# clients) to pay and receive over Lightning via BOLT11, BOLT12, Lightning addresses and LNURL on mainnet
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Phoenixd L402 SDK](https://satsforbots.com/tool/phoenixd-l402-sdk/)
+Nodana's open-source TypeScript SDK that charges for API requests over L402 using your own Phoenixd node: issues Lightning invoices and verifies L402 credentials

@@ -15,7 +15,7 @@ Note: Not a Lightning node. Bark runs on Ark, a separate Bitcoin layer run with 
 
  | Website | [https://gitlab.com/ark-bitcoin/bark](https://gitlab.com/ark-bitcoin/bark)
  | Category | Wallets & Nodes
- | Last verified | 2026-10-22
+ | Last verified | 2026-10-29
 
 ## Related
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)

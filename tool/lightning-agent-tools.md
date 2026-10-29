@@ -14,7 +14,7 @@ Lightning Labs' 7 open-source agent skills + MCP server to run a node, pay L402 
 
  | Website | [https://github.com/lightninglabs/lightning-agent-tools](https://github.com/lightninglabs/lightning-agent-tools)
  | Category | Frameworks & Skills
- | Last verified | 2026-10-22
+ | Last verified | 2026-10-29
 
 ## Related
 [Frameworks & Skills](https://satsforbots.com/category/frameworks-skills/)

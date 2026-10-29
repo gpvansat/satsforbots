@@ -1,0 +1,22 @@
+# Phoenixd L402 SDK
+
+> Nodana's open-source TypeScript SDK that charges for API requests over L402 using your own Phoenixd node: issues Lightning invoices and verifies L402 credentials
+
+Canonical: https://satsforbots.com/tool/phoenixd-l402-sdk/
+
+[← Directory](https://satsforbots.com/directory/)
+
+## Phoenixd L402 SDK
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+
+Nodana's open-source TypeScript SDK that charges for API requests over L402 using your own Phoenixd node: issues Lightning invoices and verifies L402 credentials
+[Visit Phoenixd L402 SDK ↗](https://github.com/nodana/phoenixd-l402-sdk)
+
+ | Website | [https://github.com/nodana/phoenixd-l402-sdk](https://github.com/nodana/phoenixd-l402-sdk)
+ | Category | Seller Tools
+ | Last verified | 2026-10-29
+
+## Related
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Aperture](https://satsforbots.com/tool/aperture/)
+L402 reverse proxy that gates any API behind Lightning payments

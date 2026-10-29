@@ -14,4 +14,9 @@ L402 reverse proxy that gates any API behind Lightning payments
 
  | Website | [https://github.com/lightninglabs/aperture](https://github.com/lightninglabs/aperture)
  | Category | Seller Tools
- | Last verified | 2026-10-22
+ | Last verified | 2026-10-29
+
+## Related
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Phoenixd L402 SDK](https://satsforbots.com/tool/phoenixd-l402-sdk/)
+Nodana's open-source TypeScript SDK that charges for API requests over L402 using your own Phoenixd node: issues Lightning invoices and verifies L402 credentials

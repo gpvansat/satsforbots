@@ -97,8 +97,10 @@ page('learn/index.html','Learn',desc='Plain-English explainers: L402, Nostr Wall
 <p><strong>Why Sats for Bots lists only Lightning:</strong> we focus on one open, Bitcoin-native rail so every listing works with sats and the same agent wallet. We cover x402 and MPP here as context.</p>
 <p>A directory of endpoints across all three: <a href="https://402index.io">402 Index</a>.</p>'''[1:])
 page('launches/index.html','Launch log','''<h1>Launch log</h1><p>Notable releases in Bitcoin x AI agents, newest first.</p>
+<div class="card"><strong>Oct 23, 2026</strong>: Lightning Labs puts <a href="{pre}tool/wavelength/">Wavelength</a> live on Bitcoin mainnet (alpha): a self-custodial wallet toolkit for apps and agents with L402 payments and MCP tools, no node or channels to run. <a href="https://lightning.engineering/posts/2026-10-23-wavelength-mainnet-launch/">Announcement</a></div>
+<div class="card"><strong>Oct 16, 2026</strong>: Nodana releases the <a href="{pre}tool/phoenixd-l402-sdk/">Phoenixd L402 SDK</a>, an open-source TypeScript library for charging per API request over L402 with your own Phoenixd node. <a href="https://www.npmjs.com/package/@nodana/phoenixd-l402-sdk">npm package</a></div>
 <div class="card"><strong>Feb 11, 2026</strong>: Lightning Labs open-sources <a href="{pre}tool/lightning-agent-tools/">Lightning Agent Tools</a>: 7 composable skills, an MCP server, and <a href="{pre}tool/lnget/">lnget</a>. <a href="https://lightning.engineering/posts/2026-02-11-ln-agent-tools/">Announcement</a></div>
-<p class="note">Seed entry only. The log is updated each week alongside the newsletter.</p>''')
+<p class="note">The log is updated each week alongside the newsletter.</p>''')
 page('submit/index.html','Submit a tool','''<h1>Submit a tool</h1><p>Built something agents can pay with sats? Tell us. Free listings are reviewed weekly. Featured placement is available.</p>
 <p><a class="btn" href="mailto:hello@satsforbots.com?subject=Tool%20submission">Email your submission</a></p>
 <p>Send it to <a href="mailto:hello@satsforbots.com?subject=Tool%20submission">hello@satsforbots.com</a> with the subject "Tool submission" and include:</p>

@@ -14,7 +14,7 @@ Open protocol for apps and agents to control a remote Lightning wallet with scop
 
  | Website | [https://nwc.dev](https://nwc.dev)
  | Category | Protocols
- | Last verified | 2026-10-22
+ | Last verified | 2026-10-29
 
 ## Related
 [Protocols](https://satsforbots.com/category/protocols/)

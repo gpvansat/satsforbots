@@ -7,6 +7,10 @@ Canonical: https://satsforbots.com/launches/
 ## Launch log
 Notable releases in Bitcoin x AI agents, newest first.
 
+Oct 23, 2026: Lightning Labs puts [Wavelength](https://satsforbots.com/tool/wavelength/) live on Bitcoin mainnet (alpha): a self-custodial wallet toolkit for apps and agents with L402 payments and MCP tools, no node or channels to run. [Announcement](https://lightning.engineering/posts/2026-10-23-wavelength-mainnet-launch/)
+
+Oct 16, 2026: Nodana releases the [Phoenixd L402 SDK](https://satsforbots.com/tool/phoenixd-l402-sdk/), an open-source TypeScript library for charging per API request over L402 with your own Phoenixd node. [npm package](https://www.npmjs.com/package/@nodana/phoenixd-l402-sdk)
+
 Feb 11, 2026: Lightning Labs open-sources [Lightning Agent Tools](https://satsforbots.com/tool/lightning-agent-tools/): 7 composable skills, an MCP server, and [lnget](https://satsforbots.com/tool/lnget/). [Announcement](https://lightning.engineering/posts/2026-02-11-ln-agent-tools/)
 
-Seed entry only. The log is updated each week alongside the newsletter.
+The log is updated each week alongside the newsletter.

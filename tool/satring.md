@@ -14,7 +14,7 @@ Curated directory of L402/x402 paid APIs for AI agents
 
  | Website | [https://satring.com](https://satring.com)
  | Category | Directories
- | Last verified | 2026-10-22
+ | Last verified | 2026-10-29
 
 ## Related
 [Directories](https://satsforbots.com/category/directories/)
