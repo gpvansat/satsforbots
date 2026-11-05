@@ -6,7 +6,7 @@ Canonical: https://satsforbots.com/category/mcp-servers/
 
 ## MCP Servers
 6 tools. [All tools](https://satsforbots.com/directory/)
-[Your logoSponsor slot · AvailableFeatured listing: your branding goes hereYour tool, pinned at the top of the directory and its category. Sponsor this spot →](https://satsforbots.com/sponsor/)[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+[Sponsor slot · Presented byThis space is available. Reach builders who are wiring Bitcoin payments into AI agents.Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)[MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/)
 MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
 
