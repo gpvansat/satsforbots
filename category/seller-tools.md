@@ -6,7 +6,7 @@ Canonical: https://satsforbots.com/category/seller-tools/
 
 ## Seller Tools
 2 tools. [All tools](https://satsforbots.com/directory/)
-[Seller Tools](https://satsforbots.com/category/seller-tools/)
+[Your logoSponsor slot · AvailableFeatured listing: your branding goes hereYour tool, pinned at the top of the directory and its category. Sponsor this spot →](https://satsforbots.com/sponsor/)[Seller Tools](https://satsforbots.com/category/seller-tools/)
 ### [Aperture](https://satsforbots.com/tool/aperture/)
 L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
 

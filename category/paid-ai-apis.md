@@ -6,7 +6,7 @@ Canonical: https://satsforbots.com/category/paid-ai-apis/
 
 ## Paid AI APIs
 2 tools. [All tools](https://satsforbots.com/directory/)
-[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+[Your logoSponsor slot · AvailableFeatured listing: your branding goes hereYour tool, pinned at the top of the directory and its category. Sponsor this spot →](https://satsforbots.com/sponsor/)[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [Routstr](https://satsforbots.com/tool/routstr/)
 Decentralized AI inference router: access top AI models with Bitcoin Lightning payments, permissionless and private
 

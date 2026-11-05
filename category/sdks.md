@@ -6,7 +6,7 @@ Canonical: https://satsforbots.com/category/sdks/
 
 ## SDKs
 4 tools. [All tools](https://satsforbots.com/directory/)
-[SDKs](https://satsforbots.com/category/sdks/)
+[Your logoSponsor slot · AvailableFeatured listing: your branding goes hereYour tool, pinned at the top of the directory and its category. Sponsor this spot →](https://satsforbots.com/sponsor/)[SDKs](https://satsforbots.com/category/sdks/)
 ### [Alby JS SDK](https://satsforbots.com/tool/alby-js-sdk/)
 JavaScript SDK for NWC wallet payments from apps and agents
 

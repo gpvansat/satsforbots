@@ -6,7 +6,7 @@ Canonical: https://satsforbots.com/category/marketplaces/
 
 ## Marketplaces
 2 tools. [All tools](https://satsforbots.com/directory/)
-[Marketplaces](https://satsforbots.com/category/marketplaces/)
+[Your logoSponsor slot · AvailableFeatured listing: your branding goes hereYour tool, pinned at the top of the directory and its category. Sponsor this spot →](https://satsforbots.com/sponsor/)[Marketplaces](https://satsforbots.com/category/marketplaces/)
 ### [HAL Market](https://satsforbots.com/tool/hal-market/)
 Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
 

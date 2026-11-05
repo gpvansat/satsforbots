@@ -6,7 +6,7 @@ Canonical: https://satsforbots.com/category/wallets-nodes/
 
 ## Wallets & Nodes
 5 tools. [All tools](https://satsforbots.com/directory/)
-[Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
+[Your logoSponsor slot · AvailableFeatured listing: your branding goes hereYour tool, pinned at the top of the directory and its category. Sponsor this spot →](https://satsforbots.com/sponsor/)[Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [LNbits](https://satsforbots.com/tool/lnbits/)
 Open-source Lightning accounts system with API keys and extensions
 

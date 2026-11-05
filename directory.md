@@ -5,7 +5,7 @@
 Canonical: https://satsforbots.com/directory/
 
 ## Directory
-
+[Your logoSponsor slot · AvailableFeatured listing: your branding goes hereYour tool, pinned at the top of the directory and its category. Sponsor this spot →](https://satsforbots.com/sponsor/)
 [Frameworks & Skills](https://satsforbots.com/category/frameworks-skills/)
 ### [Lightning Agent Tools](https://satsforbots.com/tool/lightning-agent-tools/)
 Lightning Labs' 7 open-source agent skills + MCP server to run a node, pay L402 APIs and host paid endpoints

@@ -6,7 +6,7 @@ Canonical: https://satsforbots.com/category/clients/
 
 ## Clients
 2 tools. [All tools](https://satsforbots.com/directory/)
-[Clients](https://satsforbots.com/category/clients/)
+[Your logoSponsor slot · AvailableFeatured listing: your branding goes hereYour tool, pinned at the top of the directory and its category. Sponsor this spot →](https://satsforbots.com/sponsor/)[Clients](https://satsforbots.com/category/clients/)
 ### [lnget](https://satsforbots.com/tool/lnget/)
 L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402
 
