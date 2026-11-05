@@ -7,6 +7,10 @@ Canonical: https://satsforbots.com/launches/
 ## Launch log
 Notable releases in Bitcoin x AI agents, newest first.
 
+Nov 5, 2026: Lightning Labs ships [Aperture](https://satsforbots.com/tool/aperture/) v0.6.0: metered pricing (one Lightning payment buys a token bundle drawn down by actual usage), Wavelength-backed invoices so sellers need no lnd node, and an authorization hardening pass. Read the upgrade notes first. [Release notes](https://github.com/lightninglabs/aperture/releases/tag/v0.6.0)
+
+Oct 31, 2026: Second's [barkget](https://satsforbots.com/tool/barkget/) goes public: curl for HTTP 402 paywalls that pays L402 invoices from a Bark wallet on Ark, built on bark-mcp's library and spend ledger. [Repo](https://gitlab.com/ark-bitcoin/labs/barkget)
+
 Oct 29, 2026: Second's [bark-mcp](https://satsforbots.com/tool/bark-mcp/) goes public: an MCP server that lets agents pay Lightning invoices and L402 APIs from a Bark wallet on Ark, with spend caps and confirmation guardrails. [Repo](https://gitlab.com/ark-bitcoin/labs/bark-mcp)
 
 Oct 23, 2026: Lightning Labs puts [Wavelength](https://satsforbots.com/tool/wavelength/) live on Bitcoin mainnet (alpha): a self-custodial wallet toolkit for apps and agents with L402 payments and MCP tools, no node or channels to run. [Announcement](https://lightning.engineering/posts/2026-10-23-wavelength-mainnet-launch/)

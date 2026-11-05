@@ -18,7 +18,7 @@ All listings are Lightning-only and hand-verified. Dataset: https://satsforbots.
 ## Tools
 - [Lightning Agent Tools](https://satsforbots.com/tool/lightning-agent-tools.md): Lightning Labs' 7 open-source agent skills + MCP server to run a node, pay L402 APIs and host paid endpoints
 - [lnget](https://satsforbots.com/tool/lnget.md): L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402
-- [Aperture](https://satsforbots.com/tool/aperture.md): L402 reverse proxy that gates any API behind Lightning payments
+- [Aperture](https://satsforbots.com/tool/aperture.md): L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
 - [L402 Protocol Spec](https://satsforbots.com/tool/l402-protocol-spec.md): Specification for HTTP 402 Lightning payment authentication with macaroons
 - [LangChainBitcoin](https://satsforbots.com/tool/langchainbitcoin.md): LangChain tools letting agents hold sats and pay L402 APIs
 - [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server.md): MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
@@ -45,6 +45,8 @@ All listings are Lightning-only and hand-verified. Dataset: https://satsforbots.
 - [Wavelength](https://satsforbots.com/tool/wavelength.md): Lightning Labs' self-custodial wallet toolkit for apps and agents: no node or channels to run, per-request L402 payments, MCP tools via wavecli mcp serve and receive-only keys
 - [Bark](https://satsforbots.com/tool/bark.md): Second's self-custodial Ark wallet for apps and agents: the barkd daemon exposes a local REST API (TypeScript, Python and C# clients) to pay and receive over Lightning via BOLT11, BOLT12, Lightning addresses and LNURL on mainnet
 - [Phoenixd L402 SDK](https://satsforbots.com/tool/phoenixd-l402-sdk.md): Nodana's open-source TypeScript SDK that charges for API requests over L402 using your own Phoenixd node: issues Lightning invoices and verifies L402 credentials
+- [barkget](https://satsforbots.com/tool/barkget.md): curl for HTTP 402 paywalls: pays L402 invoices from a Bark wallet, with per-host token caching and a spend cap
+- [Amazap](https://satsforbots.com/tool/amazap.md): Remote MCP server where agents pay per call in Lightning sats over L402 for web, PDF and repo tools plus paid APIs from 402 Index
 
 ## Categories
 - [Clients](https://satsforbots.com/category/clients.md)

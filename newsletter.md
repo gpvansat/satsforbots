@@ -13,4 +13,4 @@ New L402 tools, paid agent APIs and launches. One email a week.
 Free. Unsubscribe anytime. Powered by Buttondown.
 
 ## Archive
-Issue #1 coming soon.
+[Read past issues →](https://buttondown.com/satsforbots/archive/)

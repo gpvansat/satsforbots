@@ -20,7 +20,7 @@ L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402
 
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
 ### [Aperture](https://satsforbots.com/tool/aperture/)
-L402 reverse proxy that gates any API behind Lightning payments
+L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/)
@@ -35,10 +35,10 @@ Decentralized AI inference router: access top AI models with Bitcoin Lightning p
 Index of paid L402/x402 API endpoints with health checks and MCP search
 
 ## Categories
-[Clients (1)](https://satsforbots.com/category/clients/) [Directories (2)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (6)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (1)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (2)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (1)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (4)](https://satsforbots.com/category/sdks/) [Seller Tools (2)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
+[Clients (2)](https://satsforbots.com/category/clients/) [Directories (2)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (6)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (2)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (2)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (1)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (4)](https://satsforbots.com/category/sdks/) [Seller Tools (2)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
 
 ## New this week
-Lightning Labs' agent toolkit (7 skills + MCP server) is the anchor of our first launch log. [See the launch log →](https://satsforbots.com/launches/)
+Aperture v0.6.0 brings pay-per-token L402 pricing, and barkget and Amazap join the directory. [See the launch log →](https://satsforbots.com/launches/)
 
 ## Get the weekly Sats for Bots brief
 New L402 tools, paid agent APIs and launches. One email a week.

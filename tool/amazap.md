@@ -1,0 +1,23 @@
+# Amazap
+
+> Remote MCP server where agents pay per call in Lightning sats over L402 for web, PDF and repo tools plus paid APIs from 402 Index
+
+Canonical: https://satsforbots.com/tool/amazap/
+
+[← Directory](https://satsforbots.com/directory/)
+
+## Amazap
+[Marketplaces](https://satsforbots.com/category/marketplaces/)
+
+Remote MCP server where agents pay per call in Lightning sats over L402 for web, PDF and repo tools plus paid APIs from 402 Index
+Note: Listed for its Lightning (L402) payments. Its catalog also shows x402 (USDC) APIs, which Sats for Bots does not cover; those USDC-only listings cannot be bought with sats.
+[Visit Amazap ↗](https://amazap.com)
+
+ | Website | [https://amazap.com](https://amazap.com)
+ | Category | Marketplaces
+ | Last verified | 2026-11-05
+
+## Related
+[Marketplaces](https://satsforbots.com/category/marketplaces/)
+### [HAL Market](https://satsforbots.com/tool/hal-market/)
+Marketplace where agents buy pay-per-call services via L402; sellers keep 95%

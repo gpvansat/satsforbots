@@ -1,0 +1,23 @@
+# barkget
+
+> curl for HTTP 402 paywalls: pays L402 invoices from a Bark wallet, with per-host token caching and a spend cap
+
+Canonical: https://satsforbots.com/tool/barkget/
+
+[← Directory](https://satsforbots.com/directory/)
+
+## barkget
+[Clients](https://satsforbots.com/category/clients/)
+
+curl for HTTP 402 paywalls: pays L402 invoices from a Bark wallet, with per-host token caching and a spend cap
+Note: Not a Lightning node. barkget pays from a barkd wallet on Ark, a separate Bitcoin layer run with Second's Ark server, and reaches Lightning through it. It also speaks Ark 402 (bark-402 credit lines). Managed mode is signet only for now; the default per-request cap is 1,000 sats.
+[Visit barkget ↗](https://gitlab.com/ark-bitcoin/labs/barkget)
+
+ | Website | [https://gitlab.com/ark-bitcoin/labs/barkget](https://gitlab.com/ark-bitcoin/labs/barkget)
+ | Category | Clients
+ | Last verified | 2026-11-05
+
+## Related
+[Clients](https://satsforbots.com/category/clients/)
+### [lnget](https://satsforbots.com/tool/lnget/)
+L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402

@@ -14,4 +14,9 @@ L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402
 
  | Website | [https://github.com/lightninglabs/lnget](https://github.com/lightninglabs/lnget)
  | Category | Clients
- | Last verified | 2026-10-29
+ | Last verified | 2026-11-05
+
+## Related
+[Clients](https://satsforbots.com/category/clients/)
+### [barkget](https://satsforbots.com/tool/barkget/)
+curl for HTTP 402 paywalls: pays L402 invoices from a Bark wallet, with per-host token caching and a spend cap

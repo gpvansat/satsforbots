@@ -16,7 +16,7 @@ L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402
 
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
 ### [Aperture](https://satsforbots.com/tool/aperture/)
-L402 reverse proxy that gates any API behind Lightning payments
+L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
 
 [Protocols](https://satsforbots.com/category/protocols/)
 ### [L402 Protocol Spec](https://satsforbots.com/tool/l402-protocol-spec/)
@@ -121,3 +121,11 @@ Second's self-custodial Ark wallet for apps and agents: the barkd daemon exposes
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
 ### [Phoenixd L402 SDK](https://satsforbots.com/tool/phoenixd-l402-sdk/)
 Nodana's open-source TypeScript SDK that charges for API requests over L402 using your own Phoenixd node: issues Lightning invoices and verifies L402 credentials
+
+[Clients](https://satsforbots.com/category/clients/)
+### [barkget](https://satsforbots.com/tool/barkget/)
+curl for HTTP 402 paywalls: pays L402 invoices from a Bark wallet, with per-host token caching and a spend cap
+
+[Marketplaces](https://satsforbots.com/category/marketplaces/)
+### [Amazap](https://satsforbots.com/tool/amazap/)
+Remote MCP server where agents pay per call in Lightning sats over L402 for web, PDF and repo tools plus paid APIs from 402 Index

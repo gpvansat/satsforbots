@@ -1,6 +1,6 @@
 # Aperture
 
-> L402 reverse proxy that gates any API behind Lightning payments
+> L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
 
 Canonical: https://satsforbots.com/tool/aperture/
 
@@ -9,12 +9,12 @@ Canonical: https://satsforbots.com/tool/aperture/
 ## Aperture
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
 
-L402 reverse proxy that gates any API behind Lightning payments
+L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
 [Visit Aperture ↗](https://github.com/lightninglabs/aperture)
 
  | Website | [https://github.com/lightninglabs/aperture](https://github.com/lightninglabs/aperture)
  | Category | Seller Tools
- | Last verified | 2026-10-29
+ | Last verified | 2026-11-05
 
 ## Related
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
