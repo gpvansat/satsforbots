@@ -39,7 +39,10 @@ Index of paid L402/x402 API endpoints with health checks and MCP search
 
 ## New this week
 Aperture v0.6.0 brings pay-per-token L402 pricing, and barkget and Amazap join the directory. [See the launch log →](https://satsforbots.com/launches/)
-[Sponsor slot · Presented byThis space is available. Reach builders who are wiring Bitcoin payments into AI agents.Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)
+Sponsor slot · Presented by
+This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
+[Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)
+
 ## Get the weekly Sats for Bots brief
 New L402 tools, paid agent APIs and launches. One email a week.
 

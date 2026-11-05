@@ -7,7 +7,10 @@ Canonical: https://satsforbots.com/launches/
 ## Launch log
 Notable releases in Bitcoin x AI agents, newest first.
 
-[Sponsor slot · Presented byThis space is available. Reach builders who are wiring Bitcoin payments into AI agents.Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)Nov 5, 2026: Lightning Labs ships [Aperture](https://satsforbots.com/tool/aperture/) v0.6.0: metered pricing (one Lightning payment buys a token bundle drawn down by actual usage), Wavelength-backed invoices so sellers need no lnd node, and an authorization hardening pass. Read the upgrade notes first. [Release notes](https://github.com/lightninglabs/aperture/releases/tag/v0.6.0)
+Sponsor slot · Presented by
+This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
+[Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)
+Nov 5, 2026: Lightning Labs ships [Aperture](https://satsforbots.com/tool/aperture/) v0.6.0: metered pricing (one Lightning payment buys a token bundle drawn down by actual usage), Wavelength-backed invoices so sellers need no lnd node, and an authorization hardening pass. Read the upgrade notes first. [Release notes](https://github.com/lightninglabs/aperture/releases/tag/v0.6.0)
 
 Oct 31, 2026: Second's [barkget](https://satsforbots.com/tool/barkget/) goes public: curl for HTTP 402 paywalls that pays L402 invoices from a Bark wallet on Ark, built on bark-mcp's library and spend ledger. [Repo](https://gitlab.com/ark-bitcoin/labs/barkget)
 

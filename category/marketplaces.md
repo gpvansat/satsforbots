@@ -6,7 +6,10 @@ Canonical: https://satsforbots.com/category/marketplaces/
 
 ## Marketplaces
 2 tools. [All tools](https://satsforbots.com/directory/)
-[Sponsor slot · Presented byThis space is available. Reach builders who are wiring Bitcoin payments into AI agents.Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)[Marketplaces](https://satsforbots.com/category/marketplaces/)
+Sponsor slot · Presented by
+This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
+[Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)
+[Marketplaces](https://satsforbots.com/category/marketplaces/)
 ### [HAL Market](https://satsforbots.com/tool/hal-market/)
 Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
 

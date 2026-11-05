@@ -6,7 +6,10 @@ Canonical: https://satsforbots.com/category/protocols/
 
 ## Protocols
 3 tools. [All tools](https://satsforbots.com/directory/)
-[Sponsor slot · Presented byThis space is available. Reach builders who are wiring Bitcoin payments into AI agents.Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)[Protocols](https://satsforbots.com/category/protocols/)
+Sponsor slot · Presented by
+This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
+[Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)
+[Protocols](https://satsforbots.com/category/protocols/)
 ### [L402 Protocol Spec](https://satsforbots.com/tool/l402-protocol-spec/)
 Specification for HTTP 402 Lightning payment authentication with macaroons
 

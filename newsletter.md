@@ -6,7 +6,10 @@ Canonical: https://satsforbots.com/newsletter/
 
 ## Newsletter
 One email a week: new tools, launches, and a hands-on build.
-[Sponsor slot · Presented byThis space is available. Reach builders who are wiring Bitcoin payments into AI agents.Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)
+Sponsor slot · Presented by
+This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
+[Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)
+
 ## Get the weekly Sats for Bots brief
 New L402 tools, paid agent APIs and launches. One email a week.
 
