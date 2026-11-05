@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build Sats for Bots static site from listings.csv -> site/"""
-import csv, html, json, re, os, shutil, datetime
+import csv, html, json, re, os, shutil, datetime, hashlib
 ROOT=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(ROOT,'site')
 E=html.escape
 def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
@@ -30,6 +30,7 @@ form input,form textarea,form select{width:100%;padding:.6rem;border:1px solid #
 
 
 table{border-collapse:collapse;width:100%}td,th{border:1px solid #e7e3da;padding:.5rem;text-align:left;vertical-align:top}"""
+CSS_V=hashlib.md5(CSS.encode()).hexdigest()[:8]
 def page(path,title,body,desc="Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.",og="og-image.png"):
     depth=path.count('/'); pre='../'*depth
     url=SITE+path.replace('index.html','')
@@ -39,7 +40,7 @@ def page(path,title,body,desc="Directory and weekly newsletter for AI agents tha
     doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} · Sats for Bots</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Sats for Bots"><meta property="og:title" content="{E(title)} · Sats for Bots"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}{og}"><meta name="twitter:title" content="{E(title)} · Sats for Bots"><meta name="twitter:description" content="{E(desc)}"><link rel="alternate" type="text/markdown" href="/{mdp}"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="stylesheet" href="{pre}style.css"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="icon" href="{pre}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{pre}apple-touch-icon.png"></head><body>
+<meta property="og:image" content="{SITE}{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}{og}"><meta name="twitter:title" content="{E(title)} · Sats for Bots"><meta name="twitter:description" content="{E(desc)}"><link rel="alternate" type="text/markdown" href="/{mdp}"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="stylesheet" href="{pre}style.css?v={CSS_V}"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="icon" href="{pre}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{pre}apple-touch-icon.png"></head><body>
 <header><div class="w"><a class="logo" href="{pre}index.html"><img src="{pre}logo.svg" alt="" width="32" height="32">Sats for Bots</a>{nav}</div></header><main class="w">{body.replace('{pre}',pre)}</main>
 <footer><div class="w">Sats for Bots · tools for AI agents that pay in sats · <a href="{pre}newsletter/">Newsletter</a> · <a href="mailto:hello@satsforbots.com">hello@satsforbots.com</a> · Listings last verified {TODAY}</div></footer></body></html>"""
     f=os.path.join(OUT,path); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w').write(doc)
@@ -160,7 +161,6 @@ curl -s {SITE}listings.json | jq '[.[] | select((.name+" "+.description)|test("L
 Data is Lightning-only and hand-verified; always link to the tool's own url before use.
 """
 skp=os.path.join(wk,'agent-skills','find-lightning-agent-tools','SKILL.md'); open(skp,'w').write(SK)
-import hashlib
 open(os.path.join(wk,'agent-skills','index.json'),'w').write(json.dumps({"skills":[{"name":"find-lightning-agent-tools","description":"Query the Sats for Bots listings.json to find Lightning/L402 tools for AI agents.","url":SITE+".well-known/agent-skills/find-lightning-agent-tools/SKILL.md","files":[{"path":"SKILL.md","url":SITE+".well-known/agent-skills/find-lightning-agent-tools/SKILL.md","digest":"sha256:"+hashlib.sha256(SK.encode()).hexdigest()}],"digest":"sha256:"+hashlib.sha256(SK.encode()).hexdigest()}]},indent=2))
 LT="# Sats for Bots\n\n> Curated directory and weekly newsletter of tools that let AI agents pay and get paid in Bitcoin over Lightning (L402, NWC, Cashu, MCP servers, paid APIs).\n\nAll listings are Lightning-only and hand-verified. Dataset: "+SITE+"listings.json (read-only JSON). Contact: hello@satsforbots.com\n\n## Key pages\n"
 order=lambda t:(0 if t[1].endswith(('index.md','directory.md','learn.md','about-data.md','launches.md')) else 1)
