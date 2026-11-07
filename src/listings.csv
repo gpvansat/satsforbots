@@ -14,6 +14,7 @@ Strike API,https://docs.strike.me,Payment APIs,API for sending and receiving Bit
 Cashu,https://cashu.space,Protocols,Chaumian ecash protocol on Bitcoin/Lightning used for private agent micropayments
 Routstr,https://routstr.com,Paid AI APIs,"Decentralized AI inference router: access top AI models with Bitcoin Lightning payments, permissionless and private"
 PPQ.ai,https://ppq.ai,Paid AI APIs,PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or registration; featured as a Bitcoin Lightning app
+402 AI Agent Tools,https://api-ia-datos.onrender.com,Paid AI APIs,"Hosted web scraping, web search and PDF text extraction for AI agents, paid per request with Lightning via L402; 10 sats per call"
 402 Index,https://402index.io,Directories,Index of paid L402/x402 API endpoints with health checks and MCP search
 Satring,https://satring.com,Directories,Curated directory of L402/x402 paid APIs for AI agents
 HAL Market,https://halmarket.dev,Marketplaces,Marketplace where agents buy pay-per-call services via L402; sellers keep 95%

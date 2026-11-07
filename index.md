@@ -35,7 +35,7 @@ Decentralized AI inference router: access top AI models with Bitcoin Lightning p
 Index of paid L402/x402 API endpoints with health checks and MCP search
 
 ## Categories
-[Clients (2)](https://satsforbots.com/category/clients/) [Directories (2)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (6)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (2)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (2)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (1)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (4)](https://satsforbots.com/category/sdks/) [Seller Tools (2)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
+[Clients (2)](https://satsforbots.com/category/clients/) [Directories (2)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (6)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (2)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (3)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (1)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (4)](https://satsforbots.com/category/sdks/) [Seller Tools (2)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
 
 ## New this week
 Aperture v0.6.0 brings pay-per-token L402 pricing, and barkget and Amazap join the directory. [See the launch log →](https://satsforbots.com/launches/)

@@ -14,7 +14,7 @@ Specification for HTTP 402 Lightning payment authentication with macaroons
 
  | Website | [https://github.com/lightninglabs/L402](https://github.com/lightninglabs/L402)
  | Category | Protocols
- | Last verified | 2026-11-05
+ | Last verified | 2026-11-07
 
 ## Related
 [Protocols](https://satsforbots.com/category/protocols/)

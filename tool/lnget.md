@@ -14,7 +14,7 @@ L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402
 
  | Website | [https://github.com/lightninglabs/lnget](https://github.com/lightninglabs/lnget)
  | Category | Clients
- | Last verified | 2026-11-05
+ | Last verified | 2026-11-07
 
 ## Related
 [Clients](https://satsforbots.com/category/clients/)

@@ -15,7 +15,7 @@ Note: Alpha on mainnet (launched Oct 23, 2026). For now each account holds up to
 
  | Website | [https://github.com/lightninglabs/wavelength](https://github.com/lightninglabs/wavelength)
  | Category | Wallets & Nodes
- | Last verified | 2026-11-05
+ | Last verified | 2026-11-07
 
 ## Related
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
