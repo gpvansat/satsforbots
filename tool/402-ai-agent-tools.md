@@ -10,9 +10,9 @@ Canonical: https://satsforbots.com/tool/402-ai-agent-tools/
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 
 Hosted web scraping, web search and PDF text extraction for AI agents, paid per request with Lightning via L402; 10 sats per call
-[Visit 402 AI Agent Tools ↗](https://api-ia-datos.onrender.com)
+[Visit 402 AI Agent Tools ↗](https://github.com/dacano22-byte/402-AI-Agent-Tools)
 
- | Website | [https://api-ia-datos.onrender.com](https://api-ia-datos.onrender.com)
+ | Website | [https://github.com/dacano22-byte/402-AI-Agent-Tools](https://github.com/dacano22-byte/402-AI-Agent-Tools)
  | Category | Paid AI APIs
  | Last verified | 2026-11-07
 
