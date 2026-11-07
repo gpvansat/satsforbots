@@ -7,6 +7,7 @@ def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 L=list(csv.DictReader(open(os.path.join(ROOT,'listings.csv'))))
 for x in L: x['slug']=slug(x['name']); x['cslug']=slug(x['category'])
 cats=sorted({x['category'] for x in L})
+EXTRA_URLS={"402-ai-agent-tools":["https://api-ia-datos.onrender.com"]}
 VERIFIED={'bark-mcp':'2026-10-29','barkget':'2026-11-05','amazap':'2026-11-05','aperture':'2026-11-05'}
 TODAY=os.environ.get('BUILD_DATE') or datetime.date.today().isoformat()
 NOTE_LINKS={'wavelength':'https://lightning.engineering/posts/2026-10-23-wavelength-mainnet-launch/','voltage':'https://docs.voltage.cloud/agent-skills'}
@@ -89,7 +90,7 @@ for x in L:
     rel=[y for y in L if y['category']==x['category'] and y is not x]
     page(f'tool/{x["slug"]}/index.html',x['name'],f'''<p><a href="{{pre}}directory/">← Directory</a></p><h1>{E(x["name"])}</h1><p><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a></p>
 <p style="font-size:1.15rem">{E(x["description"])}</p>{('<p class="note"><strong>Note:</strong> '+E(NOTES[x["slug"]])+((' <a href="'+E(NOTE_LINKS[x["slug"]])+'" rel="noopener" target="_blank">Docs ↗</a>') if x["slug"] in NOTE_LINKS else '')+'</p>') if x["slug"] in NOTES else ""}<p><a class="btn" href="{E(x["url"])}" rel="noopener" target="_blank">Visit {E(x["name"])} ↗</a></p>
-<table><tr><th>Website</th><td><a href="{E(x["url"])}">{E(x["url"])}</a></td></tr><tr><th>Category</th><td>{E(x["category"])}</td></tr><tr><th>Last verified</th><td>{VERIFIED.get(x["slug"],TODAY)}</td></tr></table>
+<table><tr><th>Website</th><td><a href="{E(x["url"])}">{E(x["url"])}</a>{"".join(f'<br><a href="{E(u)}">{E(u)}</a>' for u in EXTRA_URLS.get(x["slug"],[]))}</td></tr><tr><th>Category</th><td>{E(x["category"])}</td></tr><tr><th>Last verified</th><td>{VERIFIED.get(x["slug"],TODAY)}</td></tr></table>
 {"<h2>Related</h2><div class='grid'>"+"".join(map(card,rel))+"</div>" if rel else ""}''',x['description'],og=f'og/{x["slug"]}.png')
     import og as _og; os.makedirs(os.path.join(OUT,'og'),exist_ok=True); _og.make(x['name'],x['category'],x['description'],os.path.join(OUT,'og',x['slug']+'.png'))
 page('learn/index.html','Learn',desc='Plain-English explainers: L402, Nostr Wallet Connect, Cashu, and L402 vs x402 vs MPP.',body=''''<h1>Learn</h1>

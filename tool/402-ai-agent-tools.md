@@ -13,6 +13,7 @@ Hosted web scraping, web search and PDF text extraction for AI agents, paid per 
 [Visit 402 AI Agent Tools ↗](https://github.com/dacano22-byte/402-AI-Agent-Tools)
 
  | Website | [https://github.com/dacano22-byte/402-AI-Agent-Tools](https://github.com/dacano22-byte/402-AI-Agent-Tools)
+[https://api-ia-datos.onrender.com](https://api-ia-datos.onrender.com)
  | Category | Paid AI APIs
  | Last verified | 2026-11-07
 
