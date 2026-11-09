@@ -14,7 +14,7 @@ Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND 
 
  | Website | [https://docs.lightningenable.com](https://docs.lightningenable.com)
  | Category | MCP Servers
- | Last verified | 2026-11-07
+ | Last verified | 2026-11-09
 
 ## Related
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)

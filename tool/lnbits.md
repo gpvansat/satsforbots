@@ -10,11 +10,12 @@ Canonical: https://satsforbots.com/tool/lnbits/
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 
 Open-source Lightning accounts system with API keys and extensions
+Note: Security warning (Nov 8, 2026): after a wave of attacks, LNbits has asked every operator to stop their LNbits servers until security patches ship, and its hosted service is paused. Do not run LNbits for agent payments until the fixed release is out. [Docs ↗](https://x.com/lnbits/status/2119428804951048237)
 [Visit LNbits ↗](https://lnbits.com)
 
  | Website | [https://lnbits.com](https://lnbits.com)
  | Category | Wallets & Nodes
- | Last verified | 2026-11-07
+ | Last verified | 2026-11-09
 
 ## Related
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
