@@ -14,7 +14,7 @@ Open-source, non-custodial Lightning wallet for autonomous agents: runs its own 
 
  | Website | [https://github.com/lqwdtech/SaturnZap](https://github.com/lqwdtech/SaturnZap)
  | Category | Wallets & Nodes
- | Last verified | 2026-11-09
+ | Last verified | 2026-11-11
 
 ## Related
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)

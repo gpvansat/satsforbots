@@ -14,7 +14,7 @@ Self-custodial Lightning SDK for embedding payments in apps and agents
 
  | Website | [https://breez.technology/sdk/](https://breez.technology/sdk/)
  | Category | SDKs
- | Last verified | 2026-11-09
+ | Last verified | 2026-11-11
 
 ## Related
 [SDKs](https://satsforbots.com/category/sdks/)
