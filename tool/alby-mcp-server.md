@@ -14,12 +14,12 @@ MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
 
  | Website | [https://github.com/getAlby/mcp](https://github.com/getAlby/mcp)
  | Category | MCP Servers
- | Last verified | 2026-11-11
+ | Last verified | 2026-11-12
 
 ## Related
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/)
-Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets and paid seller tools
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)

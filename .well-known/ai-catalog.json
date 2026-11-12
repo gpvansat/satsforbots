@@ -8,7 +8,7 @@
       "id": "directory-dataset",
       "type": "dataset",
       "name": "Sats for Bots listings",
-      "description": "Read-only JSON array of 32 hand-verified Lightning agent tools (name, url, category, description).",
+      "description": "Read-only JSON array of 33 hand-verified Lightning agent tools (name, url, category, description).",
       "url": "https://satsforbots.com/listings.json",
       "mediaType": "application/json",
       "documentation": "https://satsforbots.com/about-data/",

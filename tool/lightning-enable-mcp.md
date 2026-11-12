@@ -1,6 +1,6 @@
 # Lightning Enable MCP
 
-> Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets and paid seller tools
+> Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
 
 Canonical: https://satsforbots.com/tool/lightning-enable-mcp/
 
@@ -9,12 +9,12 @@ Canonical: https://satsforbots.com/tool/lightning-enable-mcp/
 ## Lightning Enable MCP
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 
-Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets and paid seller tools
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
 [Visit Lightning Enable MCP ↗](https://docs.lightningenable.com)
 
  | Website | [https://docs.lightningenable.com](https://docs.lightningenable.com)
  | Category | MCP Servers
- | Last verified | 2026-11-11
+ | Last verified | 2026-11-12
 
 ## Related
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)

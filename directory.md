@@ -73,6 +73,10 @@ PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or 
 ### [402 AI Agent Tools](https://satsforbots.com/tool/402-ai-agent-tools/)
 Hosted web scraping, web search and PDF text extraction for AI agents, paid per request with Lightning via L402; 10 sats per call
 
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Sats4AI](https://satsforbots.com/tool/sats4ai/)
+40+ pay-per-call tools (SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video) over L402 or a remote MCP server, no account or API key
+
 [Directories](https://satsforbots.com/category/directories/)
 ### [402 Index](https://satsforbots.com/tool/402-index/)
 Index of paid L402/x402 API endpoints with health checks and MCP search
@@ -91,7 +95,7 @@ Open-source, non-custodial Lightning wallet for autonomous agents: runs its own 
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/)
-Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets and paid seller tools
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
 
 [SDKs](https://satsforbots.com/category/sdks/)
 ### [L402sdk](https://satsforbots.com/tool/l402sdk/)

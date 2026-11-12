@@ -14,7 +14,7 @@ Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 AP
 
  | Website | [https://lightningfaucet.com/ai-agents/](https://lightningfaucet.com/ai-agents/)
  | Category | MCP Servers
- | Last verified | 2026-11-11
+ | Last verified | 2026-11-12
 
 ## Related
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
@@ -23,7 +23,7 @@ MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/)
-Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets and paid seller tools
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Spark MCP](https://satsforbots.com/tool/spark-mcp/)

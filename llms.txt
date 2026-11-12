@@ -32,11 +32,12 @@ All listings are Lightning-only and hand-verified. Dataset: https://satsforbots.
 - [Routstr](https://satsforbots.com/tool/routstr.md): Decentralized AI inference router: access top AI models with Bitcoin Lightning payments, permissionless and private
 - [PPQ.ai](https://satsforbots.com/tool/ppq-ai.md): PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or registration; featured as a Bitcoin Lightning app
 - [402 AI Agent Tools](https://satsforbots.com/tool/402-ai-agent-tools.md): Hosted web scraping, web search and PDF text extraction for AI agents, paid per request with Lightning via L402; 10 sats per call
+- [Sats4AI](https://satsforbots.com/tool/sats4ai.md): 40+ pay-per-call tools (SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video) over L402 or a remote MCP server, no account or API key
 - [402 Index](https://satsforbots.com/tool/402-index.md): Index of paid L402/x402 API endpoints with health checks and MCP search
 - [Satring](https://satsforbots.com/tool/satring.md): Curated directory of L402/x402 paid APIs for AI agents
 - [HAL Market](https://satsforbots.com/tool/hal-market.md): Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
 - [SaturnZap](https://satsforbots.com/tool/saturnzap.md): Open-source, non-custodial Lightning wallet for autonomous agents: runs its own node, pays L402 APIs via CLI or a 25-tool MCP server
-- [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp.md): Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets and paid seller tools
+- [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp.md): Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
 - [L402sdk](https://satsforbots.com/tool/l402sdk.md): Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and LangChain bindings and spend budgets
 - [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp.md): Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets
 - [agent-bitcoin](https://satsforbots.com/tool/agent-bitcoin.md): Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your own LND, with an L402 client and Nostr coordination

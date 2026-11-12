@@ -10,12 +10,12 @@ Canonical: https://satsforbots.com/tool/lnbits/
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 
 Open-source Lightning accounts system with API keys and extensions
-Note: Security update (Nov 10, 2026): LNbits v1.7.0 fixes the vulnerability found on Nov 8. Every version before 1.7.0 is affected and funds on it are at risk. Upgrade before running LNbits, then rotate wallet keys, funding-source credentials and any connected-app keys (NWC, LNDHub and others), as LNbits recommends. Keep only day-to-day funds in it. [Docs ↗](https://news.lnbits.com/news/lnbits-1-7-0-security-update)
+Note: Security update (Nov 11, 2026): LNbits v1.7.0 fixed the vulnerability found on Nov 8, and v1.7.1 followed on Nov 11 as a further security patch that rotates auth keys. Every version before 1.7.0 is affected and funds on it are at risk. Upgrade to v1.7.1 before running LNbits, then rotate wallet keys, funding-source credentials and any connected-app keys (NWC, LNDHub and others), as LNbits recommends. Keep only day-to-day funds in it. [Docs ↗](https://news.lnbits.com/news/lnbits-1-7-0-security-update)
 [Visit LNbits ↗](https://lnbits.com)
 
  | Website | [https://lnbits.com](https://lnbits.com)
  | Category | Wallets & Nodes
- | Last verified | 2026-11-11
+ | Last verified | 2026-11-12
 
 ## Related
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
