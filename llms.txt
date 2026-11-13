@@ -49,6 +49,7 @@ All listings are Lightning-only and hand-verified. Dataset: https://satsforbots.
 - [Bark](https://satsforbots.com/tool/bark.md): Second's self-custodial Ark wallet for apps and agents: the barkd daemon exposes a local REST API (TypeScript, Python and C# clients) to pay and receive over Lightning via BOLT11, BOLT12, Lightning addresses and LNURL on mainnet
 - [Phoenixd L402 SDK](https://satsforbots.com/tool/phoenixd-l402-sdk.md): Nodana's open-source TypeScript SDK that charges for API requests over L402 using your own Phoenixd node: issues Lightning invoices and verifies L402 credentials
 - [barkget](https://satsforbots.com/tool/barkget.md): curl for HTTP 402 paywalls: pays L402 invoices from a Bark wallet, with per-host token caching and a spend cap
+- [pi402](https://satsforbots.com/tool/pi402.md): Lightning Labs extension for the Pi coding agent that pays for its own LLM inference over L402, priced per token, using an embedded Wavelength wallet and an Aperture proxy; no API key needed
 - [Amazap](https://satsforbots.com/tool/amazap.md): Remote MCP server where agents pay per call in Lightning sats over L402 for web, PDF and repo tools plus paid APIs from 402 Index
 
 ## Categories

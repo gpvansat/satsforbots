@@ -141,6 +141,10 @@ Nodana's open-source TypeScript SDK that charges for API requests over L402 usin
 ### [barkget](https://satsforbots.com/tool/barkget/)
 curl for HTTP 402 paywalls: pays L402 invoices from a Bark wallet, with per-host token caching and a spend cap
 
+[Clients](https://satsforbots.com/category/clients/)
+### [pi402](https://satsforbots.com/tool/pi402/)
+Lightning Labs extension for the Pi coding agent that pays for its own LLM inference over L402, priced per token, using an embedded Wavelength wallet and an Aperture proxy; no API key needed
+
 [Marketplaces](https://satsforbots.com/category/marketplaces/)
 ### [Amazap](https://satsforbots.com/tool/amazap/)
 Remote MCP server where agents pay per call in Lightning sats over L402 for web, PDF and repo tools plus paid APIs from 402 Index

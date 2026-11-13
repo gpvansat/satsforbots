@@ -21,3 +21,7 @@ Note: Not a Lightning node. barkget pays from a barkd wallet on Ark, a separate 
 [Clients](https://satsforbots.com/category/clients/)
 ### [lnget](https://satsforbots.com/tool/lnget/)
 L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402
+
+[Clients](https://satsforbots.com/category/clients/)
+### [pi402](https://satsforbots.com/tool/pi402/)
+Lightning Labs extension for the Pi coding agent that pays for its own LLM inference over L402, priced per token, using an embedded Wavelength wallet and an Aperture proxy; no API key needed
