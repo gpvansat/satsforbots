@@ -20,16 +20,12 @@ Top slot in the weekly email.
 A highlighted entry in the launch log and on the home page.
 
 ## Pricing, paid in sats
-3,000 sats a day.
-
-### 1 week
-21,000 sats
-
-### 1 month (30 days)
-81,000 sats, 10% off
-
-### 3 months (90 days)
-216,000 sats, 20% off
+Launch prices. Longer bookings save 10% for a month and 20% for three months.
+ | Placement | Rate | 1 week | 1 month | 3 months
+ | Homepage featured box | 3,000 sats/day | 21,000 | 81,000 | 216,000
+ | Featured listing | 1,500 sats/day | 10,500 | 40,500 | 108,000
+ | Launch spotlight | 1,000 sats/day | 7,000 | 27,000 | 72,000
+ | Newsletter sponsor | 15,000 sats/issue | 1 issue: 15,000 | 4 issues: 54,000 | 12 issues: 144,000
 
 Only tools listed on satsforbots.com can sponsor. Don't see your tool? [List with us](https://satsforbots.com/submit/) before you can sponsor. Send your logo with your sponsorship and it's shown with your listing.
 
