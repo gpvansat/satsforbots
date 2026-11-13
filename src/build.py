@@ -147,7 +147,7 @@ page('launches/index.html','Launch log','''<h1>Launch log</h1><p>Notable release
 page('submit/index.html','Submit a tool','''<h1>Submit a tool</h1><p>Built something agents can pay with sats? Tell us. Free listings are reviewed weekly. Featured placement is available.</p>
 <p><a class="btn" href="mailto:hello@satsforbots.com?subject=Tool%20submission">Email your submission</a></p>
 <p>Send it to <a href="mailto:hello@satsforbots.com?subject=Tool%20submission">hello@satsforbots.com</a> with the subject "Tool submission" and include:</p>
-<ul><li>Tool name</li><li>URL</li><li>Category (e.g. '''+', '.join(cats)+''')</li><li>One-line description</li><li>Payment rails (Lightning/L402, NWC, Cashu…)</li></ul>''')
+<ul><li>Tool name</li><li>URL</li><li>Category (e.g. '''+', '.join(cats)+''')</li><li>One-line description</li><li>Payment rails (Lightning/L402, NWC, Cashu…)</li><li>Media/logo</li></ul>''')
 page('sponsor/index.html','Sponsor','''<h1>Sponsor Sats for Bots</h1><p>Reach builders who are wiring Bitcoin payments into AI agents.</p>
 <div class="grid"><div class="card"><h3>Newsletter sponsor</h3><p>Top slot in the weekly email.</p></div><div class="card"><h3>Featured listing</h3><p>Pinned at the top of the directory and the matching category.</p></div><div class="card"><h3>Launch spotlight</h3><p>A highlighted entry in the launch log and on the home page.</p></div></div>
 <h2>See the slots</h2><p>The open slots are already on the site, marked "Sponsor slot", so you can see exactly where your branding would go: <a href="{pre}index.html">home page</a>, <a href="{pre}directory/">directory</a> (and every category page), <a href="{pre}launches/">launch log</a> and <a href="{pre}newsletter/">newsletter</a>. Sponsored placements are always labeled.</p>

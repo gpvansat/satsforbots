@@ -16,3 +16,4 @@ Send it to [hello@satsforbots.com](mailto:hello@satsforbots.com?subject=Tool%20s
 - Category (e.g. Clients, Directories, Frameworks & Skills, MCP Servers, Marketplaces, Paid AI APIs, Payment APIs, Protocols, SDKs, Seller Tools, Wallets & Nodes)
 - One-line description
 - Payment rails (Lightning/L402, NWC, Cashu…)
+- Media/logo
