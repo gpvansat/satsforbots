@@ -14,7 +14,7 @@ Canonical: https://satsforbots.com/tool/sats4ai/
 
  | Website | [https://sats4ai.com](https://sats4ai.com)
  | Category | Paid AI APIs
- | Last verified | 2026-11-12
+ | Last verified | 2026-11-13
 
 ## Related
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)

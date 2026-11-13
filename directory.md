@@ -85,6 +85,10 @@ Index of paid L402/x402 API endpoints with health checks and MCP search
 ### [Satring](https://satsforbots.com/tool/satring/)
 Curated directory of L402/x402 paid APIs for AI agents
 
+[Directories](https://satsforbots.com/category/directories/)
+### [SatBotly](https://satsforbots.com/tool/satbotly/)
+Source-checked directory of what AI agents can pay for: L402 API prices from live 402 probes, agent-wallet rankings, MCP payment servers and Cashu tools
+
 [Marketplaces](https://satsforbots.com/category/marketplaces/)
 ### [HAL Market](https://satsforbots.com/tool/hal-market/)
 Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
