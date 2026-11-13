@@ -72,7 +72,7 @@ SLOTS={'spotlight':('Launch spotlight','Your launch, highlighted here and in the
 def sponsor_slot(kind,sponsor=None):
     t,d=SLOTS[kind]
     if sponsor: return f'<div class="slot filled"><div class="tx"><div class="st">Sponsored · Presented by</div><span class="d"><img src="{sponsor["logo"]}" alt="">{E(sponsor["name"])}: {E(sponsor["line"])}</span></div><a class="c" href="{sponsor["url"]}" rel="sponsored">Learn more →</a></div>'
-    return f'<div class="slot" aria-label="{t} sponsor slot available"><div class="tx"><div class="st">Sponsor slot · Presented by</div><span class="d">This space is available. Reach builders who are wiring Bitcoin payments into AI agents.</span></div><a class="c" href="{{pre}}sponsor/">Advertise with satsforbots.com →</a></div>'
+    return f'<div class="slot" aria-label="{t} sponsor slot available"><div class="tx"><div class="st">Sponsor slot · Presented by</div><span class="d">This space is available. Reach builders who are wiring Bitcoin payments into AI agents.</span></div><a class="c" href="{{pre}}sponsor/">Sponsor this slot with sats →</a></div>'
 # Per-slug logo files live in logos/. A sponsor media pack is dropped in as
 # logos/<slug>.png (svg/webp/jpg also work). Shared marks can be aliased below.
 # Per-slug files in logos/ win, so a sponsor media pack is dropped in as

@@ -9,7 +9,7 @@ Notable releases in Bitcoin x AI agents, newest first.
 
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
-[Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)
+[Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
 Nov 11, 2026: LNbits ships [v1.7.1](https://github.com/lnbits/lnbits/releases/tag/v1.7.1), a second security patch after v1.7.0 (Nov 10) fixed the flaw behind the Nov 8 attacks. Every [LNbits](https://satsforbots.com/tool/lnbits/) operator should upgrade and rotate keys. [Upgrade guide](https://news.lnbits.com/news/lnbits-1-7-0-security-update)
 
 Nov 9, 2026: Lightning Enable adds a sell-with-lightning-address skill: an agent turns any API URL plus a Lightning Address into a paid L402 endpoint with one call, no account or wallet credentials. Works with the [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/). [Skill](https://github.com/refined-element/lightning-enable-skills/tree/main/skills/sell-with-lightning-address)

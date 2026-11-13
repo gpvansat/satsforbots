@@ -47,7 +47,7 @@ L402 reverse proxy that gates any API behind Lightning payments, now with metere
 Sats4AI joins the directory with 40+ L402 tools, Lightning Enable lets agents sell any API for sats with one call, and LNbits operators should upgrade to v1.7.1. [See the launch log →](https://satsforbots.com/launches/)
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
-[Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)
+[Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
 
 ## Get the weekly Sats for Bots brief
 New L402 tools, paid agent APIs and launches. One email a week.

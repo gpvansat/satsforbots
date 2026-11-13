@@ -8,7 +8,7 @@ Canonical: https://satsforbots.com/category/wallets-nodes/
 5 tools. [All tools](https://satsforbots.com/directory/)
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
-[Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)
+[Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [LNbits](https://satsforbots.com/tool/lnbits/)
 

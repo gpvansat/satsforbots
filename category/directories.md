@@ -8,7 +8,7 @@ Canonical: https://satsforbots.com/category/directories/
 3 tools. [All tools](https://satsforbots.com/directory/)
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
-[Advertise with satsforbots.com →](https://satsforbots.com/sponsor/)
+[Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
 [Directories](https://satsforbots.com/category/directories/)
 ### [402 Index](https://satsforbots.com/tool/402-index/)
 
