@@ -10,7 +10,7 @@ Canonical: https://satsforbots.com/tool/satbotly/
 [Directories](https://satsforbots.com/category/directories/)
 
 Source-checked directory of what AI agents can pay for: L402 API prices from live 402 probes, agent-wallet rankings, MCP payment servers and Cashu tools
-Note: Listed for its Lightning (L402, NWC) and Cashu coverage. It also tracks x402 and MPP APIs, which Sats for Bots does not cover.
+Note: Listed for its Lightning (L402, NWC) and Cashu coverage. It also tracks x402 and MPP APIs.
 [Visit SatBotly ↗](https://satbotly.com)
 
  | Website | [https://satbotly.com](https://satbotly.com)
