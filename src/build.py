@@ -37,7 +37,7 @@ def page(path,title,body,desc="Directory and weekly newsletter for AI agents tha
     url=SITE+path.replace('index.html','')
     PAGES.append(url)
     mdp=('index' if path=='index.html' else path[:-len('/index.html')])+'.md'
-    nav=''.join(f'<a href="{pre}{h}">{t}</a>' for h,t in [('directory/','Directory'),('learn/','Learn'),('launches/','Launch log'),('submit/','Submit'),('sponsor/','Sponsor'),('about/','About')])
+    nav=''.join(f'<a href="{pre}{h}">{t}</a>' for h,t in [('directory/','Directory'),('learn/','Learn'),('launches/','Launch log'),('newsletter/','Newsletter'),('submit/','Submit'),('sponsor/','Sponsor'),('about/','About')])
     doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} · Sats for Bots</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Sats for Bots"><meta property="og:title" content="{E(title)} · Sats for Bots"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
