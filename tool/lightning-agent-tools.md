@@ -19,4 +19,5 @@ Lightning Labs' 7 open-source agent skills + MCP server to run a node, pay L402 
 ## Related
 [Frameworks & Skills](https://satsforbots.com/category/frameworks-skills/)
 ### [LangChainBitcoin](https://satsforbots.com/tool/langchainbitcoin/)
+
 LangChain tools letting agents hold sats and pay L402 APIs

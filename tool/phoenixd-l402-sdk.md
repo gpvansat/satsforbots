@@ -19,4 +19,5 @@ Nodana's open-source TypeScript SDK that charges for API requests over L402 usin
 ## Related
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
 ### [Aperture](https://satsforbots.com/tool/aperture/)
+
 L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices

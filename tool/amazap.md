@@ -20,4 +20,5 @@ Note: Listed for its Lightning (L402) payments. Its catalog also shows x402 (USD
 ## Related
 [Marketplaces](https://satsforbots.com/category/marketplaces/)
 ### [HAL Market](https://satsforbots.com/tool/hal-market/)
+
 Marketplace where agents buy pay-per-call services via L402; sellers keep 95%

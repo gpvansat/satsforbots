@@ -19,8 +19,10 @@ Specification for HTTP 402 Lightning payment authentication with macaroons
 ## Related
 [Protocols](https://satsforbots.com/category/protocols/)
 ### [Nostr Wallet Connect (NWC)](https://satsforbots.com/tool/nostr-wallet-connect-nwc/)
+
 Open protocol for apps and agents to control a remote Lightning wallet with scoped permissions
 
 [Protocols](https://satsforbots.com/category/protocols/)
 ### [Cashu](https://satsforbots.com/tool/cashu/)
+
 Chaumian ecash protocol on Bitcoin/Lightning used for private agent micropayments

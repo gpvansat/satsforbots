@@ -11,140 +11,175 @@ This space is available. Reach builders who are wiring Bitcoin payments into AI 
 
 [Frameworks & Skills](https://satsforbots.com/category/frameworks-skills/)
 ### [Lightning Agent Tools](https://satsforbots.com/tool/lightning-agent-tools/)
+
 Lightning Labs' 7 open-source agent skills + MCP server to run a node, pay L402 APIs and host paid endpoints
 
 [Clients](https://satsforbots.com/category/clients/)
 ### [lnget](https://satsforbots.com/tool/lnget/)
+
 L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402
 
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
 ### [Aperture](https://satsforbots.com/tool/aperture/)
+
 L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
 
 [Protocols](https://satsforbots.com/category/protocols/)
 ### [L402 Protocol Spec](https://satsforbots.com/tool/l402-protocol-spec/)
+
 Specification for HTTP 402 Lightning payment authentication with macaroons
 
 [Frameworks & Skills](https://satsforbots.com/category/frameworks-skills/)
 ### [LangChainBitcoin](https://satsforbots.com/tool/langchainbitcoin/)
+
 LangChain tools letting agents hold sats and pay L402 APIs
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/)
+
 MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
 
 [Protocols](https://satsforbots.com/category/protocols/)
 ### [Nostr Wallet Connect (NWC)](https://satsforbots.com/tool/nostr-wallet-connect-nwc/)
+
 Open protocol for apps and agents to control a remote Lightning wallet with scoped permissions
 
 [SDKs](https://satsforbots.com/category/sdks/)
 ### [Alby JS SDK](https://satsforbots.com/tool/alby-js-sdk/)
+
 JavaScript SDK for NWC wallet payments from apps and agents
 
 [SDKs](https://satsforbots.com/category/sdks/)
 ### [Breez SDK](https://satsforbots.com/tool/breez-sdk/)
+
 Self-custodial Lightning SDK for embedding payments in apps and agents
 
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [LNbits](https://satsforbots.com/tool/lnbits/)
+
 Open-source Lightning accounts system with API keys and extensions
 
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [Voltage](https://satsforbots.com/tool/voltage/)
+
 Hosted Lightning node infrastructure
 
 [Payment APIs](https://satsforbots.com/category/payment-apis/)
 ### [Strike API](https://satsforbots.com/tool/strike-api/)
+
 API for sending and receiving Bitcoin/Lightning payments
 
 [Protocols](https://satsforbots.com/category/protocols/)
 ### [Cashu](https://satsforbots.com/tool/cashu/)
+
 Chaumian ecash protocol on Bitcoin/Lightning used for private agent micropayments
 
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [Routstr](https://satsforbots.com/tool/routstr/)
+
 Decentralized AI inference router: access top AI models with Bitcoin Lightning payments, permissionless and private
 
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [PPQ.ai](https://satsforbots.com/tool/ppq-ai/)
+
 PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or registration; featured as a Bitcoin Lightning app
 
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [402 AI Agent Tools](https://satsforbots.com/tool/402-ai-agent-tools/)
+
 Hosted web scraping, web search and PDF text extraction for AI agents, paid per request with Lightning via L402; 10 sats per call
 
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [Sats4AI](https://satsforbots.com/tool/sats4ai/)
+
 40+ pay-per-call tools (SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video) over L402 or a remote MCP server, no account or API key
 
 [Directories](https://satsforbots.com/category/directories/)
 ### [402 Index](https://satsforbots.com/tool/402-index/)
+
 Index of paid L402/x402 API endpoints with health checks and MCP search
 
 [Directories](https://satsforbots.com/category/directories/)
 ### [Satring](https://satsforbots.com/tool/satring/)
+
 Curated directory of L402/x402 paid APIs for AI agents
 
 [Directories](https://satsforbots.com/category/directories/)
 ### [SatBotly](https://satsforbots.com/tool/satbotly/)
+
 Source-checked directory of what AI agents can pay for: L402 API prices from live 402 probes, agent-wallet rankings, MCP payment servers and Cashu tools
 
 [Marketplaces](https://satsforbots.com/category/marketplaces/)
 ### [HAL Market](https://satsforbots.com/tool/hal-market/)
+
 Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
 
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [SaturnZap](https://satsforbots.com/tool/saturnzap/)
+
 Open-source, non-custodial Lightning wallet for autonomous agents: runs its own node, pays L402 APIs via CLI or a 25-tool MCP server
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/)
+
 Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
 
 [SDKs](https://satsforbots.com/category/sdks/)
 ### [L402sdk](https://satsforbots.com/tool/l402sdk/)
+
 Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and LangChain bindings and spend budgets
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)
+
 Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets
 
 [SDKs](https://satsforbots.com/category/sdks/)
 ### [agent-bitcoin](https://satsforbots.com/tool/agent-bitcoin/)
+
 Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your own LND, with an L402 client and Nostr coordination
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Spark MCP](https://satsforbots.com/tool/spark-mcp/)
+
 Official MCP server for Spark wallets: agents create and pay Lightning invoices. Spark is a separate Bitcoin layer that connects to Lightning; keys stay local, but transfers rely on Spark operators
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [bark-mcp](https://satsforbots.com/tool/bark-mcp/)
+
 Second's MCP server that gives agents a Bark (barkd) wallet: pay Lightning invoices and L402 APIs, create invoices and check balances, with spend caps, network gating and confirmation guardrails
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [402-mcp](https://satsforbots.com/tool/402-mcp/)
+
 MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated endpoints over NWC within spend limits you set
 
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [Wavelength](https://satsforbots.com/tool/wavelength/)
+
 Lightning Labs' self-custodial wallet toolkit for apps and agents: no node or channels to run, per-request L402 payments, MCP tools via wavecli mcp serve and receive-only keys
 
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)
 ### [Bark](https://satsforbots.com/tool/bark/)
+
 Second's self-custodial Ark wallet for apps and agents: the barkd daemon exposes a local REST API (TypeScript, Python and C# clients) to pay and receive over Lightning via BOLT11, BOLT12, Lightning addresses and LNURL on mainnet
 
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
 ### [Phoenixd L402 SDK](https://satsforbots.com/tool/phoenixd-l402-sdk/)
+
 Nodana's open-source TypeScript SDK that charges for API requests over L402 using your own Phoenixd node: issues Lightning invoices and verifies L402 credentials
 
 [Clients](https://satsforbots.com/category/clients/)
 ### [barkget](https://satsforbots.com/tool/barkget/)
+
 curl for HTTP 402 paywalls: pays L402 invoices from a Bark wallet, with per-host token caching and a spend cap
 
 [Clients](https://satsforbots.com/category/clients/)
 ### [pi402](https://satsforbots.com/tool/pi402/)
+
 Lightning Labs extension for the Pi coding agent that pays for its own LLM inference over L402, priced per token, using an embedded Wavelength wallet and an Aperture proxy; no API key needed
 
 [Marketplaces](https://satsforbots.com/category/marketplaces/)
 ### [Amazap](https://satsforbots.com/tool/amazap/)
+
 Remote MCP server where agents pay per call in Lightning sats over L402 for web, PDF and repo tools plus paid APIs from 402 Index

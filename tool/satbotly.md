@@ -20,8 +20,10 @@ Note: Listed for its Lightning (L402, NWC) and Cashu coverage. It also tracks x4
 ## Related
 [Directories](https://satsforbots.com/category/directories/)
 ### [402 Index](https://satsforbots.com/tool/402-index/)
+
 Index of paid L402/x402 API endpoints with health checks and MCP search
 
 [Directories](https://satsforbots.com/category/directories/)
 ### [Satring](https://satsforbots.com/tool/satring/)
+
 Curated directory of L402/x402 paid APIs for AI agents

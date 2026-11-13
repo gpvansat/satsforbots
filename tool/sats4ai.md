@@ -19,12 +19,15 @@ Canonical: https://satsforbots.com/tool/sats4ai/
 ## Related
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [Routstr](https://satsforbots.com/tool/routstr/)
+
 Decentralized AI inference router: access top AI models with Bitcoin Lightning payments, permissionless and private
 
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [PPQ.ai](https://satsforbots.com/tool/ppq-ai/)
+
 PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or registration; featured as a Bitcoin Lightning app
 
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [402 AI Agent Tools](https://satsforbots.com/tool/402-ai-agent-tools/)
+
 Hosted web scraping, web search and PDF text extraction for AI agents, paid per request with Lightning via L402; 10 sats per call

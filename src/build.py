@@ -37,8 +37,12 @@ form input,form textarea,form select{width:100%;padding:.6rem;border:1px solid #
 .slot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:transparent;color:inherit;border:1px dashed #e0a060;border-radius:12px;padding:14px 18px;margin:26px 0;text-decoration:none}.slot .tx{flex:1 1 18rem;min-width:0}.slot .st{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;font-weight:800;margin-bottom:2px}.slot .d{display:block;color:#666;font-size:15px;font-weight:400}.slot .c{flex:0 0 auto;color:#c25a00;font-weight:400;font-size:15px;white-space:nowrap}.slot.filled img{height:28px;width:auto;vertical-align:middle;margin-right:.5rem}
 
 
-.feat{position:relative}.feat .fhead{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin:0 0 .65rem}.feat .flogo{width:48px;height:48px;border-radius:10px;object-fit:contain;background:#f6f3ec;flex:0 0 48px;display:block}.feat .sale{position:absolute;top:8px;right:8px;font-size:.72rem;font-weight:700;color:#8a4200;background:#fff3e3;border:1px dashed #e0a060;border-radius:99px;padding:.2rem .6rem;text-decoration:none;white-space:nowrap;line-height:1.25;z-index:1}.feat .sale:hover{background:#ffe8c7}
-@media (max-width:420px){.feat .flogo{width:40px;height:40px;flex-basis:40px}.feat .sale{font-size:.68rem;padding:.16rem .5rem;top:6px;right:6px}}
+.feat{position:relative}.feat .fhead{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin:0 0 .65rem}.feat .sale{position:absolute;top:8px;right:8px;font-size:.72rem;font-weight:700;color:#8a4200;background:#fff3e3;border:1px dashed #e0a060;border-radius:99px;padding:.2rem .6rem;text-decoration:none;white-space:nowrap;line-height:1.25;z-index:1}.feat .sale:hover{background:#ffe8c7}
+.tlogo,.flogo{width:48px;height:48px;border-radius:10px;object-fit:contain;background:#f6f3ec;flex:0 0 48px;display:block}
+.tlogo-lg{width:72px;height:72px;border-radius:14px;object-fit:contain;background:#f6f3ec;flex:0 0 72px;display:block}
+.chead{display:flex;align-items:flex-start;gap:.7rem;margin:0 0 .55rem}.chead h3{margin:.15rem 0 0}
+.toolhead{display:flex;align-items:flex-start;gap:1rem;margin:.3rem 0 1rem}.toolhead h1{margin:0 0 .35rem}
+@media (max-width:420px){.tlogo,.flogo{width:40px;height:40px;flex-basis:40px}.tlogo-lg{width:56px;height:56px;flex-basis:56px}.feat .sale{font-size:.68rem;padding:.16rem .5rem;top:6px;right:6px}}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid #e7e3da;padding:.5rem;text-align:left;vertical-align:top}"""
 CSS_V=hashlib.md5(CSS.encode()).hexdigest()[:8]
 def page(path,title,body,desc="Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.",og="og-image.png"):
@@ -71,16 +75,26 @@ def sponsor_slot(kind,sponsor=None):
     return f'<div class="slot" aria-label="{t} sponsor slot available"><div class="tx"><div class="st">Sponsor slot · Presented by</div><span class="d">This space is available. Reach builders who are wiring Bitcoin payments into AI agents.</span></div><a class="c" href="{{pre}}sponsor/">Advertise with satsforbots.com →</a></div>'
 # Per-slug logo files live in logos/. A sponsor media pack is dropped in as
 # logos/<slug>.png (svg/webp/jpg also work). Shared marks can be aliased below.
-LOGOS={'lightning-agent-tools':'lightning-labs.png','aperture':'lightning-labs.png'}
+# Per-slug files in logos/ win, so a sponsor media pack is dropped in as
+# logos/<slug>.png (svg/webp/jpg also work). Shared marks are aliased below.
+LOGOS={
+    'lightning-agent-tools':'lightning-labs.png','lnget':'lightning-labs.png','aperture':'lightning-labs.png',
+    'l402-protocol-spec':'lightning-labs.png','langchainbitcoin':'lightning-labs.png','l402sdk':'lightning-labs.png',
+    'wavelength':'lightning-labs.png','pi402':'lightning-labs.png',
+    'alby-mcp-server':'alby.png','alby-js-sdk':'alby.png',
+    'bark':'bark.png','barkget':'bark.png',
+}
 def logo_file(slug):
     for ext in ('.png','.svg','.webp','.jpg','.jpeg'):
         if os.path.exists(os.path.join(ROOT,'logos',slug+ext)): return slug+ext
     return LOGOS.get(slug)
-def feat_card(x):
+def logo_img(x, cls='tlogo', size=48):
     lf=logo_file(x['slug'])
-    img=f'<img class="flogo" src="{{pre}}logos/{lf}" alt="" width="48" height="48">' if lf else ''
-    return f'<div class="card feat"><a class="sale" href="{{pre}}sponsor/">⚡ Slot for sale</a><div class="fhead">{img}</div><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3><div>{E(x["description"])}</div></div>'
-def card(x): return f'<div class="card"><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3><div>{E(x["description"])}</div></div>'
+    return f'<img class="{cls}" src="{{pre}}logos/{lf}" alt="" width="{size}" height="{size}">' if lf else ''
+def feat_card(x):
+    return f'<div class="card feat"><a class="sale" href="{{pre}}sponsor/">⚡ Slot for sale</a><div class="fhead">{logo_img(x,"flogo")}</div><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3><div>{E(x["description"])}</div></div>'
+def card(x):
+    return f'<div class="card"><div class="chead">{logo_img(x)}<div><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3></div></div><div>{E(x["description"])}</div></div>'
 SIGNUP='''<div class="box"><h2 style="margin-top:0">Get the weekly Sats for Bots brief</h2><p>New L402 tools, paid agent APIs and launches. One email a week.</p>
 <form action="https://buttondown.com/api/emails/embed-subscribe/gvansit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/gvansit','popupwindow')"><input type="email" name="email" id="bd-email" required placeholder="you@example.com" aria-label="Email"><input type="hidden" value="1" name="embed"> <button type="submit">Subscribe</button></form>
 <small>Free. Unsubscribe anytime. Powered by Buttondown.</small></div>'''
@@ -88,14 +102,15 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
 for a in os.listdir(os.path.join(ROOT,'assets')): shutil.copy(os.path.join(ROOT,'assets',a),OUT)
 open(os.path.join(OUT,'style.css'),'w').write(CSS)
+os.makedirs(os.path.join(OUT,'logos'),exist_ok=True)
+for x in L:
+    lf=logo_file(x['slug'])
+    x['logo']=('logos/'+lf) if lf else ''
+    if lf: shutil.copy(os.path.join(ROOT,'logos',lf),os.path.join(OUT,'logos',lf))
 open(os.path.join(OUT,'listings.json'),'w').write(json.dumps(L))
 FEAT_NAMES=('Lightning Agent Tools','barkget','Alby MCP Server','Routstr','402 Index','Aperture')
 _byname={x['name']:x for x in L}
 feat=[_byname[n] for n in FEAT_NAMES]
-os.makedirs(os.path.join(OUT,"logos"),exist_ok=True)
-for x in feat:
-    lf=logo_file(x['slug'])
-    if lf: shutil.copy(os.path.join(ROOT,'logos',lf),os.path.join(OUT,'logos',lf))
 page('index.html','Tools for AI agents that pay in Bitcoin',f'''<section class="hero"><h1>Tools for AI agents that pay in Bitcoin</h1>
 <p>A curated directory of Lightning/L402 frameworks, wallets, MCP servers and paid APIs, plus a weekly newsletter.</p>
 <a class="btn" href="{{pre}}directory/">Browse the directory</a></section><h2>Featured</h2><div class="grid">{"".join(map(feat_card,feat))}</div>
@@ -107,7 +122,7 @@ page('directory/index.html','Directory',desc='Search and filter Lightning/L402 t
 <script>let D=[];const g=document.getElementById('g'),q=document.getElementById('q'),c=document.getElementById('c'),n=document.getElementById('n');
 const e=s=>s.replace(/[&<>"]/g,m=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[m]);
 function r(){{const t=q.value.toLowerCase(),k=c.value;const f=D.filter(x=>(!k||x.category==k)&&(x.name+' '+x.description+' '+x.category).toLowerCase().includes(t));
-n.textContent=f.length+' tools';g.innerHTML=f.map(x=>`<div class="card"><a class="tag" href="../category/${{x.cslug}}/">${{e(x.category)}}</a><h3><a href="../tool/${{x.slug}}/">${{e(x.name)}}</a></h3><div>${{e(x.description)}}</div></div>`).join('')}}
+n.textContent=f.length+' tools';g.innerHTML=f.map(x=>`<div class="card"><div class="chead">${{x.logo?`<img class="tlogo" src="../${{e(x.logo)}}" alt="" width="48" height="48">`:''}}<div><a class="tag" href="../category/${{x.cslug}}/">${{e(x.category)}}</a><h3><a href="../tool/${{x.slug}}/">${{e(x.name)}}</a></h3></div></div><div>${{e(x.description)}}</div></div>`).join('')}}
 fetch('../listings.json').then(r=>r.json()).then(d=>{{D=d;const p=new URLSearchParams(location.search);if(p.get('c'))c.value=p.get('c');r()}});q.oninput=r;c.onchange=r;
 if(document.modelContext&&document.modelContext.registerTool){{document.modelContext.registerTool({{name:'search_tools',description:'Search the Sats for Bots directory of Lightning/L402 tools for AI agents.',inputSchema:{{type:'object',properties:{{query:{{type:'string',description:'Keyword'}},category:{{type:'string',description:'Optional category'}}}}}},async execute({{query='',category=''}}){{const d=D.length?D:await (await fetch('../listings.json')).json();const t=query.toLowerCase();return {{content:[{{type:'text',text:JSON.stringify(d.filter(x=>(!category||x.category==category)&&(x.name+' '+x.description+' '+x.category).toLowerCase().includes(t)).map(x=>({{name:x.name,url:x.url,category:x.category,description:x.description,page:'https://satsforbots.com/tool/'+x.slug+'/'}})))}}]}}}}}})}}</script>''')
 for ct in cats:
@@ -115,7 +130,7 @@ for ct in cats:
     page(f'category/{slug(ct)}/index.html',ct,desc=f'{ct}: Lightning tools for AI agents that pay in Bitcoin.',body=f'<h1>{E(ct)}</h1><p>{len(xs)} tools. <a href="{{pre}}directory/">All tools</a></p>{sponsor_slot("featured")}<div class="grid">{"".join(map(card,xs))}</div>')
 for x in L:
     rel=[y for y in L if y['category']==x['category'] and y is not x]
-    page(f'tool/{x["slug"]}/index.html',x['name'],f'''<p><a href="{{pre}}directory/">← Directory</a></p><h1>{E(x["name"])}</h1><p><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a></p>
+    page(f'tool/{x["slug"]}/index.html',x['name'],f'''<p><a href="{{pre}}directory/">← Directory</a></p><div class="toolhead">{logo_img(x,"tlogo-lg",72)}<div><h1>{E(x["name"])}</h1><p><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a></p></div></div>
 <p style="font-size:1.15rem">{E(x["description"])}</p>{('<p class="note"><strong>Note:</strong> '+E(NOTES[x["slug"]])+((' <a href="'+E(NOTE_LINKS[x["slug"]])+'" rel="noopener" target="_blank">Docs ↗</a>') if x["slug"] in NOTE_LINKS else '')+'</p>') if x["slug"] in NOTES else ""}<p><a class="btn" href="{E(x["url"])}" rel="noopener" target="_blank">Visit {E(x["name"])} ↗</a></p>
 <table><tr><th>Website</th><td><a href="{E(x["url"])}">{E(x["url"])}</a>{"".join(f'<br><a href="{E(u)}">{E(u)}</a>' for u in EXTRA_URLS.get(x["slug"],[]))}</td></tr><tr><th>Category</th><td>{E(x["category"])}</td></tr><tr><th>Last verified</th><td>{VERIFIED.get(x["slug"],TODAY)}</td></tr></table>
 {"<h2>Related</h2><div class='grid'>"+"".join(map(card,rel))+"</div>" if rel else ""}''',x['description'],og=f'og/{x["slug"]}.png')

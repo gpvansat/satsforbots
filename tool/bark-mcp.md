@@ -20,20 +20,25 @@ Note: Not a Lightning node. bark-mcp drives a barkd wallet on Ark, a separate Bi
 ## Related
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/)
+
 MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/)
+
 Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)
+
 Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Spark MCP](https://satsforbots.com/tool/spark-mcp/)
+
 Official MCP server for Spark wallets: agents create and pay Lightning invoices. Spark is a separate Bitcoin layer that connects to Lightning; keys stay local, but transfers rely on Spark operators
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [402-mcp](https://satsforbots.com/tool/402-mcp/)
+
 MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated endpoints over NWC within spend limits you set

@@ -19,8 +19,10 @@ Chaumian ecash protocol on Bitcoin/Lightning used for private agent micropayment
 ## Related
 [Protocols](https://satsforbots.com/category/protocols/)
 ### [L402 Protocol Spec](https://satsforbots.com/tool/l402-protocol-spec/)
+
 Specification for HTTP 402 Lightning payment authentication with macaroons
 
 [Protocols](https://satsforbots.com/category/protocols/)
 ### [Nostr Wallet Connect (NWC)](https://satsforbots.com/tool/nostr-wallet-connect-nwc/)
+
 Open protocol for apps and agents to control a remote Lightning wallet with scoped permissions
