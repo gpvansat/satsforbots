@@ -17,7 +17,14 @@ PAGES=[]
 MDS=[]
 CSS="""*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1c1c1c;background:#fbfaf7}
 a{color:#c25a00}header{background:#111;color:#fff}header .w{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;padding:.8rem 1rem}
-header a{color:#ddd;text-decoration:none}header .logo{color:#f7931a;font-weight:800;font-size:1.2rem;margin-right:auto;display:flex;align-items:center;gap:.5rem}
+header a{color:#ddd;text-decoration:none}header .logo{color:#f7931a;font-weight:800;font-size:1.2rem;display:flex;align-items:center;gap:.5rem}
+header .nav-left{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}
+header .nav-right{display:flex;flex-wrap:wrap;gap:.4rem .45rem;align-items:center;margin-left:auto}
+header .nav-btn{background:#fff;color:#111;font-weight:700;border-radius:6px;padding:.35rem .75rem;font-size:.9rem;line-height:1.2}
+header .nav-btn:hover{background:#f0f0f0;color:#111}
+header .nav-submit{background:#f7931a;color:#111}
+header .nav-submit:hover{background:#e08616;color:#111}
+@media (max-width:700px){header .w{gap:.35rem .75rem}header .nav-left{gap:.35rem .9rem}header .nav-right{width:100%;justify-content:flex-end;margin-top:.15rem}header .nav-btn{padding:.32rem .65rem;font-size:.85rem}}
 .w{max-width:1040px;margin:0 auto;padding:1rem}h1{line-height:1.2}.hero{padding:2.5rem 0 1rem}.hero h1{font-size:2.2rem;margin:0 0 .5rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
 .card{background:#fff;border:1px solid #e7e3da;border-radius:10px;padding:1rem}.card h3{margin:.1rem 0 .3rem;font-size:1.05rem}
@@ -30,6 +37,8 @@ form input,form textarea,form select{width:100%;padding:.6rem;border:1px solid #
 .slot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:transparent;color:inherit;border:1px dashed #e0a060;border-radius:12px;padding:14px 18px;margin:26px 0;text-decoration:none}.slot .tx{flex:1 1 18rem;min-width:0}.slot .st{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;font-weight:800;margin-bottom:2px}.slot .d{display:block;color:#666;font-size:15px;font-weight:400}.slot .c{flex:0 0 auto;color:#c25a00;font-weight:400;font-size:15px;white-space:nowrap}.slot.filled img{height:28px;width:auto;vertical-align:middle;margin-right:.5rem}
 
 
+.feat{position:relative}.feat .fhead{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin:0 0 .65rem}.feat .flogo{width:48px;height:48px;border-radius:10px;object-fit:contain;background:#f6f3ec;flex:0 0 48px;display:block}.feat .sale{position:absolute;top:8px;right:8px;font-size:.72rem;font-weight:700;color:#8a4200;background:#fff3e3;border:1px dashed #e0a060;border-radius:99px;padding:.2rem .6rem;text-decoration:none;white-space:nowrap;line-height:1.25;z-index:1}.feat .sale:hover{background:#ffe8c7}
+@media (max-width:420px){.feat .flogo{width:40px;height:40px;flex-basis:40px}.feat .sale{font-size:.68rem;padding:.16rem .5rem;top:6px;right:6px}}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid #e7e3da;padding:.5rem;text-align:left;vertical-align:top}"""
 CSS_V=hashlib.md5(CSS.encode()).hexdigest()[:8]
 def page(path,title,body,desc="Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.",og="og-image.png"):
@@ -37,7 +46,8 @@ def page(path,title,body,desc="Directory and weekly newsletter for AI agents tha
     url=SITE+path.replace('index.html','')
     PAGES.append(url)
     mdp=('index' if path=='index.html' else path[:-len('/index.html')])+'.md'
-    nav=''.join(f'<a href="{pre}{h}">{t}</a>' for h,t in [('directory/','Directory'),('learn/','Learn'),('launches/','Launch log'),('newsletter/','Newsletter'),('submit/','Submit'),('sponsor/','Sponsor'),('about/','About')])
+    nav_left=''.join(f'<a href="{pre}{h}">{t}</a>' for h,t in [('directory/','Directory'),('learn/','Learn'),('launches/','Launch log'),('about/','About')])
+    nav=f'<nav class="nav-left">{nav_left}</nav><nav class="nav-right"><a class="nav-btn" href="{pre}newsletter/">Newsletter</a><a class="nav-btn nav-submit" href="{pre}submit/">Submit</a><a class="nav-btn" href="{pre}sponsor/">Sponsor</a></nav>'
     doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} · Sats for Bots</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Sats for Bots"><meta property="og:title" content="{E(title)} · Sats for Bots"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
@@ -59,6 +69,17 @@ def sponsor_slot(kind,sponsor=None):
     t,d=SLOTS[kind]
     if sponsor: return f'<div class="slot filled"><div class="tx"><div class="st">Sponsored · Presented by</div><span class="d"><img src="{sponsor["logo"]}" alt="">{E(sponsor["name"])}: {E(sponsor["line"])}</span></div><a class="c" href="{sponsor["url"]}" rel="sponsored">Learn more →</a></div>'
     return f'<div class="slot" aria-label="{t} sponsor slot available"><div class="tx"><div class="st">Sponsor slot · Presented by</div><span class="d">This space is available. Reach builders who are wiring Bitcoin payments into AI agents.</span></div><a class="c" href="{{pre}}sponsor/">Advertise with satsforbots.com →</a></div>'
+# Per-slug logo files live in logos/. A sponsor media pack is dropped in as
+# logos/<slug>.png (svg/webp/jpg also work). Shared marks can be aliased below.
+LOGOS={'lightning-agent-tools':'lightning-labs.png','aperture':'lightning-labs.png'}
+def logo_file(slug):
+    for ext in ('.png','.svg','.webp','.jpg','.jpeg'):
+        if os.path.exists(os.path.join(ROOT,'logos',slug+ext)): return slug+ext
+    return LOGOS.get(slug)
+def feat_card(x):
+    lf=logo_file(x['slug'])
+    img=f'<img class="flogo" src="{{pre}}logos/{lf}" alt="" width="48" height="48">' if lf else ''
+    return f'<div class="card feat"><a class="sale" href="{{pre}}sponsor/">⚡ Slot for sale</a><div class="fhead">{img}</div><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3><div>{E(x["description"])}</div></div>'
 def card(x): return f'<div class="card"><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3><div>{E(x["description"])}</div></div>'
 SIGNUP='''<div class="box"><h2 style="margin-top:0">Get the weekly Sats for Bots brief</h2><p>New L402 tools, paid agent APIs and launches. One email a week.</p>
 <form action="https://buttondown.com/api/emails/embed-subscribe/gvansit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/gvansit','popupwindow')"><input type="email" name="email" id="bd-email" required placeholder="you@example.com" aria-label="Email"><input type="hidden" value="1" name="embed"> <button type="submit">Subscribe</button></form>
@@ -68,10 +89,16 @@ os.makedirs(OUT)
 for a in os.listdir(os.path.join(ROOT,'assets')): shutil.copy(os.path.join(ROOT,'assets',a),OUT)
 open(os.path.join(OUT,'style.css'),'w').write(CSS)
 open(os.path.join(OUT,'listings.json'),'w').write(json.dumps(L))
-feat=[x for x in L if x['name'] in ('Lightning Agent Tools','lnget','Alby MCP Server','Routstr','402 Index','Aperture')]
+FEAT_NAMES=('Lightning Agent Tools','barkget','Alby MCP Server','Routstr','402 Index','Aperture')
+_byname={x['name']:x for x in L}
+feat=[_byname[n] for n in FEAT_NAMES]
+os.makedirs(os.path.join(OUT,"logos"),exist_ok=True)
+for x in feat:
+    lf=logo_file(x['slug'])
+    if lf: shutil.copy(os.path.join(ROOT,'logos',lf),os.path.join(OUT,'logos',lf))
 page('index.html','Tools for AI agents that pay in Bitcoin',f'''<section class="hero"><h1>Tools for AI agents that pay in Bitcoin</h1>
 <p>A curated directory of Lightning/L402 frameworks, wallets, MCP servers and paid APIs, plus a weekly newsletter.</p>
-<a class="btn" href="{{pre}}directory/">Browse the directory</a></section><h2>Featured</h2><div class="grid">{"".join(map(card,feat))}</div>
+<a class="btn" href="{{pre}}directory/">Browse the directory</a></section><h2>Featured</h2><div class="grid">{"".join(map(feat_card,feat))}</div>
 <h2>Categories</h2><p>{" ".join(f'<a class="tag" href="{{pre}}category/{slug(c)}/">{E(c)} ({sum(x["category"]==c for x in L)})</a>' for c in cats)}</p>
 <h2>New this week</h2><p>Sats4AI joins the directory with 40+ L402 tools, Lightning Enable lets agents sell any API for sats with one call, and LNbits operators should upgrade to v1.7.1. <a href="{{pre}}launches/">See the launch log →</a></p>{sponsor_slot('spotlight')}{SIGNUP}''')
 opts=''.join(f'<option>{E(c)}</option>' for c in cats)

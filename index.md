@@ -10,29 +10,35 @@ A curated directory of Lightning/L402 frameworks, wallets, MCP servers and paid 
 
 [Browse the directory](https://satsforbots.com/directory/)
 ## Featured
+[⚡ Slot for sale](https://satsforbots.com/sponsor/)
 [Frameworks & Skills](https://satsforbots.com/category/frameworks-skills/)
 ### [Lightning Agent Tools](https://satsforbots.com/tool/lightning-agent-tools/)
 Lightning Labs' 7 open-source agent skills + MCP server to run a node, pay L402 APIs and host paid endpoints
 
+[⚡ Slot for sale](https://satsforbots.com/sponsor/)
 [Clients](https://satsforbots.com/category/clients/)
-### [lnget](https://satsforbots.com/tool/lnget/)
-L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402
+### [barkget](https://satsforbots.com/tool/barkget/)
+curl for HTTP 402 paywalls: pays L402 invoices from a Bark wallet, with per-host token caching and a spend cap
 
-[Seller Tools](https://satsforbots.com/category/seller-tools/)
-### [Aperture](https://satsforbots.com/tool/aperture/)
-L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
-
+[⚡ Slot for sale](https://satsforbots.com/sponsor/)
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/)
 MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
 
+[⚡ Slot for sale](https://satsforbots.com/sponsor/)
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [Routstr](https://satsforbots.com/tool/routstr/)
 Decentralized AI inference router: access top AI models with Bitcoin Lightning payments, permissionless and private
 
+[⚡ Slot for sale](https://satsforbots.com/sponsor/)
 [Directories](https://satsforbots.com/category/directories/)
 ### [402 Index](https://satsforbots.com/tool/402-index/)
 Index of paid L402/x402 API endpoints with health checks and MCP search
+
+[⚡ Slot for sale](https://satsforbots.com/sponsor/)
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Aperture](https://satsforbots.com/tool/aperture/)
+L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
 
 ## Categories
 [Clients (3)](https://satsforbots.com/category/clients/) [Directories (3)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (6)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (2)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (4)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (1)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (4)](https://satsforbots.com/category/sdks/) [Seller Tools (2)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
