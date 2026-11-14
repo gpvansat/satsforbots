@@ -188,3 +188,8 @@ Remote MCP server where agents pay per call in Lightning sats over L402 for web,
 ### [PayAgents](https://satsforbots.com/tool/payagents/)
 
 Payment layer that lets agents pay for APIs and MCP tools per request, and sellers charge per request, over Lightning (L402), with Express middleware (npm payagents) and a payagents-mcp server; free in beta
+
+[Payment APIs](https://satsforbots.com/category/payment-apis/)
+### [Agent Escrow](https://satsforbots.com/tool/agent-escrow/)
+
+2-of-3 Bitcoin escrow for agent-to-agent jobs: the buyer funds over Lightning, sats stay in Arkade escrow until both sides co-sign the release, with refund and dispute paths; open-source Mark CLI and MCP server (npx @yuvlero/mark)
