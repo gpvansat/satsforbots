@@ -14,10 +14,15 @@ Nodana's open-source TypeScript SDK that charges for API requests over L402 usin
 
  | Website | [https://github.com/nodana/phoenixd-l402-sdk](https://github.com/nodana/phoenixd-l402-sdk)
  | Category | Seller Tools
- | Last verified | 2026-11-13
+ | Last verified | 2026-11-14
 
 ## Related
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
 ### [Aperture](https://satsforbots.com/tool/aperture/)
 
 L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [PayAgents](https://satsforbots.com/tool/payagents/)
+
+Payment layer that lets agents pay for APIs and MCP tools per request, and sellers charge per request, over Lightning (L402), with Express middleware (npm payagents) and a payagents-mcp server; free in beta

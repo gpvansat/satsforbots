@@ -5,7 +5,7 @@
 Canonical: https://satsforbots.com/category/seller-tools/
 
 ## Seller Tools
-2 tools. [All tools](https://satsforbots.com/directory/)
+3 tools. [All tools](https://satsforbots.com/directory/)
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
@@ -18,3 +18,8 @@ L402 reverse proxy that gates any API behind Lightning payments, now with metere
 ### [Phoenixd L402 SDK](https://satsforbots.com/tool/phoenixd-l402-sdk/)
 
 Nodana's open-source TypeScript SDK that charges for API requests over L402 using your own Phoenixd node: issues Lightning invoices and verifies L402 credentials
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [PayAgents](https://satsforbots.com/tool/payagents/)
+
+Payment layer that lets agents pay for APIs and MCP tools per request, and sellers charge per request, over Lightning (L402), with Express middleware (npm payagents) and a payagents-mcp server; free in beta

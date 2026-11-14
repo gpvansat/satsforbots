@@ -183,3 +183,8 @@ Lightning Labs extension for the Pi coding agent that pays for its own LLM infer
 ### [Amazap](https://satsforbots.com/tool/amazap/)
 
 Remote MCP server where agents pay per call in Lightning sats over L402 for web, PDF and repo tools plus paid APIs from 402 Index
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [PayAgents](https://satsforbots.com/tool/payagents/)
+
+Payment layer that lets agents pay for APIs and MCP tools per request, and sellers charge per request, over Lightning (L402), with Express middleware (npm payagents) and a payagents-mcp server; free in beta

@@ -15,7 +15,7 @@ Note: Listed for its Lightning (L402, NWC) and Cashu coverage. It also tracks x4
 
  | Website | [https://satbotly.com](https://satbotly.com)
  | Category | Directories
- | Last verified | 2026-11-13
+ | Last verified | 2026-11-14
 
 ## Related
 [Directories](https://satsforbots.com/category/directories/)
