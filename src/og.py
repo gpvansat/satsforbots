@@ -1,6 +1,6 @@
 """Per-tool Open Graph cards (1200x630) for Sats for Bots."""
 from PIL import Image, ImageDraw, ImageFont
-import textwrap
+import os
 FONT='/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf'
 OR=(247,147,26);BG=(17,17,17);CREAM=(251,250,247)
 def F(sz,w='Bold'):
@@ -19,17 +19,69 @@ def fit(d,text,maxw,start,minsz):
     sz=start
     while sz>minsz and d.textlength(text,font=F(sz))>maxw: sz-=4
     return F(sz)
-def make(name,category,tagline,out):
+def _corner_alpha(im):
+    px=im.load(); w,h=im.size
+    return sum(px[x,y][3] for x,y in ((0,0),(w-1,0),(0,h-1),(w-1,h-1)))/4
+def _avg_luma(im):
+    acc=n=0
+    for r,g,b,a in im.get_flattened_data():
+        if a>16:
+            acc += (r*0.299+g*0.587+b*0.114)*(a/255); n+=1
+    return acc/n if n else 255
+def _fill(im):
+    data=im.get_flattened_data()
+    return sum(1 for p in data if p[3]>16)/len(data)
+def paste_logo(im, path, x, y, size, radius):
+    src=Image.open(path).convert('RGBA')
+    lw,lh=src.size
+    scale=min(size/lw,size/lh)
+    nw,nh=max(1,round(lw*scale)),max(1,round(lh*scale))
+    src=src.resize((nw,nh),Image.Resampling.LANCZOS)
+    already=_corner_alpha(src)<32
+    tile=Image.new('RGBA',(size,size),(0,0,0,0))
+    tile.paste(src,((size-nw)//2,(size-nh)//2),src)
+    if not already:
+        mask=Image.new('L',(size,size),0)
+        ImageDraw.Draw(mask).rounded_rectangle([0,0,size-1,size-1],radius=radius,fill=255)
+        rounded=Image.new('RGBA',(size,size),(0,0,0,0))
+        rounded.paste(tile,(0,0),mask)
+        tile=rounded
+    # Dark fills and thin line-art marks (e.g. Lightning Labs) sit on a plate
+    # so they don't disappear into the #111 background.
+    needs_plate=_avg_luma(tile)<50 or _fill(tile)<0.20
+    if needs_plate:
+        plate=Image.new('RGBA',(size,size),(0,0,0,0))
+        ImageDraw.Draw(plate).rounded_rectangle([0,0,size-1,size-1],radius=radius,fill=(42,42,42,255))
+        im.paste(plate,(x,y),plate)
+    im.paste(tile,(x,y),tile)
+    if not already or needs_plate:
+        ImageDraw.Draw(im).rounded_rectangle([x,y,x+size-1,y+size-1],radius=radius,outline=(70,70,70),width=2)
+def make(name,category,tagline,out,logo_path=None):
     im=Image.new('RGB',(1200,630),BG);d=ImageDraw.Draw(im)
     d.rectangle([0,0,1200,10],fill=OR)
-    logo(d,70,60,0.16);d.text((165,72),'Sats for Bots',font=F(38),fill=OR)
-    d.text((165,118),'satsforbots.com',font=F(24,'Regular'),fill=(170,170,170))
-    cf=F(26,'SemiBold');cw=d.textlength(category,font=cf)
-    d.rounded_rectangle([70,200,70+cw+44,248],radius=24,fill=(255,243,227));d.text((92,208),category,font=cf,fill=(138,66,0))
-    nf=fit(d,name,1060,92,48);d.text((70,272),name,font=nf,fill=CREAM)
-    tf=F(34,'Regular');lines=textwrap.wrap(tagline,58)
-    if len(lines)>3: lines=lines[:3];lines[2]=lines[2].rstrip(' ,.;:')+'…'
-    for i,l in enumerate(lines): d.text((70,400+i*46),l,font=tf,fill=(205,205,205))
-    d.text((70,570),'Lightning tools for AI agents that pay in Bitcoin',font=F(24,'Regular'),fill=(140,140,140))
-    logo(d,1040,520,0.15)
+    logo(d,48,36,0.12);d.text((122,44),'Sats for Bots',font=F(28),fill=OR)
+    d.text((122,80),'satsforbots.com',font=F(18,'Regular'),fill=(170,170,170))
+    LSIZE=260; radius=52
+    nf=fit(d,name,1040,72,44)
+    name_h=d.textbbox((0,0),name,font=nf)[3]-d.textbbox((0,0),name,font=nf)[1]
+    cf=F(24,'SemiBold');cw=d.textlength(category,font=cf)
+    badge_h=44
+    if logo_path and os.path.exists(logo_path):
+        stack=LSIZE+24+name_h+18+badge_h
+        top=130+max(0,(430-stack)//2)
+        lx=(1200-LSIZE)//2
+        paste_logo(im,logo_path,lx,top,LSIZE,radius)
+        name_y=top+LSIZE+24
+    else:
+        stack=name_h+18+badge_h
+        name_y=130+max(0,(430-stack)//2)
+    nw=d.textlength(name,font=nf)
+    d.text(((1200-nw)/2,name_y),name,font=nf,fill=CREAM)
+    badge_y=name_y+name_h+18
+    bx=(1200-cw-40)/2
+    d.rounded_rectangle([bx,badge_y,bx+cw+40,badge_y+badge_h],radius=22,fill=(255,243,227))
+    d.text((bx+20,badge_y+8),category,font=cf,fill=(138,66,0))
+    foot='Lightning tools for AI agents that pay in Bitcoin'
+    fw=d.textlength(foot,font=F(22,'Regular'))
+    d.text(((1200-fw)/2,578),foot,font=F(22,'Regular'),fill=(140,140,140))
     im.save(out,optimize=True)
