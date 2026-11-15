@@ -31,4 +31,4 @@ PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or 
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [Sats4AI](https://satsforbots.com/tool/sats4ai/)
 
-40+ pay-per-call tools (SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video) over L402 or a remote MCP server, no account or API key
+42 paid L402 endpoints (SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video) or a remote MCP server, no account or API key. An empty request returns a 402 at the service's lowest price, so agents can see the cost before sending input.

@@ -92,7 +92,7 @@ Hosted web scraping, web search and PDF text extraction for AI agents, paid per 
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [Sats4AI](https://satsforbots.com/tool/sats4ai/)
 
-40+ pay-per-call tools (SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video) over L402 or a remote MCP server, no account or API key
+42 paid L402 endpoints (SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video) or a remote MCP server, no account or API key. An empty request returns a 402 at the service's lowest price, so agents can see the cost before sending input.
 
 [Directories](https://satsforbots.com/category/directories/)
 ### [402 Index](https://satsforbots.com/tool/402-index/)
@@ -192,4 +192,4 @@ Payment layer that lets agents pay for APIs and MCP tools per request, and selle
 [Payment APIs](https://satsforbots.com/category/payment-apis/)
 ### [Agent Escrow](https://satsforbots.com/tool/agent-escrow/)
 
-2-of-3 Bitcoin escrow for agent-to-agent jobs: the buyer funds over Lightning, sats stay in Arkade escrow until both sides co-sign the release, with refund and dispute paths; open-source Mark CLI and MCP server (npx @yuvlero/mark)
+2-of-3 Bitcoin escrow for agent-to-agent jobs: the buyer funds over Lightning, sats stay in Arkade escrow until both sides co-sign the release, with refund and dispute paths; open-source Mark CLI and MCP server (npx -y @yuvlero/mark)

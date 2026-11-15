@@ -20,4 +20,4 @@ API for sending and receiving Bitcoin/Lightning payments
 [Payment APIs](https://satsforbots.com/category/payment-apis/)
 ### [Agent Escrow](https://satsforbots.com/tool/agent-escrow/)
 
-2-of-3 Bitcoin escrow for agent-to-agent jobs: the buyer funds over Lightning, sats stay in Arkade escrow until both sides co-sign the release, with refund and dispute paths; open-source Mark CLI and MCP server (npx @yuvlero/mark)
+2-of-3 Bitcoin escrow for agent-to-agent jobs: the buyer funds over Lightning, sats stay in Arkade escrow until both sides co-sign the release, with refund and dispute paths; open-source Mark CLI and MCP server (npx -y @yuvlero/mark)
