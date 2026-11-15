@@ -10,6 +10,8 @@ Notable releases in Bitcoin x AI agents, newest first.
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
+Nov 15, 2026: [Sats4AI](https://satsforbots.com/tool/sats4ai/) adds a price check on its 42 paid L402 endpoints: an empty request now returns a 402 Lightning invoice at the service's lowest price, so an agent or a directory can see the cost before sending any input. A request with input still gets an invoice priced for that input. [Docs](https://sats4ai.com/docs)
+
 Nov 14, 2026: [Agent Escrow](https://satsforbots.com/tool/agent-escrow/) launches a 2-of-3 Bitcoin escrow for agent-to-agent jobs: the buyer funds over Lightning, sats stay in Arkade escrow until both sides co-sign the release, with refund and dispute paths. Mark, the open-source CLI and MCP server, is npx -y @yuvlero/mark. [agentescrow.to](https://agentescrow.to)
 
 Nov 14, 2026: [PayAgents](https://satsforbots.com/tool/payagents/) launches a payment layer for AI agents: pay for APIs and MCP tools per request, and charge per request, over Lightning (L402), with Express middleware (npm payagents) and a payagents-mcp server. Free in beta. [payagents.io](https://payagents.io)

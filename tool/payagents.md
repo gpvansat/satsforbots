@@ -15,7 +15,7 @@ Note: Listed for its Lightning (L402) payments. It also supports USDC via x402. 
 
  | Website | [https://payagents.io](https://payagents.io)
  | Category | Seller Tools
- | Last verified | 2026-11-14
+ | Last verified | 2026-11-15
 
 ## Related
 [Seller Tools](https://satsforbots.com/category/seller-tools/)

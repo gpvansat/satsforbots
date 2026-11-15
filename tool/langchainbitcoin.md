@@ -14,7 +14,7 @@ LangChain tools letting agents hold sats and pay L402 APIs
 
  | Website | [https://github.com/lightninglabs/LangChainBitcoin](https://github.com/lightninglabs/LangChainBitcoin)
  | Category | Frameworks & Skills
- | Last verified | 2026-11-14
+ | Last verified | 2026-11-15
 
 ## Related
 [Frameworks & Skills](https://satsforbots.com/category/frameworks-skills/)

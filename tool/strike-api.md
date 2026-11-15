@@ -14,7 +14,7 @@ API for sending and receiving Bitcoin/Lightning payments
 
  | Website | [https://docs.strike.me](https://docs.strike.me)
  | Category | Payment APIs
- | Last verified | 2026-11-14
+ | Last verified | 2026-11-15
 
 ## Related
 [Payment APIs](https://satsforbots.com/category/payment-apis/)

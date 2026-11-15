@@ -14,7 +14,7 @@ Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 AP
 
  | Website | [https://lightningfaucet.com/ai-agents/](https://lightningfaucet.com/ai-agents/)
  | Category | MCP Servers
- | Last verified | 2026-11-14
+ | Last verified | 2026-11-15
 
 ## Related
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)

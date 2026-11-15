@@ -14,7 +14,7 @@ Decentralized AI inference router: access top AI models with Bitcoin Lightning p
 
  | Website | [https://routstr.com](https://routstr.com)
  | Category | Paid AI APIs
- | Last verified | 2026-11-14
+ | Last verified | 2026-11-15
 
 ## Related
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)

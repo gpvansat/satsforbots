@@ -14,7 +14,7 @@ Index of paid L402/x402 API endpoints with health checks and MCP search
 
  | Website | [https://402index.io](https://402index.io)
  | Category | Directories
- | Last verified | 2026-11-14
+ | Last verified | 2026-11-15
 
 ## Related
 [Directories](https://satsforbots.com/category/directories/)
