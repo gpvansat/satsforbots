@@ -14,7 +14,7 @@ Canonical: https://satsforbots.com/tool/sats4ai/
 
  | Website | [https://sats4ai.com](https://sats4ai.com)
  | Category | Paid AI APIs
- | Last verified | 2026-11-15
+ | Last verified | 2026-11-19
 
 ## Related
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
@@ -31,3 +31,8 @@ PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or 
 ### [402 AI Agent Tools](https://satsforbots.com/tool/402-ai-agent-tools/)
 
 Hosted web scraping, web search and PDF text extraction for AI agents, paid per request with Lightning via L402; 10 sats per call
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Bitrovas API](https://satsforbots.com/tool/bitrovas-api/)
+
+Pay-per-request utility APIs for agents over L402, no account: pre-sign PSBT check, address-poisoning check, document to Markdown, JSON and data-format checks, OpenTimestamps and Swiss QR-bill checks, most calls 10 to 100 sats

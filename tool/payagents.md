@@ -15,7 +15,7 @@ Note: Listed for its Lightning (L402) payments. It also supports USDC via x402. 
 
  | Website | [https://payagents.io](https://payagents.io)
  | Category | Seller Tools
- | Last verified | 2026-11-15
+ | Last verified | 2026-11-19
 
 ## Related
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
@@ -27,3 +27,8 @@ L402 reverse proxy that gates any API behind Lightning payments, now with metere
 ### [Phoenixd L402 SDK](https://satsforbots.com/tool/phoenixd-l402-sdk/)
 
 Nodana's open-source TypeScript SDK that charges for API requests over L402 using your own Phoenixd node: issues Lightning invoices and verifies L402 credentials
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Lightmeter](https://satsforbots.com/tool/lightmeter/)
+
+Lightning Labs' token-metering price server for Aperture: turns a provider's USD price list into msat per token, sells prepaid token bundles over L402, debits what each request actually used and reconciles against the provider's bill

@@ -193,3 +193,13 @@ Payment layer that lets agents pay for APIs and MCP tools per request, and selle
 ### [Agent Escrow](https://satsforbots.com/tool/agent-escrow/)
 
 2-of-3 Bitcoin escrow for agent-to-agent jobs: the buyer funds over Lightning, sats stay in Arkade escrow until both sides co-sign the release, with refund and dispute paths; open-source Mark CLI and MCP server (npx -y @yuvlero/mark)
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Lightmeter](https://satsforbots.com/tool/lightmeter/)
+
+Lightning Labs' token-metering price server for Aperture: turns a provider's USD price list into msat per token, sells prepaid token bundles over L402, debits what each request actually used and reconciles against the provider's bill
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Bitrovas API](https://satsforbots.com/tool/bitrovas-api/)
+
+Pay-per-request utility APIs for agents over L402, no account: pre-sign PSBT check, address-poisoning check, document to Markdown, JSON and data-format checks, OpenTimestamps and Swiss QR-bill checks, most calls 10 to 100 sats
