@@ -219,6 +219,7 @@ open(os.path.join(OUT,'CNAME'),'w').write('satsforbots.com\n')
 open(os.path.join(OUT,'.nojekyll'),'w').write('')
 wk=os.path.join(OUT,'.well-known'); os.makedirs(os.path.join(wk,'agent-skills','find-lightning-agent-tools'),exist_ok=True)
 open(os.path.join(wk,'api-catalog'),'w').write(json.dumps({"linkset":[{"anchor":SITE+"listings.json","item":[{"href":SITE+"listings.json","type":"application/json","title":"Sats for Bots directory dataset (read-only)"}],"service-desc":[{"href":SITE+"listings.json","type":"application/json"}],"service-doc":[{"href":SITE+"about-data/","type":"text/html"}],"status":[{"href":SITE+"listings.json"}]}]},indent=2))
+# ARD manifest: ai-catalog data model 1.0
 open(os.path.join(wk,'ai-catalog.json'),'w').write(json.dumps({
   "specVersion":"1.0",
   "host":{"displayName":"Sats for Bots","identifier":"did:web:satsforbots.com","documentationUrl":SITE+"about/","logoUrl":SITE+"logo.svg"},
