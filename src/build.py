@@ -216,6 +216,19 @@ page('about-data/index.html','About the data',desc='How to use the Sats for Bots
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in PAGES)+'</urlset>\n')
 open(os.path.join(OUT,'robots.txt'),'w').write('User-agent: *\nAllow: /\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\nSitemap: '+SITE+'sitemap.xml\nAgentmap: '+SITE+'.well-known/ai-catalog.json\n')
 open(os.path.join(OUT,'CNAME'),'w').write('satsforbots.com\n')
+open(os.path.join(OUT,'_headers'),'w').write("""/
+  Link: </.well-known/api-catalog>; rel="api-catalog"
+  Link: </.well-known/ai-catalog.json>; rel="describedby"; type="application/json"
+  Link: </listings.json>; rel="service-desc"; type="application/json"
+  Link: </llms.txt>; rel="describedby"; type="text/plain"
+  Link: </index.md>; rel="alternate"; type="text/markdown"
+/index.html
+  Link: </.well-known/api-catalog>; rel="api-catalog"
+  Link: </.well-known/ai-catalog.json>; rel="describedby"; type="application/json"
+  Link: </listings.json>; rel="service-desc"; type="application/json"
+  Link: </llms.txt>; rel="describedby"; type="text/plain"
+  Link: </index.md>; rel="alternate"; type="text/markdown"
+""")
 open(os.path.join(OUT,'.nojekyll'),'w').write('')
 wk=os.path.join(OUT,'.well-known'); os.makedirs(os.path.join(wk,'agent-skills','find-lightning-agent-tools'),exist_ok=True)
 open(os.path.join(wk,'api-catalog'),'w').write(json.dumps({"linkset":[{"anchor":SITE+"listings.json","item":[{"href":SITE+"listings.json","type":"application/json","title":"Sats for Bots directory dataset (read-only)"}],"service-desc":[{"href":SITE+"listings.json","type":"application/json"}],"service-doc":[{"href":SITE+"about-data/","type":"text/html"}],"status":[{"href":SITE+"listings.json"}]}]},indent=2))
