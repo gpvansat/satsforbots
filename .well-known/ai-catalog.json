@@ -1,17 +1,18 @@
 {
-  "name": "Sats for Bots",
-  "description": "Curated directory of Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents that pay in Bitcoin.",
-  "url": "https://satsforbots.com/",
-  "contact": "hello@satsforbots.com",
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Sats for Bots",
+    "identifier": "did:web:satsforbots.com",
+    "documentationUrl": "https://satsforbots.com/about/",
+    "logoUrl": "https://satsforbots.com/logo.svg"
+  },
   "entries": [
     {
-      "id": "directory-dataset",
-      "type": "dataset",
-      "name": "Sats for Bots listings",
-      "description": "Read-only JSON array of 39 hand-verified Lightning agent tools (name, url, category, description).",
+      "identifier": "urn:air:satsforbots.com:dataset:listings",
+      "displayName": "Sats for Bots listings",
+      "type": "application/json",
       "url": "https://satsforbots.com/listings.json",
-      "mediaType": "application/json",
-      "documentation": "https://satsforbots.com/about-data/",
+      "description": "Read-only JSON array of 39 hand-verified Lightning agent tools (name, url, category, description).",
       "representativeQueries": [
         "Which tools let an AI agent pay L402 APIs?",
         "MCP servers that give an agent a Lightning wallet",
@@ -20,16 +21,61 @@
       ]
     },
     {
-      "id": "llms-txt",
-      "type": "documentation",
-      "name": "llms.txt",
-      "description": "Plain-text site summary with links to markdown versions of every page.",
+      "identifier": "urn:air:satsforbots.com:docs:llms-txt",
+      "displayName": "llms.txt",
+      "type": "text/plain",
       "url": "https://satsforbots.com/llms.txt",
-      "mediaType": "text/plain",
+      "description": "Plain-text site summary with links to markdown versions of every page.",
       "representativeQueries": [
         "What is Sats for Bots?",
         "Explain L402 vs x402 vs NWC",
         "Latest Bitcoin x AI agent launches"
+      ]
+    },
+    {
+      "identifier": "urn:air:satsforbots.com:docs:verdicts",
+      "displayName": "Listing verdicts",
+      "type": "text/markdown",
+      "url": "https://satsforbots.com/verdicts.md",
+      "description": "Dated hands-on check of every listing (Working, Thin docs, Stale or Down) with evidence.",
+      "representativeQueries": [
+        "Which listed Lightning tools are working right now?",
+        "Are any Sats for Bots listings down or stale?",
+        "What was the latest verdict for Alby MCP Server?"
+      ]
+    },
+    {
+      "identifier": "urn:air:satsforbots.com:docs:launch-log",
+      "displayName": "Launch log",
+      "type": "text/markdown",
+      "url": "https://satsforbots.com/launches.md",
+      "description": "Dated record of new listings and verified launches on satsforbots.com.",
+      "representativeQueries": [
+        "What Lightning or L402 tools launched recently?",
+        "What is new on Sats for Bots this week?"
+      ]
+    },
+    {
+      "identifier": "urn:air:satsforbots.com:catalog:api",
+      "displayName": "API catalog",
+      "type": "application/linkset+json",
+      "url": "https://satsforbots.com/.well-known/api-catalog",
+      "description": "RFC 9727 API catalog (linkset) for the read-only listings.json dataset.",
+      "representativeQueries": [
+        "Where is the Sats for Bots API description?",
+        "How do I fetch the Lightning agent tools dataset?"
+      ]
+    },
+    {
+      "identifier": "urn:air:satsforbots.com:skill:find-lightning-agent-tools",
+      "displayName": "Find Lightning agent tools",
+      "type": "text/markdown",
+      "url": "https://satsforbots.com/.well-known/agent-skills/find-lightning-agent-tools/SKILL.md",
+      "description": "Agent skill that queries listings.json to find Lightning/L402 tools, wallets, MCP servers and paid APIs.",
+      "representativeQueries": [
+        "Find an MCP server that can pay a Lightning invoice",
+        "Which seller tools put an API behind L402?",
+        "Recommend a Lightning wallet for an AI agent"
       ]
     }
   ]

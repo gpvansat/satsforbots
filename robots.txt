@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Sitemap: https://satsforbots.com/sitemap.xml
+Agentmap: https://satsforbots.com/.well-known/ai-catalog.json
