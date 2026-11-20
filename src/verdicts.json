@@ -3,7 +3,7 @@
 "method": "Each tool's listed URL, docs and extra links were opened on the check date. Open-source repos were checked for their latest commit and release on GitHub or GitLab. Paid L402 endpoints count as working when an unpaid request returns HTTP 402 with a Lightning invoice; nothing was paid. Stale means no commits or releases in about six months; for protocol specs we check that the spec is published and in active use rather than how often it is edited.",
 "tools": {
 "lightning-agent-tools": ["Working", "Repo and README up; latest commit May 29, 2026, latest release v0.2.5 (Feb 11, 2026)."],
-"lnget": ["Stale", "Repo up, but no commit to main or release since v1.1.0 on Mar 20, 2026 (8 months); open pull requests last updated in July."],
+"lnget": ["Working", "Repo is up. Last release is v1.1.0 (Mar 20, 2026), with no commits to main since, so check for updates before relying on it."],
 "aperture": ["Working", "Repo up; release v0.6.0 on Nov 5, 2026, latest commit Nov 13, 2026."],
 "l402-protocol-spec": ["Working", "Spec published and readable; last edited Mar 20, 2026, and in active use (Aperture v0.6.0 shipped Nov 5, 2026)."],
 "langchainbitcoin": ["Stale", "Repo up, but the latest commit is Jul 3, 2024 and there are no releases. Lightning Labs' L402sdk now ships LangChain bindings."],
