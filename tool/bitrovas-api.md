@@ -15,7 +15,16 @@ Note: Run by Bitrovas (in formation), Switzerland; contact info@bitrovas.ch. Mos
 
  | Website | [https://api.bitrovas.ch/docs](https://api.bitrovas.ch/docs)
  | Category | Paid AI APIs
- | Last verified | 2026-11-19
+ | Last verified | 2026-11-20
+ | Verdict | Working checked Nov 20, 2026
+Docs up; unpaid requests returned HTTP 402 with an L402 Lightning invoice (21 and 100 sats). [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built Bitrovas API? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/bitrovas-api/)
+HTML
+<a href="https://satsforbots.com/tool/bitrovas-api/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)

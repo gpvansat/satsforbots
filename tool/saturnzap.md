@@ -14,7 +14,16 @@ Open-source, non-custodial Lightning wallet for autonomous agents: runs its own 
 
  | Website | [https://github.com/lqwdtech/SaturnZap](https://github.com/lqwdtech/SaturnZap)
  | Category | Wallets & Nodes
- | Last verified | 2026-11-19
+ | Last verified | 2026-11-20
+ | Verdict | Working checked Nov 20, 2026
+Repo up; release v1.4.1 on Sep 25, 2026; docs site saturnzap.ai up. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built SaturnZap? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/saturnzap/)
+HTML
+<a href="https://satsforbots.com/tool/saturnzap/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)

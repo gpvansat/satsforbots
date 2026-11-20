@@ -17,6 +17,15 @@ Note: Service check (Nov 19, 2026): the hosted API at api-ia-datos.onrender.com 
 [https://api-ia-datos.onrender.com](https://api-ia-datos.onrender.com)
  | Category | Paid AI APIs
  | Last verified | 2026-11-12
+ | Verdict | Down checked Nov 20, 2026
+The hosted API (api-ia-datos.onrender.com) returns HTTP 503 with a page saying the service was suspended by its owner, first seen Nov 19, 2026 and again Nov 20. The GitHub repo is still up. Owner notified. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built 402 AI Agent Tools? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/402-ai-agent-tools/)
+HTML
+<a href="https://satsforbots.com/tool/402-ai-agent-tools/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)

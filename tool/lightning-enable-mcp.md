@@ -14,7 +14,16 @@ Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND 
 
  | Website | [https://docs.lightningenable.com](https://docs.lightningenable.com)
  | Category | MCP Servers
- | Last verified | 2026-11-19
+ | Last verified | 2026-11-20
+ | Verdict | Working checked Nov 20, 2026
+Docs up; the public test endpoint returned HTTP 402 with an L402 Lightning invoice, MCP repo updated Nov 14, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built Lightning Enable MCP? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/lightning-enable-mcp/)
+HTML
+<a href="https://satsforbots.com/tool/lightning-enable-mcp/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)

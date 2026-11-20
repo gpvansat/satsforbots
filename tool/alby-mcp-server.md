@@ -14,7 +14,16 @@ MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
 
  | Website | [https://github.com/getAlby/mcp](https://github.com/getAlby/mcp)
  | Category | MCP Servers
- | Last verified | 2026-11-19
+ | Last verified | 2026-11-20
+ | Verdict | Working checked Nov 20, 2026
+Repo up; release v1.1.2 on Oct 2, 2026, latest commit Oct 21, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built Alby MCP Server? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/alby-mcp-server/)
+HTML
+<a href="https://satsforbots.com/tool/alby-mcp-server/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)

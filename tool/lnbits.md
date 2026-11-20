@@ -15,7 +15,16 @@ Note: Security update (Nov 11, 2026): LNbits v1.7.0 fixed the vulnerability foun
 
  | Website | [https://lnbits.com](https://lnbits.com)
  | Category | Wallets & Nodes
- | Last verified | 2026-11-19
+ | Last verified | 2026-11-20
+ | Verdict | Working checked Nov 20, 2026
+Site and docs up; release v1.7.1 on Nov 11, 2026, commits on Nov 20, 2026. Run v1.7.1 or later (see note). [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built LNbits? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/lnbits/)
+HTML
+<a href="https://satsforbots.com/tool/lnbits/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)

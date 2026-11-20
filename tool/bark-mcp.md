@@ -16,6 +16,15 @@ Note: Not a Lightning node. bark-mcp drives a barkd wallet on Ark, a separate Bi
  | Website | [https://gitlab.com/ark-bitcoin/labs/bark-mcp](https://gitlab.com/ark-bitcoin/labs/bark-mcp)
  | Category | MCP Servers
  | Last verified | 2026-10-29
+ | Verdict | Working checked Nov 20, 2026
+Repo up; latest commit Nov 17, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built bark-mcp? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/bark-mcp/)
+HTML
+<a href="https://satsforbots.com/tool/bark-mcp/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)

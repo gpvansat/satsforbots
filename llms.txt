@@ -4,6 +4,8 @@
 
 All listings are Lightning-only and hand-verified. Dataset: https://satsforbots.com/listings.json (read-only JSON). Contact: hello@satsforbots.com
 
+Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): https://satsforbots.com/verdicts/. Listed tools can show the "Listed in Sats for Bots" README badge: https://satsforbots.com/badge/
+
 ## Key pages
 - [Tools for AI agents that pay in Bitcoin](https://satsforbots.com/index.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Directory](https://satsforbots.com/directory.md): Search and filter Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents.
@@ -12,6 +14,8 @@ All listings are Lightning-only and hand-verified. Dataset: https://satsforbots.
 - [About the data](https://satsforbots.com/about-data.md): How to use the Sats for Bots listings dataset (listings.json): fields, license and update cadence.
 - [Submit a tool](https://satsforbots.com/submit.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Sponsor](https://satsforbots.com/sponsor.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
+- [Listed in Sats for Bots badge](https://satsforbots.com/badge.md): A README badge for tools listed on satsforbots.com, with copyable Markdown and HTML.
+- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 39 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 - [About](https://satsforbots.com/about.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Newsletter](https://satsforbots.com/newsletter.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 

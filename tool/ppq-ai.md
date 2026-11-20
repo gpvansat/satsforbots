@@ -14,7 +14,16 @@ PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or 
 
  | Website | [https://ppq.ai](https://ppq.ai)
  | Category | Paid AI APIs
- | Last verified | 2026-11-19
+ | Last verified | 2026-11-20
+ | Verdict | Working checked Nov 20, 2026
+Site and API docs up; the API answers and asks for a credit ID or key. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built PPQ.ai? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/ppq-ai/)
+HTML
+<a href="https://satsforbots.com/tool/ppq-ai/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)

@@ -14,7 +14,16 @@ JavaScript SDK for NWC wallet payments from apps and agents
 
  | Website | [https://github.com/getAlby/js-sdk](https://github.com/getAlby/js-sdk)
  | Category | SDKs
- | Last verified | 2026-11-19
+ | Last verified | 2026-11-20
+ | Verdict | Working checked Nov 20, 2026
+Repo up; release v9.0.0 on Oct 27, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built Alby JS SDK? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/alby-js-sdk/)
+HTML
+<a href="https://satsforbots.com/tool/alby-js-sdk/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [SDKs](https://satsforbots.com/category/sdks/)

@@ -14,7 +14,16 @@ Index of paid L402/x402 API endpoints with health checks and MCP search
 
  | Website | [https://402index.io](https://402index.io)
  | Category | Directories
- | Last verified | 2026-11-19
+ | Last verified | 2026-11-20
+ | Verdict | Working checked Nov 20, 2026
+Site up; its public API returned live service listings, repo updated Oct 28, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built 402 Index? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/402-index/)
+HTML
+<a href="https://satsforbots.com/tool/402-index/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Directories](https://satsforbots.com/category/directories/)

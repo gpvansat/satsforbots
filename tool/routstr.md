@@ -14,7 +14,16 @@ Decentralized AI inference router: access top AI models with Bitcoin Lightning p
 
  | Website | [https://routstr.com](https://routstr.com)
  | Category | Paid AI APIs
- | Last verified | 2026-11-19
+ | Last verified | 2026-11-20
+ | Verdict | Working checked Nov 20, 2026
+Site, docs and chat up; routstr-core release v0.5.1 on Nov 16, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built Routstr? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/routstr/)
+HTML
+<a href="https://satsforbots.com/tool/routstr/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)

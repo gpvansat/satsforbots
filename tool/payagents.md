@@ -15,7 +15,16 @@ Note: Listed for its Lightning (L402) payments. It also supports USDC via x402. 
 
  | Website | [https://payagents.io](https://payagents.io)
  | Category | Seller Tools
- | Last verified | 2026-11-19
+ | Last verified | 2026-11-20
+ | Verdict | Working checked Nov 20, 2026
+Site, docs, app and demo up; npm payagents-mcp 0.1.2 published Aug 22, 2026. Free in beta. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built PayAgents? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/payagents/)
+HTML
+<a href="https://satsforbots.com/tool/payagents/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Seller Tools](https://satsforbots.com/category/seller-tools/)

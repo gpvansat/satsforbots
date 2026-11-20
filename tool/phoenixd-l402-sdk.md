@@ -14,7 +14,16 @@ Nodana's open-source TypeScript SDK that charges for API requests over L402 usin
 
  | Website | [https://github.com/nodana/phoenixd-l402-sdk](https://github.com/nodana/phoenixd-l402-sdk)
  | Category | Seller Tools
- | Last verified | 2026-11-19
+ | Last verified | 2026-11-20
+ | Verdict | Working checked Nov 20, 2026
+Repo up with README and docs; release v0.1.2 on Oct 16, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built Phoenixd L402 SDK? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/phoenixd-l402-sdk/)
+HTML
+<a href="https://satsforbots.com/tool/phoenixd-l402-sdk/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
