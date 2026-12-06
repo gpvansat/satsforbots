@@ -15,16 +15,16 @@ Note: Listed for its Lightning (L402) payments. Its catalog also shows x402 (USD
 
  | Website | [https://amazap.com](https://amazap.com)
  | Category | Marketplaces
- | Last verified | 2026-11-05
- | Verdict | Working checked Nov 20, 2026
-Site up; the remote MCP server (v0.5.23) answered and listed its priced tools. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
+Site up; the remote MCP server (v0.5.23) answered an initialize request. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Amazap? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
 Markdown
-[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/amazap/)
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/amazap/)
 HTML
-<a href="https://satsforbots.com/tool/amazap/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
+<a href="https://satsforbots.com/tool/amazap/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Marketplaces](https://satsforbots.com/category/marketplaces/)

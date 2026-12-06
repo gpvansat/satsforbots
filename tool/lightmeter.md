@@ -15,16 +15,16 @@ Note: Open source (MIT), no tagged release yet; build from source with Go 1.26.1
 
  | Website | [https://github.com/lightninglabs/lightmeter](https://github.com/lightninglabs/lightmeter)
  | Category | Seller Tools
- | Last verified | 2026-11-20
- | Verdict | Working checked Nov 20, 2026
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
 Repo up with a full README; latest commit Nov 5, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Lightmeter? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
 Markdown
-[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/lightmeter/)
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/lightmeter/)
 HTML
-<a href="https://satsforbots.com/tool/lightmeter/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
+<a href="https://satsforbots.com/tool/lightmeter/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
@@ -41,3 +41,13 @@ Nodana's open-source TypeScript SDK that charges for API requests over L402 usin
 ### [PayAgents](https://satsforbots.com/tool/payagents/)
 
 Payment layer that lets agents pay for APIs and MCP tools per request, and sellers charge per request, over Lightning (L402), with Express middleware (npm payagents) and a payagents-mcp server; free in beta
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [ngx-l402](https://satsforbots.com/tool/ngx-l402/)
+
+Open-source nginx module that puts an L402 Lightning paywall in front of any HTTP API or MCP server, with per-tool MCP pricing (l402_mcp, new in v1.4.0), optional Cashu payments and LND, LNC, CLN, Eclair, LNURL, NWC and BOLT12 backends
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [barkgate](https://satsforbots.com/tool/barkgate/)
+
+Second's open-source 402 payment gateway on a Bark (barkd) wallet, like Aperture without a Lightning node: unpaid requests get an Aperture-compatible L402 Lightning invoice or an Ark 402 offer, and each payment opens a credit line that requests draw down

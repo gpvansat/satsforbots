@@ -15,16 +15,16 @@ Note: Listed for its Lightning (L402, NWC) and Cashu coverage. It also tracks x4
 
  | Website | [https://satbotly.com](https://satbotly.com)
  | Category | Directories
- | Last verified | 2026-11-20
- | Verdict | Working checked Nov 20, 2026
-Site up with L402, Cashu, wallet and MCP sections. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
+Site up; it describes itself as a directory of whether an AI agent can pay with Bitcoin, Lightning or USDC. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built SatBotly? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
 Markdown
-[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/satbotly/)
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/satbotly/)
 HTML
-<a href="https://satsforbots.com/tool/satbotly/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
+<a href="https://satsforbots.com/tool/satbotly/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Directories](https://satsforbots.com/category/directories/)

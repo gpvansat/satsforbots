@@ -30,6 +30,6 @@ Launch prices. Longer bookings save 10% for a month and 20% for three months.
 Only tools listed on satsforbots.com can sponsor. Don't see your tool? [List with us](https://satsforbots.com/submit/) before you can sponsor. Send your logo with your sponsorship and it's shown with your listing.
 
 ## See the slots
-Open slots are marked on the site, so you can see exactly where your branding would go: [home page](https://satsforbots.com/index.html), [directory](https://satsforbots.com/directory/) (and every category page), [launch log](https://satsforbots.com/launches/) and [newsletter](https://satsforbots.com/newsletter/). Sponsored placements are always labeled.
+Open slots are marked on the site, so you can see exactly where your branding would go: [home page](https://satsforbots.com/), [directory](https://satsforbots.com/directory/) (and every category page), [launch log](https://satsforbots.com/launches/) and [newsletter](https://satsforbots.com/newsletter/). Sponsored placements are always labeled.
 
 Instant Lightning checkout is coming soon. To book a slot now, email [hello@satsforbots.com](mailto:hello@satsforbots.com?subject=Sponsorship) with your tool and how long you'd like.

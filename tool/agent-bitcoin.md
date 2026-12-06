@@ -14,16 +14,16 @@ Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your
 
  | Website | [https://github.com/gpu7/agent-bitcoin](https://github.com/gpu7/agent-bitcoin)
  | Category | SDKs
- | Last verified | 2026-11-20
- | Verdict | Working checked Nov 20, 2026
-Repo up with a full README; latest commit Nov 10, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
+Repo up with a full README; release v27.1.3 on Nov 22, 2026, latest commit Nov 25, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built agent-bitcoin? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
 Markdown
-[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/agent-bitcoin/)
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/agent-bitcoin/)
 HTML
-<a href="https://satsforbots.com/tool/agent-bitcoin/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
+<a href="https://satsforbots.com/tool/agent-bitcoin/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [SDKs](https://satsforbots.com/category/sdks/)

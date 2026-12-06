@@ -14,27 +14,22 @@ Decentralized AI inference router: access top AI models with Bitcoin Lightning p
 
  | Website | [https://routstr.com](https://routstr.com)
  | Category | Paid AI APIs
- | Last verified | 2026-11-20
- | Verdict | Working checked Nov 20, 2026
-Site, docs and chat up; routstr-core release v0.5.1 on Nov 16, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
+Site and docs up; routstr-core release v0.5.1 on Nov 16, 2026, latest commit Dec 3, 2026; routstr-chat updated Dec 1, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Routstr? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
 Markdown
-[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/routstr/)
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/routstr/)
 HTML
-<a href="https://satsforbots.com/tool/routstr/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
+<a href="https://satsforbots.com/tool/routstr/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [PPQ.ai](https://satsforbots.com/tool/ppq-ai/)
 
 PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or registration; featured as a Bitcoin Lightning app
-
-[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
-### [402 AI Agent Tools](https://satsforbots.com/tool/402-ai-agent-tools/)
-
-Hosted web scraping, web search and PDF text extraction for AI agents, paid per request with Lightning via L402; 10 sats per call
 
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [Sats4AI](https://satsforbots.com/tool/sats4ai/)
@@ -45,3 +40,8 @@ Hosted web scraping, web search and PDF text extraction for AI agents, paid per 
 ### [Bitrovas API](https://satsforbots.com/tool/bitrovas-api/)
 
 Pay-per-request utility APIs for agents over L402, no account: pre-sign PSBT check, address-poisoning check, document to Markdown, JSON and data-format checks, OpenTimestamps and Swiss QR-bill checks, most calls 10 to 100 sats
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Lampo](https://satsforbots.com/tool/lampo/)
+
+pi402 seller of Kimi, GLM, DeepSeek and Nemotron models through one OpenAI-compatible API, paid in token bundles over L402 with no account or API key; its open-source l402-bridge lets OpenAI-compatible tools pay from any NWC wallet

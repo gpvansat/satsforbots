@@ -4,7 +4,7 @@
 
 All listings are Lightning-only and hand-verified. Dataset: https://satsforbots.com/listings.json (read-only JSON). Contact: hello@satsforbots.com
 
-Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): https://satsforbots.com/verdicts/. Listed tools can show the "Listed in Sats for Bots" README badge: https://satsforbots.com/badge/
+Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): https://satsforbots.com/verdicts/. Listed tools can show the "Listed on Sats for Bots" README badge: https://satsforbots.com/badge/
 
 ## Key pages
 - [Tools for AI agents that pay in Bitcoin](https://satsforbots.com/index.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
@@ -14,8 +14,8 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [About the data](https://satsforbots.com/about-data.md): How to use the Sats for Bots listings dataset (listings.json): fields, license and update cadence.
 - [Submit a tool](https://satsforbots.com/submit.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Sponsor](https://satsforbots.com/sponsor.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
-- [Listed in Sats for Bots badge](https://satsforbots.com/badge.md): A README badge for tools listed on satsforbots.com, with copyable Markdown and HTML.
-- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 39 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+- [Listed on Sats for Bots badge](https://satsforbots.com/badge.md): A README badge for tools listed on satsforbots.com, with copyable Markdown and HTML.
+- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 44 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 - [About](https://satsforbots.com/about.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Newsletter](https://satsforbots.com/newsletter.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 
@@ -35,7 +35,6 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Cashu](https://satsforbots.com/tool/cashu.md): Chaumian ecash protocol on Bitcoin/Lightning used for private agent micropayments
 - [Routstr](https://satsforbots.com/tool/routstr.md): Decentralized AI inference router: access top AI models with Bitcoin Lightning payments, permissionless and private
 - [PPQ.ai](https://satsforbots.com/tool/ppq-ai.md): PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or registration; featured as a Bitcoin Lightning app
-- [402 AI Agent Tools](https://satsforbots.com/tool/402-ai-agent-tools.md): Hosted web scraping, web search and PDF text extraction for AI agents, paid per request with Lightning via L402; 10 sats per call
 - [Sats4AI](https://satsforbots.com/tool/sats4ai.md): 42 paid L402 endpoints (SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video) or a remote MCP server, no account or API key. An empty request returns a 402 at the service's lowest price, so agents can see the cost before sending input.
 - [402 Index](https://satsforbots.com/tool/402-index.md): Index of paid L402/x402 API endpoints with health checks and MCP search
 - [Satring](https://satsforbots.com/tool/satring.md): Curated directory of L402/x402 paid APIs for AI agents
@@ -59,6 +58,12 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Agent Escrow](https://satsforbots.com/tool/agent-escrow.md): 2-of-3 Bitcoin escrow for agent-to-agent jobs: the buyer funds over Lightning, sats stay in Arkade escrow until both sides co-sign the release, with refund and dispute paths; open-source Mark CLI and MCP server (npx -y @yuvlero/mark)
 - [Lightmeter](https://satsforbots.com/tool/lightmeter.md): Lightning Labs' token-metering price server for Aperture: turns a provider's USD price list into msat per token, sells prepaid token bundles over L402, debits what each request actually used and reconciles against the provider's bill
 - [Bitrovas API](https://satsforbots.com/tool/bitrovas-api.md): Pay-per-request utility APIs for agents over L402, no account: pre-sign PSBT check, address-poisoning check, document to Markdown, JSON and data-format checks, OpenTimestamps and Swiss QR-bill checks, most calls 10 to 100 sats
+- [send21](https://satsforbots.com/tool/send21.md): Non-custodial pay links and payment drafts for people and AI agents: creates Lightning invoices from a Lightning address and confirms them with LUD-21 (an address without LUD-21 is refused); the payer signs and sends it from their own wallet. REST API and MCP server. Also on-chain BTC and other crypto rails.
+- [ngx-l402](https://satsforbots.com/tool/ngx-l402.md): Open-source nginx module that puts an L402 Lightning paywall in front of any HTTP API or MCP server, with per-tool MCP pricing (l402_mcp, new in v1.4.0), optional Cashu payments and LND, LNC, CLN, Eclair, LNURL, NWC and BOLT12 backends
+- [barkgate](https://satsforbots.com/tool/barkgate.md): Second's open-source 402 payment gateway on a Bark (barkd) wallet, like Aperture without a Lightning node: unpaid requests get an Aperture-compatible L402 Lightning invoice or an Ark 402 offer, and each payment opens a credit line that requests draw down
+- [Lampo](https://satsforbots.com/tool/lampo.md): pi402 seller of Kimi, GLM, DeepSeek and Nemotron models through one OpenAI-compatible API, paid in token bundles over L402 with no account or API key; its open-source l402-bridge lets OpenAI-compatible tools pay from any NWC wallet
+- [Loop MCP](https://satsforbots.com/tool/loop-mcp.md): Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check
+- [Clean Web](https://satsforbots.com/tool/clean-web.md): Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.
 
 ## Categories
 - [Clients](https://satsforbots.com/category/clients.md)

@@ -12,7 +12,7 @@
       "displayName": "Sats for Bots listings",
       "type": "application/json",
       "url": "https://satsforbots.com/listings.json",
-      "description": "Read-only JSON array of 39 hand-verified Lightning agent tools (name, url, category, description).",
+      "description": "Read-only JSON array of 44 hand-verified Lightning agent tools (name, url, category, description).",
       "representativeQueries": [
         "Which tools let an AI agent pay L402 APIs?",
         "MCP servers that give an agent a Lightning wallet",

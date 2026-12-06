@@ -15,16 +15,16 @@ Note: Agent Skill Pack: Voltage now ships a voltage-api skill for Claude Code, C
 
  | Website | [https://voltage.cloud](https://voltage.cloud)
  | Category | Wallets & Nodes
- | Last verified | 2026-11-20
- | Verdict | Working checked Nov 20, 2026
-Site and docs up, including the agent-skills page; agent-skills repo updated Oct 2, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
+Site and docs up, including the agent-skills page; agent-skills repo last commit Oct 2, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Voltage? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
 Markdown
-[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/voltage/)
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/voltage/)
 HTML
-<a href="https://satsforbots.com/tool/voltage/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
+<a href="https://satsforbots.com/tool/voltage/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Wallets & Nodes](https://satsforbots.com/category/wallets-nodes/)

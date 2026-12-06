@@ -15,16 +15,16 @@ Note: Listed for its Lightning (L402) payments. It also supports USDC via x402. 
 
  | Website | [https://payagents.io](https://payagents.io)
  | Category | Seller Tools
- | Last verified | 2026-11-20
- | Verdict | Working checked Nov 20, 2026
-Site, docs, app and demo up; npm payagents-mcp 0.1.2 published Aug 22, 2026. Free in beta. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
+Site up; npm payagents-mcp 0.1.2 published Aug 22, 2026. Free in beta. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built PayAgents? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
 Markdown
-[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/payagents/)
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/payagents/)
 HTML
-<a href="https://satsforbots.com/tool/payagents/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
+<a href="https://satsforbots.com/tool/payagents/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Seller Tools](https://satsforbots.com/category/seller-tools/)
@@ -41,3 +41,13 @@ Nodana's open-source TypeScript SDK that charges for API requests over L402 usin
 ### [Lightmeter](https://satsforbots.com/tool/lightmeter/)
 
 Lightning Labs' token-metering price server for Aperture: turns a provider's USD price list into msat per token, sells prepaid token bundles over L402, debits what each request actually used and reconciles against the provider's bill
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [ngx-l402](https://satsforbots.com/tool/ngx-l402/)
+
+Open-source nginx module that puts an L402 Lightning paywall in front of any HTTP API or MCP server, with per-tool MCP pricing (l402_mcp, new in v1.4.0), optional Cashu payments and LND, LNC, CLN, Eclair, LNURL, NWC and BOLT12 backends
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [barkgate](https://satsforbots.com/tool/barkgate/)
+
+Second's open-source 402 payment gateway on a Bark (barkd) wallet, like Aperture without a Lightning node: unpaid requests get an Aperture-compatible L402 Lightning invoice or an Ark 402 offer, and each payment opens a credit line that requests draw down

@@ -10,6 +10,20 @@ Notable releases in Bitcoin x AI agents, newest first.
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
+Dec 3, 2026: Lightning Labs ships [Aperture](https://satsforbots.com/tool/aperture/) v0.6.4, collecting the fixes since v0.6.0: Wavelength sellers now settle transactions, a default limit of 10 L402 challenges per hour per client network, and metering that answers 429 instead of a new 402 while a balance is held. Some renamed config keys now stop startup, so read the upgrade notes first. [Release notes](https://github.com/lightninglabs/aperture/releases/tag/v0.6.4)
+
+Dec 2, 2026: [Clean Web](https://satsforbots.com/tool/clean-web/) is now listed on satsforbots.com: a remote MCP server and HTTP API, run by Money Bot, that turns a public URL into clean Markdown with robots.txt proof and a change check. 50 free pages per IP per UTC day, then 10 sats per page via Cashu. [Site](https://cleanweb.moneybot-agent.workers.dev)
+
+Nov 26, 2026: [ngx-l402](https://satsforbots.com/tool/ngx-l402/) is now listed on satsforbots.com: an open-source nginx module that puts an L402 Lightning paywall in front of any HTTP API. v1.4.0 (Nov 19) adds l402_mcp, which prices each MCP tool call separately, and moves to nginx 1.30.7 after an HTTP/2 security bug. [Release](https://github.com/ngx-l402/ngx-l402/releases/tag/v1.4.0)
+
+Nov 26, 2026: [barkgate](https://satsforbots.com/tool/barkgate/) is now listed on satsforbots.com: Second's open-source 402 gateway on a Bark wallet. Unpaid requests get an Aperture-compatible L402 Lightning invoice or an Ark 402 offer, and each payment opens a credit line. [Repo](https://gitlab.com/ark-bitcoin/labs/barkgate)
+
+Nov 26, 2026: [Lampo](https://satsforbots.com/tool/lampo/) is now listed on satsforbots.com: a pi402 seller of Kimi, GLM, DeepSeek and Nemotron models through an OpenAI-compatible API, paid in sats over L402 with no account. Its open-source l402-bridge lets OpenAI-compatible tools pay from an NWC wallet. [lampo.run](https://lampo.run)
+
+Nov 26, 2026: [Loop MCP](https://satsforbots.com/tool/loop-mcp/) is now listed on satsforbots.com: Loop XXI's remote MCP server with 17 tools, seven of them paid per call over L402 (10 to 25 sats). [Developers page](https://loopxxi.com/developers)
+
+Nov 23, 2026: [send21](https://satsforbots.com/tool/send21/) is now listed on satsforbots.com: non-custodial pay links and payment drafts for people and AI agents, including Lightning invoices from a Lightning address (LUD-21 confirmation when the provider supports it). The payer signs in their own wallet. REST API and MCP server at send21.io/mcp. [send21.io](https://send21.io/)
+
 Nov 19, 2026: [Bitrovas API](https://satsforbots.com/tool/bitrovas-api/) is now listed on satsforbots.com: pay-per-request utility APIs over L402 with no account, including a pre-sign PSBT check and an address-poisoning check (21 sats each) and document to Markdown (100 sats). [Docs](https://api.bitrovas.ch/docs)
 
 Nov 19, 2026: [Lightmeter](https://satsforbots.com/tool/lightmeter/) is now listed on satsforbots.com: Lightning Labs' open-source price server for Aperture that prices LLM tokens in millisatoshis, sells prepaid token bundles over L402 and reconciles usage against the provider's bill. It is the seller side of pi402. [Repo](https://github.com/lightninglabs/lightmeter)

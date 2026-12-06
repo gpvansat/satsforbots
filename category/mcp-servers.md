@@ -5,7 +5,7 @@
 Canonical: https://satsforbots.com/category/mcp-servers/
 
 ## MCP Servers
-6 tools. [All tools](https://satsforbots.com/directory/)
+8 tools. [All tools](https://satsforbots.com/directory/)
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
@@ -38,3 +38,13 @@ Second's MCP server that gives agents a Bark (barkd) wallet: pay Lightning invoi
 ### [402-mcp](https://satsforbots.com/tool/402-mcp/)
 
 MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated endpoints over NWC within spend limits you set
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Loop MCP](https://satsforbots.com/tool/loop-mcp/)
+
+Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Clean Web](https://satsforbots.com/tool/clean-web/)
+
+Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.

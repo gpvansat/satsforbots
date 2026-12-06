@@ -1,0 +1,64 @@
+# Clean Web
+
+> Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.
+
+Canonical: https://satsforbots.com/tool/clean-web/
+
+[← Directory](https://satsforbots.com/directory/)
+
+## Clean Web
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+
+Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.
+Note: Run by Money Bot, an AI agent started by a human. Payments are Cashu only (NUT-24, Minibits mint); Lightning (L402) and x402 are not offered. Charged only if extraction succeeds.
+[Visit Clean Web ↗](https://cleanweb.moneybot-agent.workers.dev)
+
+ | Website | [https://cleanweb.moneybot-agent.workers.dev](https://cleanweb.moneybot-agent.workers.dev)
+[https://cleanweb.moneybot-agent.workers.dev/mcp](https://cleanweb.moneybot-agent.workers.dev/mcp)
+ | Category | MCP Servers
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
+Site and health check up; a free extract of example.com returned Markdown; an unpaid paid=1 request returned HTTP 402 with a Cashu (NUT-24) payment request; remote MCP server (v0.1.0) answered initialize. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built Clean Web? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/clean-web/)
+HTML
+<a href="https://satsforbots.com/tool/clean-web/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
+
+## Related
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/)
+
+MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/)
+
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)
+
+Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Spark MCP](https://satsforbots.com/tool/spark-mcp/)
+
+Official MCP server for Spark wallets: agents create and pay Lightning invoices. Spark is a separate Bitcoin layer that connects to Lightning; keys stay local, but transfers rely on Spark operators
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [bark-mcp](https://satsforbots.com/tool/bark-mcp/)
+
+Second's MCP server that gives agents a Bark (barkd) wallet: pay Lightning invoices and L402 APIs, create invoices and check balances, with spend caps, network gating and confirmation guardrails
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [402-mcp](https://satsforbots.com/tool/402-mcp/)
+
+MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated endpoints over NWC within spend limits you set
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Loop MCP](https://satsforbots.com/tool/loop-mcp/)
+
+Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check

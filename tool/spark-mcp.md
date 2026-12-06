@@ -15,16 +15,16 @@ Note: Not a Lightning node. Spark connects to Lightning, so agents can pay and r
 
  | Website | [https://github.com/buildonspark/spark/tree/main/sdks/js/packages/spark-mcp](https://github.com/buildonspark/spark/tree/main/sdks/js/packages/spark-mcp)
  | Category | MCP Servers
- | Last verified | 2026-11-20
- | Verdict | Working checked Nov 20, 2026
-Package README up; latest change to the spark-mcp package Aug 24, 2026, Spark repo updated Nov 4, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
+Package README up; npm @buildonspark/spark-mcp 0.2.5 published Nov 16, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Spark MCP? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
 Markdown
-[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/spark-mcp/)
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/spark-mcp/)
 HTML
-<a href="https://satsforbots.com/tool/spark-mcp/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
+<a href="https://satsforbots.com/tool/spark-mcp/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
@@ -51,3 +51,13 @@ Second's MCP server that gives agents a Bark (barkd) wallet: pay Lightning invoi
 ### [402-mcp](https://satsforbots.com/tool/402-mcp/)
 
 MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated endpoints over NWC within spend limits you set
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Loop MCP](https://satsforbots.com/tool/loop-mcp/)
+
+Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Clean Web](https://satsforbots.com/tool/clean-web/)
+
+Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.

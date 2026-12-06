@@ -85,3 +85,31 @@ def make(name,category,tagline,out,logo_path=None):
     fw=d.textlength(foot,font=F(22,'Regular'))
     d.text(((1200-fw)/2,578),foot,font=F(22,'Regular'),fill=(140,140,140))
     im.save(out,optimize=True)
+
+def make_newsletter(out):
+    """Homepage-style 1200x630 card for /newsletter/, distinct from og-image.png."""
+    GREY=(180,180,180); CREAM_BADGE=(255,243,227); BADGE_TXT=(138,66,0)
+    im=Image.new('RGB',(1200,630),BG);d=ImageDraw.Draw(im)
+    d.rectangle([0,0,1200,12],fill=OR)
+    d.rectangle([0,618,1200,630],fill=OR)
+    d.rectangle([0,0,14,630],fill=OR)
+    logo(d,54,44,0.12);d.text((130,54),'Sats for Bots',font=F(30),fill=OR)
+    def size(text,font):
+        b=d.textbbox((0,0),text,font=font); return b[2]-b[0],b[3]-b[1],b
+    def centered(text,y,font,fill):
+        w,h,b=size(text,font); d.text(((1200-w)/2,y-b[1]),text,font=font,fill=fill); return h
+    badge='NEWSLETTER'; bf=F(44,'Bold'); bw,bh,bb=size(badge,bf)
+    pad_x,pad_y=40,18; badge_h=bh+pad_y*2
+    title='Sats for Bots Newsletter'; tf=F(58,'Bold'); _,th,_=size(title,tf)
+    sub='Weekly: new Lightning tools for AI agents'; sf=F(32,'Regular'); _,sh,_=size(sub,sf)
+    foot='Free every Saturday  ·  satsforbots.com/newsletter'; ff=F(26,'Regular'); _,fh,_=size(foot,ff)
+    gap1,gap2,gap3=28,18,36
+    stack=badge_h+gap1+th+gap2+sh+gap3+fh
+    y=120+max(0,(490-stack)//2)
+    bx=(1200-bw-pad_x*2)/2
+    d.rounded_rectangle([bx,y,bx+bw+pad_x*2,y+badge_h],radius=badge_h/2,fill=CREAM_BADGE)
+    d.text((bx+pad_x,y+pad_y-bb[1]),badge,font=bf,fill=BADGE_TXT)
+    y=y+badge_h+gap1; centered(title,y,tf,CREAM)
+    y=y+th+gap2; centered(sub,y,sf,CREAM)
+    y=y+sh+gap3; centered(foot,y,ff,GREY)
+    im.save(out,optimize=True)

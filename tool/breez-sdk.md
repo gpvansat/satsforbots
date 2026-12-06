@@ -14,16 +14,16 @@ Self-custodial Lightning SDK for embedding payments in apps and agents
 
  | Website | [https://breez.technology/sdk/](https://breez.technology/sdk/)
  | Category | SDKs
- | Last verified | 2026-11-20
- | Verdict | Working checked Nov 20, 2026
-Site and docs up; breez/spark-sdk release 0.28.6 on Nov 18, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
+Site and docs up; breez/spark-sdk release 0.29.0 on Nov 30, 2026, latest commit Dec 2, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Breez SDK? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
 Markdown
-[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/breez-sdk/)
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/breez-sdk/)
 HTML
-<a href="https://satsforbots.com/tool/breez-sdk/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
+<a href="https://satsforbots.com/tool/breez-sdk/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [SDKs](https://satsforbots.com/category/sdks/)

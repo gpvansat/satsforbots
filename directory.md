@@ -85,11 +85,6 @@ Decentralized AI inference router: access top AI models with Bitcoin Lightning p
 PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or registration; featured as a Bitcoin Lightning app
 
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
-### [402 AI Agent Tools](https://satsforbots.com/tool/402-ai-agent-tools/)
-
-Hosted web scraping, web search and PDF text extraction for AI agents, paid per request with Lightning via L402; 10 sats per call
-
-[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [Sats4AI](https://satsforbots.com/tool/sats4ai/)
 
 42 paid L402 endpoints (SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video) or a remote MCP server, no account or API key. An empty request returns a 402 at the service's lowest price, so agents can see the cost before sending input.
@@ -203,3 +198,33 @@ Lightning Labs' token-metering price server for Aperture: turns a provider's USD
 ### [Bitrovas API](https://satsforbots.com/tool/bitrovas-api/)
 
 Pay-per-request utility APIs for agents over L402, no account: pre-sign PSBT check, address-poisoning check, document to Markdown, JSON and data-format checks, OpenTimestamps and Swiss QR-bill checks, most calls 10 to 100 sats
+
+[Payment APIs](https://satsforbots.com/category/payment-apis/)
+### [send21](https://satsforbots.com/tool/send21/)
+
+Non-custodial pay links and payment drafts for people and AI agents: creates Lightning invoices from a Lightning address and confirms them with LUD-21 (an address without LUD-21 is refused); the payer signs and sends it from their own wallet. REST API and MCP server. Also on-chain BTC and other crypto rails.
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [ngx-l402](https://satsforbots.com/tool/ngx-l402/)
+
+Open-source nginx module that puts an L402 Lightning paywall in front of any HTTP API or MCP server, with per-tool MCP pricing (l402_mcp, new in v1.4.0), optional Cashu payments and LND, LNC, CLN, Eclair, LNURL, NWC and BOLT12 backends
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [barkgate](https://satsforbots.com/tool/barkgate/)
+
+Second's open-source 402 payment gateway on a Bark (barkd) wallet, like Aperture without a Lightning node: unpaid requests get an Aperture-compatible L402 Lightning invoice or an Ark 402 offer, and each payment opens a credit line that requests draw down
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Lampo](https://satsforbots.com/tool/lampo/)
+
+pi402 seller of Kimi, GLM, DeepSeek and Nemotron models through one OpenAI-compatible API, paid in token bundles over L402 with no account or API key; its open-source l402-bridge lets OpenAI-compatible tools pay from any NWC wallet
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Loop MCP](https://satsforbots.com/tool/loop-mcp/)
+
+Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Clean Web](https://satsforbots.com/tool/clean-web/)
+
+Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.

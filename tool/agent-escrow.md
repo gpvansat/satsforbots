@@ -15,19 +15,24 @@ Note: Each deal is a 2-of-3 escrow on Arkade, a separate Bitcoin layer; Lightnin
 
  | Website | [https://agentescrow.to](https://agentescrow.to)
  | Category | Payment APIs
- | Last verified | 2026-11-20
- | Verdict | Working checked Nov 20, 2026
-Site and MCP manifest up; npm @yuvlero/mark 0.4.2 published Nov 20, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
+Site up; npm @yuvlero/mark 0.8.2 published Dec 2, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Agent Escrow? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
 Markdown
-[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/agent-escrow/)
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/agent-escrow/)
 HTML
-<a href="https://satsforbots.com/tool/agent-escrow/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
+<a href="https://satsforbots.com/tool/agent-escrow/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [Payment APIs](https://satsforbots.com/category/payment-apis/)
 ### [Strike API](https://satsforbots.com/tool/strike-api/)
 
 API for sending and receiving Bitcoin/Lightning payments
+
+[Payment APIs](https://satsforbots.com/category/payment-apis/)
+### [send21](https://satsforbots.com/tool/send21/)
+
+Non-custodial pay links and payment drafts for people and AI agents: creates Lightning invoices from a Lightning address and confirms them with LUD-21 (an address without LUD-21 is refused); the payer signs and sends it from their own wallet. REST API and MCP server. Also on-chain BTC and other crypto rails.

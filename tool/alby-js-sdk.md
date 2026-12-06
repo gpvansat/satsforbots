@@ -14,16 +14,16 @@ JavaScript SDK for NWC wallet payments from apps and agents
 
  | Website | [https://github.com/getAlby/js-sdk](https://github.com/getAlby/js-sdk)
  | Category | SDKs
- | Last verified | 2026-11-20
- | Verdict | Working checked Nov 20, 2026
-Repo up; release v9.0.0 on Oct 27, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-04
+ | Verdict | Working checked Dec 3, 2026
+Repo up; release v9.0.0 on Oct 27, 2026 (npm @getalby/sdk 9.0.0). [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Alby JS SDK? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
 Markdown
-[![Listed in Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/alby-js-sdk/)
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/alby-js-sdk/)
 HTML
-<a href="https://satsforbots.com/tool/alby-js-sdk/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed in Sats for Bots" width="196" height="28"></a>
+<a href="https://satsforbots.com/tool/alby-js-sdk/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
 
 ## Related
 [SDKs](https://satsforbots.com/category/sdks/)
