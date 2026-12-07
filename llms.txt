@@ -9,6 +9,7 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 ## Key pages
 - [Tools for AI agents that pay in Bitcoin](https://satsforbots.com/index.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Directory](https://satsforbots.com/directory.md): Search and filter Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents.
+- [Best Paid AI APIs for Agents That Pay with Bitcoin Lightning (2026)](https://satsforbots.com/learn/best-lightning-ai-apis.md): The paid AI APIs an agent can pay with Bitcoin Lightning, verified on satsforbots.com: Routstr, PPQ.ai, Lampo and Sats4AI, with how each one is paid.
 - [Learn](https://satsforbots.com/learn.md): Plain-English explainers: L402, Nostr Wallet Connect, Cashu, and L402 vs x402 vs MPP.
 - [Launch log](https://satsforbots.com/launches.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [About the data](https://satsforbots.com/about-data.md): How to use the Sats for Bots listings dataset (listings.json): fields, license and update cadence.

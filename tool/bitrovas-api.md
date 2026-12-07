@@ -15,7 +15,7 @@ Note: Run by Bitrovas (in formation), Switzerland; contact info@bitrovas.ch. Mos
 
  | Website | [https://api.bitrovas.ch/docs](https://api.bitrovas.ch/docs)
  | Category | Paid AI APIs
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Docs and service list up; an unpaid poisoncheck request returned HTTP 402 with a 21-sat L402 Lightning invoice. [All verdicts](https://satsforbots.com/verdicts/)
 

@@ -43,6 +43,9 @@ L402 reverse proxy that gates any API behind Lightning payments, now with metere
 ## Categories
 [Clients (3)](https://satsforbots.com/category/clients/) [Directories (3)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (8)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (2)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (5)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (3)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (4)](https://satsforbots.com/category/sdks/) [Seller Tools (6)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
 
+## Guides
+[Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)](https://satsforbots.com/learn/best-lightning-ai-apis/): the tools we have tested, with how an agent pays each one.
+
 ## New this week
 [Clean Web](https://satsforbots.com/tool/clean-web/), a remote MCP server that turns a public URL into clean Markdown, with a free tier then 10 sats per page via Cashu. [See the launch log →](https://satsforbots.com/launches/)
 Sponsor slot · Presented by

@@ -14,7 +14,7 @@ Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your
 
  | Website | [https://github.com/gpu7/agent-bitcoin](https://github.com/gpu7/agent-bitcoin)
  | Category | SDKs
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Repo up with a full README; release v27.1.3 on Nov 22, 2026, latest commit Nov 25, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 

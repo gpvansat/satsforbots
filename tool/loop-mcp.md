@@ -16,7 +16,7 @@ Note: Run by Loop XXI LLC. Paid tools answer an unpaid call with an L402 Lightni
  | Website | [https://loopxxi.com/developers](https://loopxxi.com/developers)
 [https://mcp.loopxxi.com/mcp](https://mcp.loopxxi.com/mcp)
  | Category | MCP Servers
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Developers page and MCP server (v2.5.0) up; an unpaid call to a paid tool returned a 25-sat L402 Lightning invoice. [All verdicts](https://satsforbots.com/verdicts/)
 

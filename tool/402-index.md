@@ -14,7 +14,7 @@ Index of paid L402/x402 API endpoints with health checks and MCP search
 
  | Website | [https://402index.io](https://402index.io)
  | Category | Directories
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Site up; its public API returned live service listings, including new L402 entries on Nov 29, 2026; repo last commit Dec 1, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 

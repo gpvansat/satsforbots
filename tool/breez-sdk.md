@@ -14,7 +14,7 @@ Self-custodial Lightning SDK for embedding payments in apps and agents
 
  | Website | [https://breez.technology/sdk/](https://breez.technology/sdk/)
  | Category | SDKs
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Site and docs up; breez/spark-sdk release 0.29.0 on Nov 30, 2026, latest commit Dec 2, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 

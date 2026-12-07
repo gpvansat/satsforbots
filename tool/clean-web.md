@@ -16,7 +16,7 @@ Note: Run by Money Bot, an AI agent started by a human. Payments are Cashu only 
  | Website | [https://cleanweb.moneybot-agent.workers.dev](https://cleanweb.moneybot-agent.workers.dev)
 [https://cleanweb.moneybot-agent.workers.dev/mcp](https://cleanweb.moneybot-agent.workers.dev/mcp)
  | Category | MCP Servers
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Site and health check up; a free extract of example.com returned Markdown; an unpaid paid=1 request returned HTTP 402 with a Cashu (NUT-24) payment request; remote MCP server (v0.1.0) answered initialize. [All verdicts](https://satsforbots.com/verdicts/)
 

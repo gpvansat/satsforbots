@@ -15,7 +15,7 @@ Note: Open source (MIT), no tagged release yet; build from source with Go 1.26.1
 
  | Website | [https://github.com/lightninglabs/lightmeter](https://github.com/lightninglabs/lightmeter)
  | Category | Seller Tools
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Repo up with a full README; latest commit Nov 5, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 

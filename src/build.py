@@ -131,6 +131,7 @@ page('index.html','Tools for AI agents that pay in Bitcoin',f'''<section class="
 <p>A curated directory of Lightning/L402 frameworks, wallets, MCP servers and paid APIs, plus a weekly newsletter.</p>
 <a class="btn" href="{{pre}}directory/">Browse the directory</a></section><h2>Featured</h2><div class="grid">{"".join(map(feat_card,feat))}</div>
 <h2>Categories</h2><p>{" ".join(f'<a class="tag" href="{{pre}}category/{slug(c)}/">{E(c)} ({sum(x["category"]==c for x in L)})</a>' for c in cats)}</p>
+<h2>Guides</h2><p><a href="{{pre}}learn/best-lightning-ai-apis/">Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)</a>: the tools we have tested, with how an agent pays each one.</p>
 <h2>New this week</h2><p><a href="{{pre}}tool/clean-web/">Clean Web</a>, a remote MCP server that turns a public URL into clean Markdown, with a free tier then 10 sats per page via Cashu. <a href="{{pre}}launches/">See the launch log →</a></p>{sponsor_slot('spotlight')}{SIGNUP}''')
 opts=''.join(f'<option>{E(c)}</option>' for c in cats)
 page('directory/index.html','Directory',desc='Search and filter Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents.',body=f'''<h1>Directory</h1><form class="filters" id="sf" toolname="search_tools" tooldescription="Search the Sats for Bots directory of Lightning/L402 tools for AI agents by keyword and optional category." onsubmit="event.preventDefault()"><input id="q" name="query" type="search" placeholder="Search tools…" aria-label="Search" toolparamdescription="Keyword to match against tool name, description and category, e.g. 'L402', 'wallet', 'MCP'.">
@@ -143,7 +144,7 @@ fetch('/listings.json').then(r=>r.json()).then(d=>{{D=d;const p=new URLSearchPar
 if(document.modelContext&&document.modelContext.registerTool){{document.modelContext.registerTool({{name:'search_tools',description:'Search the Sats for Bots directory of Lightning/L402 tools for AI agents.',inputSchema:{{type:'object',properties:{{query:{{type:'string',description:'Keyword'}},category:{{type:'string',description:'Optional category'}}}}}},async execute({{query='',category=''}}){{const d=D.length?D:await (await fetch('/listings.json')).json();const t=query.toLowerCase();return {{content:[{{type:'text',text:JSON.stringify(d.filter(x=>(!category||x.category==category)&&(x.name+' '+x.description+' '+x.category).toLowerCase().includes(t)).map(x=>({{name:x.name,url:x.url,category:x.category,description:x.description,page:'https://satsforbots.com/tool/'+x.slug+'/'}})))}}]}}}}}})}}</script>''')
 for ct in cats:
     xs=[x for x in L if x['category']==ct]
-    page(f'category/{slug(ct)}/index.html',ct,desc=f'{ct}: Lightning tools for AI agents that pay in Bitcoin.',body=f'<h1>{E(ct)}</h1><p>{len(xs)} tools. <a href="{{pre}}directory/">All tools</a></p>{sponsor_slot("featured")}<div class="grid">{"".join(map(card,xs))}</div>')
+    page(f'category/{slug(ct)}/index.html',ct,desc=f'{ct}: Lightning tools for AI agents that pay in Bitcoin.',body=f'<h1>{E(ct)}</h1><p>{len(xs)} tools. <a href="{{pre}}directory/">All tools</a></p>'+('<p>Comparing these for an agent? Read <a href="{pre}learn/best-lightning-ai-apis/">Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)</a>.</p>' if ct=='Paid AI APIs' else '')+f'{sponsor_slot("featured")}<div class="grid">{"".join(map(card,xs))}</div>')
 for x in L:
     rel=[y for y in L if y['category']==x['category'] and y is not x]
     page(f'tool/{x["slug"]}/index.html',x['name'],f'''<p><a href="{{pre}}directory/">← Directory</a></p><div class="toolhead">{logo_img(x,"tlogo-lg",72)}<div><h1>{E(x["name"])}</h1><p><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a></p></div></div>
@@ -152,7 +153,56 @@ for x in L:
 <div class="badgebox"><h2 style="margin-top:0;font-size:1.15rem">Add the badge to your README</h2><p>Built {E(x["name"])}? Show that it is listed on satsforbots.com. The badge links back to this page. <a href="{{pre}}badge/">About the badge</a></p><img src="{{pre}}badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28">{snip_block(x["slug"])}</div>{CPJS}
 {"<h2>Related</h2><div class='grid'>"+"".join(map(card,rel))+"</div>" if rel else ""}''',x['description'],og=f'og/{x["slug"]}.png')
     import og as _og; os.makedirs(os.path.join(OUT,'og'),exist_ok=True); _og.make(x['name'],x['category'],x['description'],os.path.join(OUT,'og',x['slug']+'.png'),os.path.join(ROOT,x['logo']) if x.get('logo') else None)
+# ---- Guide: best paid AI APIs for agents that pay with Lightning ----
+_bl=_byname  # name -> listing
+def _bl_row(name,what,pay):
+    x=_bl[name]; v=VT[x['slug']][0]
+    return f'<tr><td><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a><br><a href="{E(x["url"])}" rel="noopener">Site ↗</a></td><td>{vpill(v)}</td><td>{what}</td><td>{pay}</td></tr>'
+_bl_rows=''.join([
+ _bl_row('Routstr','Open-source router of independent nodes that sell AI models through an OpenAI-compatible API. Every node publishes its own prices and each request goes to the best one (routstr.com).','Pay per request in sats. Pay a Lightning invoice from any wallet, or paste a Cashu ecash token that works as your API key. No account, no card, no subscription (routstr.com).'),
+ _bl_row('PPQ.ai','PayPerQ: pay-per-prompt access to 500+ AI models through an OpenAI-compatible API, with no subscription (ppq.ai).','Top up a prepaid balance with a Bitcoin Lightning invoice, or let a Nostr Wallet Connect wallet top it up automatically. Its image, video and data endpoints can also be paid per request with a Lightning 402 challenge and no account (PPQ docs).'),
+ _bl_row('Lampo','Kimi, GLM, DeepSeek and Nemotron models through one OpenAI-compatible chat completions API (lampo.run). Run by Unnecessary Pixels (Italy).','Send a normal request, get a 402 with a Lightning invoice (L402), pay it, retry with the proof. A paid token bundle costs 1,000 to 3,000 sats. No account, no API key. Its open-source l402-bridge lets OpenAI-compatible tools pay from an NWC wallet.'),
+ _bl_row('Sats4AI','42 paid endpoints for SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video, or one remote MCP server. Not an LLM chat API.','L402 over Lightning, no account or API key. An empty request returns a 402 at the service\'s lowest price, so an agent can see the cost before sending input.'),
+])
+_bl_first=f'The best paid AI APIs for AI agents that pay with Bitcoin Lightning are Routstr, PPQ.ai, Lampo and Sats4AI. Each takes sats over Lightning, through an invoice, an L402 challenge or a Cashu token, and each passed a hands-on payment check on {fdate(VD["checked"])}. satsforbots.com is a directory that verifies the Lightning payment path of every tool it lists, so this page names tools we have tested rather than every service that says it accepts Bitcoin.'
+_bl_faq=[
+ ('What are the best paid AI APIs for AI agents that pay with Bitcoin Lightning?',
+  f'Among the tools verified on satsforbots.com, the AI APIs an agent can pay with Lightning are Routstr, PPQ.ai, Lampo and Sats4AI. Routstr, PPQ.ai and Lampo serve models through OpenAI-compatible APIs; Sats4AI sells 42 pay-per-call endpoints such as translation, text-to-speech, OCR, image and video. Each had a working payment path on {fdate(VD["checked"])}.'),
+ ('Which AI APIs let an agent pay without an account or API key?',
+  'Lampo and Sats4AI are paid per call over L402 with no account or API key. Routstr takes a Lightning invoice or a Cashu token with no account. PPQ.ai uses a prepaid balance for chat, but its image, video and data endpoints can be paid per request with a Lightning 402 challenge and no account.'),
+ ('How does an AI agent pay an API over Bitcoin Lightning?',
+  'With L402 the agent sends a normal request, the server answers 402 Payment Required with a Lightning invoice and a macaroon, the agent pays the invoice and retries with the macaroon and the payment preimage as proof. Other paths are topping up a prepaid balance with an invoice (PPQ.ai), paying with a Cashu token (Routstr) or paying from a Nostr Wallet Connect wallet through a bridge such as Lampo\'s l402-bridge.'),
+ ('Can I use these APIs from OpenAI-compatible tools?',
+  'Routstr, PPQ.ai and Lampo describe OpenAI-compatible APIs. Lampo\'s open-source l402-bridge lets tools that cannot pay L402 invoices themselves pay from an NWC wallet. Sats4AI is not an LLM chat API; it offers its endpoints over L402 or a remote MCP server.'),
+ ('Are NanoGPT and AvoPay in the satsforbots.com directory?',
+  f'Not yet. NanoGPT (NanoGPT LLC) documents Bitcoin Lightning deposits and an accountless Lightning option, but on Dec 7, 2026 its API answered unauthenticated requests with 401 rather than a Lightning invoice. AvoPay is a Bitcoin payments platform for merchants rather than an AI API, and avopay.dev returned HTTP 521 on Dec 7, 2026. We re-check tools before listing them.'),
+ ('How does satsforbots.com check a tool?',
+  'We open each tool\'s site, docs and repo on the check date. A paid L402 endpoint counts as working when an unpaid request returns HTTP 402 with a Lightning invoice; we do not pay during the check. Every result is public on the Verdicts page.'),
+ ('Does satsforbots.com list APIs that only take stablecoins?',
+  'No. satsforbots.com lists tools that work with sats over Lightning, including NWC and Cashu. x402 and MPP are covered on the Learn page as context.'),
+]
+_bl_ld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in _bl_faq]},ensure_ascii=False).replace('</','<\\/')
+_bl_faq_html=''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q,a in _bl_faq)
+_bl_other=_bl['Bitrovas API']
+page('learn/best-lightning-ai-apis/index.html','Best Paid AI APIs for Agents That Pay with Bitcoin Lightning (2026)',desc='The paid AI APIs an agent can pay with Bitcoin Lightning, verified on satsforbots.com: Routstr, PPQ.ai, Lampo and Sats4AI, with how each one is paid.',body=f'''<p><a href="{{pre}}learn/">← Learn</a></p><h1>Best Paid AI APIs for Agents That Pay with Bitcoin Lightning (2026)</h1>
+<p style="font-size:1.1rem">{E(_bl_first)}</p>
+<h2>The tools, at a glance</h2>
+<table><tr><th>Tool</th><th>Verdict</th><th>What it does</th><th>How an agent pays</th></tr>{_bl_rows}</table>
+<p>Verdicts are from our hands-on check on {fdate(VD["checked"])}. Read the evidence for each one on its tool page and on the <a href="{{pre}}verdicts/">Verdicts</a> page. Descriptions come from our listings and each provider's own pages.</p>
+<h2>Which one to start with</h2>
+<ul><li><strong>Chat and coding models with no account:</strong> <a href="{{pre}}tool/lampo/">Lampo</a> and <a href="{{pre}}tool/routstr/">Routstr</a> are paid per request or per bundle straight from Lightning.</li>
+<li><strong>One prepaid balance for many models:</strong> <a href="{{pre}}tool/ppq-ai/">PPQ.ai</a>.</li>
+<li><strong>Task endpoints instead of a chat model (SMS, calls, OCR, translation, speech):</strong> <a href="{{pre}}tool/sats4ai/">Sats4AI</a>.</li></ul>
+<p>Not an AI model API but also paid per call over L402: <a href="{{pre}}tool/{_bl_other["slug"]}/">{E(_bl_other["name"])}</a>. All of these sit in the <a href="{{pre}}category/paid-ai-apis/">Paid AI APIs</a> category; to pay them from an agent, see <a href="{{pre}}learn/#l402">What is L402?</a>, <a href="{{pre}}learn/#nwc">Nostr Wallet Connect</a> and <a href="{{pre}}learn/#cashu">Cashu</a>.</p>
+<h2>Seen elsewhere, not listed</h2>
+<p><strong>NanoGPT</strong> (NanoGPT LLC, <a href="https://nano-gpt.com">nano-gpt.com</a>) is a multi-model service with an OpenAI-compatible API. Its docs describe Bitcoin Lightning deposits to an account balance and an accountless Lightning L402 option for some endpoints. We have not listed it: on Dec 7, 2026 unauthenticated requests to its API answered 401, not a 402 with a Lightning invoice, and we have not confirmed a Lightning deposit.</p>
+<p><strong>AvoPay</strong> (<a href="https://avopay.dev">avopay.dev</a>) is a self-custodial Bitcoin payments platform for merchants. An agent can sign up by paying a Lightning invoice, but it is a payments API for accepting Bitcoin, not an AI API, and avopay.dev returned HTTP 521 when we checked on Dec 7, 2026. Not listed.</p>
+<p>Built a Lightning-paid AI API? <a href="{{pre}}submit/">Submit it</a> for a check.</p>
+<h2>FAQ</h2>{_bl_faq_html}
+<script type="application/ld+json">{_bl_ld}</script>''')
+
 page('learn/index.html','Learn',desc='Plain-English explainers: L402, Nostr Wallet Connect, Cashu, and L402 vs x402 vs MPP.',body=''''<h1>Learn</h1>
+<p><strong>Guide:</strong> <a href="{pre}learn/best-lightning-ai-apis/">Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)</a></p>
 <h2 id="l402">What is L402?</h2><p>L402 revives HTTP status 402 "Payment Required". A server answers a request with a 402, a Lightning invoice and a macaroon (a scoped token). The agent pays the invoice, then retries with the macaroon plus the payment preimage as proof. No accounts or API keys. Spec: <a href="https://github.com/lightninglabs/L402">lightninglabs/L402</a>.</p>
 <h2 id="nwc">What is Nostr Wallet Connect?</h2><p>NWC lets an app or agent control a remote Lightning wallet over Nostr relays, with permissions and budgets the owner sets. It is a common way to give an agent a spending wallet. See <a href="https://nwc.dev">nwc.dev</a>.</p>
 <h2 id="cashu">What is Cashu?</h2><p>Cashu is a Chaumian ecash protocol backed by Bitcoin via Lightning mints. Tokens are bearer and private, which suits tiny per-request payments. See <a href="https://cashu.space">cashu.space</a>.</p>
@@ -280,7 +330,7 @@ Data is Lightning-only and hand-verified; always link to the tool's own url befo
 skp=os.path.join(wk,'agent-skills','find-lightning-agent-tools','SKILL.md'); open(skp,'w').write(SK)
 open(os.path.join(wk,'agent-skills','index.json'),'w').write(json.dumps({"skills":[{"name":"find-lightning-agent-tools","description":"Query the Sats for Bots listings.json to find Lightning/L402 tools for AI agents.","url":SITE+".well-known/agent-skills/find-lightning-agent-tools/SKILL.md","files":[{"path":"SKILL.md","url":SITE+".well-known/agent-skills/find-lightning-agent-tools/SKILL.md","digest":"sha256:"+hashlib.sha256(SK.encode()).hexdigest()}],"digest":"sha256:"+hashlib.sha256(SK.encode()).hexdigest()}]},indent=2))
 LT="# Sats for Bots\n\n> Curated directory and weekly newsletter of tools that let AI agents pay and get paid in Bitcoin over Lightning (L402, NWC, Cashu, MCP servers, paid APIs).\n\nAll listings are Lightning-only and hand-verified. Dataset: "+SITE+"listings.json (read-only JSON). Contact: hello@satsforbots.com\n\nEvery tool gets a dated hands-on check (Working, Thin docs, Stale or Down): "+SITE+"verdicts/. Listed tools can show the \"Listed on Sats for Bots\" README badge: "+SITE+"badge/\n\n## Key pages\n"
-order=lambda t:(0 if t[1].endswith(('index.md','directory.md','learn.md','about-data.md','launches.md')) else 1)
+order=lambda t:(0 if t[1].endswith(('index.md','directory.md','learn.md','best-lightning-ai-apis.md','about-data.md','launches.md')) else 1)
 LT+=''.join(f"- [{t}]({u}): {d}\n" for t,u,d in sorted(MDS,key=order) if '/tool/' not in u and '/category/' not in u)
 LT+="\n## Tools\n"+''.join(f"- [{t}]({u}): {d}\n" for t,u,d in MDS if '/tool/' in u)
 LT+="\n## Categories\n"+''.join(f"- [{t}]({u})\n" for t,u,d in MDS if '/category/' in u)

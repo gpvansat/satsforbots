@@ -15,7 +15,7 @@ Note: Not a Lightning node. Spark connects to Lightning, so agents can pay and r
 
  | Website | [https://github.com/buildonspark/spark/tree/main/sdks/js/packages/spark-mcp](https://github.com/buildonspark/spark/tree/main/sdks/js/packages/spark-mcp)
  | Category | MCP Servers
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Package README up; npm @buildonspark/spark-mcp 0.2.5 published Nov 16, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 

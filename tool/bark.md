@@ -15,7 +15,7 @@ Note: Not a Lightning node. Bark runs on Ark, a separate Bitcoin layer run with 
 
  | Website | [https://gitlab.com/ark-bitcoin/bark](https://gitlab.com/ark-bitcoin/bark)
  | Category | Wallets & Nodes
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Repo up; release bark-0.9.0 on Nov 19, 2026, latest commit Dec 3, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 

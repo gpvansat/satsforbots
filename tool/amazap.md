@@ -15,7 +15,7 @@ Note: Listed for its Lightning (L402) payments. Its catalog also shows x402 (USD
 
  | Website | [https://amazap.com](https://amazap.com)
  | Category | Marketplaces
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Site up; the remote MCP server (v0.5.23) answered an initialize request. [All verdicts](https://satsforbots.com/verdicts/)
 

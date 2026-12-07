@@ -6,6 +6,7 @@ Canonical: https://satsforbots.com/category/paid-ai-apis/
 
 ## Paid AI APIs
 5 tools. [All tools](https://satsforbots.com/directory/)
+Comparing these for an agent? Read [Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)](https://satsforbots.com/learn/best-lightning-ai-apis/).
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)

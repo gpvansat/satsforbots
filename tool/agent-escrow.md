@@ -15,7 +15,7 @@ Note: Each deal is a 2-of-3 escrow on Arkade, a separate Bitcoin layer; Lightnin
 
  | Website | [https://agentescrow.to](https://agentescrow.to)
  | Category | Payment APIs
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Site up; npm @yuvlero/mark 0.8.2 published Dec 2, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 

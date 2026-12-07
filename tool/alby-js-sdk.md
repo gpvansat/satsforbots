@@ -14,7 +14,7 @@ JavaScript SDK for NWC wallet payments from apps and agents
 
  | Website | [https://github.com/getAlby/js-sdk](https://github.com/getAlby/js-sdk)
  | Category | SDKs
- | Last verified | 2026-12-04
+ | Last verified | 2026-12-07
  | Verdict | Working checked Dec 3, 2026
 Repo up; release v9.0.0 on Oct 27, 2026 (npm @getalby/sdk 9.0.0). [All verdicts](https://satsforbots.com/verdicts/)
 

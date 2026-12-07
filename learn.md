@@ -6,6 +6,8 @@ Canonical: https://satsforbots.com/learn/
 
 ## Learn
 
+Guide: [Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)](https://satsforbots.com/learn/best-lightning-ai-apis/)
+
 ## What is L402?
 L402 revives HTTP status 402 "Payment Required". A server answers a request with a 402, a Lightning invoice and a macaroon (a scoped token). The agent pays the invoice, then retries with the macaroon plus the payment preimage as proof. No accounts or API keys. Spec: [lightninglabs/L402](https://github.com/lightninglabs/L402).
 
