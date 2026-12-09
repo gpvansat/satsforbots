@@ -14,7 +14,7 @@ Decentralized AI inference router: access top AI models with Bitcoin Lightning p
 
  | Website | [https://routstr.com](https://routstr.com)
  | Category | Paid AI APIs
- | Last verified | 2026-12-07
+ | Last verified | 2026-12-09
  | Verdict | Working checked Dec 3, 2026
 Site and docs up; routstr-core release v0.5.1 on Nov 16, 2026, latest commit Dec 3, 2026; routstr-chat updated Dec 1, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 

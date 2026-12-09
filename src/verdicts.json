@@ -88,7 +88,7 @@
 ],
 "lightning-enable-mcp": [
 "Working",
-"Docs up; the public test endpoint returned HTTP 402 with a 1-sat L402 Lightning invoice, MCP repo updated Nov 14, 2026."
+"Docs up; the public test endpoint returned HTTP 402 with a 1-sat L402 Lightning invoice on Dec 9, 2026, and offered both an L402 and an MPP (Payment) Lightning challenge. MCP 2.5.0 was released Dec 5, 2026."
 ],
 "l402sdk": [
 "Working",

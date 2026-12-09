@@ -14,7 +14,7 @@ Specification for HTTP 402 Lightning payment authentication with macaroons
 
  | Website | [https://github.com/lightninglabs/L402](https://github.com/lightninglabs/L402)
  | Category | Protocols
- | Last verified | 2026-12-07
+ | Last verified | 2026-12-09
  | Verdict | Working checked Dec 3, 2026
 Spec published and readable; last edited Mar 20, 2026, and in active use (Aperture v0.6.4 released Dec 3, 2026; live L402 endpoints such as Lampo, Sats4AI and Bitrovas answered with L402 invoices on the check date). [All verdicts](https://satsforbots.com/verdicts/)
 

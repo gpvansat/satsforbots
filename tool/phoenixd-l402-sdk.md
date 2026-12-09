@@ -14,7 +14,7 @@ Nodana's open-source TypeScript SDK that charges for API requests over L402 usin
 
  | Website | [https://github.com/nodana/phoenixd-l402-sdk](https://github.com/nodana/phoenixd-l402-sdk)
  | Category | Seller Tools
- | Last verified | 2026-12-07
+ | Last verified | 2026-12-09
  | Verdict | Working checked Dec 3, 2026
 Repo up with README and docs; release v0.1.2 on Oct 16, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 

@@ -15,7 +15,7 @@ Note: Not a Lightning node. barkgate runs on a barkd wallet on Ark, a separate B
 
  | Website | [https://gitlab.com/ark-bitcoin/labs/barkgate](https://gitlab.com/ark-bitcoin/labs/barkgate)
  | Category | Seller Tools
- | Last verified | 2026-12-07
+ | Last verified | 2026-12-09
  | Verdict | Working checked Dec 3, 2026
 Repo up with a full README; latest commit Nov 17, 2026. Self-hosted, so there is no public endpoint to test. [All verdicts](https://satsforbots.com/verdicts/)
 

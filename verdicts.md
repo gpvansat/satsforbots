@@ -41,7 +41,7 @@ We re-checked every tool on satsforbots.com on Dec 3, 2026. Each one gets one of
  | [L402sdk](https://satsforbots.com/tool/l402sdk/) | SDKs | Working | Repo up with docs and examples; latest commit to main Dec 1, 2026.
  | [Lampo](https://satsforbots.com/tool/lampo/) | Paid AI APIs | Working | Site up; an unpaid chat request returned HTTP 402 with an L402 Lightning invoice; l402-bridge repo updated Nov 27, 2026.
  | [Lightmeter](https://satsforbots.com/tool/lightmeter/) | Seller Tools | Working | Repo up with a full README; latest commit Nov 5, 2026.
- | [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/) | MCP Servers | Working | Docs up; the public test endpoint returned HTTP 402 with a 1-sat L402 Lightning invoice, MCP repo updated Nov 14, 2026.
+ | [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/) | MCP Servers | Working | Docs up; the public test endpoint returned HTTP 402 with a 1-sat L402 Lightning invoice on Dec 9, 2026, and offered both an L402 and an MPP (Payment) Lightning challenge. MCP 2.5.0 was released Dec 5, 2026.
  | [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/) | MCP Servers | Working | Site and docs up; npm lightning-wallet-mcp 1.16.3 published Dec 3, 2026.
  | [LNbits](https://satsforbots.com/tool/lnbits/) | Wallets & Nodes | Working | Site and docs up; release v1.7.1 on Nov 11, 2026, commits on the dev branch Dec 2, 2026. Run v1.7.1 or later (see note).
  | [Loop MCP](https://satsforbots.com/tool/loop-mcp/) | MCP Servers | Working | Developers page and MCP server (v2.5.0) up; an unpaid call to a paid tool returned a 25-sat L402 Lightning invoice.

@@ -15,7 +15,7 @@ Note: Not a Lightning node. bark-mcp drives a barkd wallet on Ark, a separate Bi
 
  | Website | [https://gitlab.com/ark-bitcoin/labs/bark-mcp](https://gitlab.com/ark-bitcoin/labs/bark-mcp)
  | Category | MCP Servers
- | Last verified | 2026-12-07
+ | Last verified | 2026-12-09
  | Verdict | Working checked Dec 3, 2026
 Repo up; latest commit Nov 27, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
@@ -35,7 +35,7 @@ MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/)
 
-Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint. Since version 2.5.0, its access_l402_resource tool also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)

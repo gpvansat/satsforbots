@@ -16,7 +16,7 @@ Note: Run by Loop XXI LLC. Paid tools answer an unpaid call with an L402 Lightni
  | Website | [https://loopxxi.com/developers](https://loopxxi.com/developers)
 [https://mcp.loopxxi.com/mcp](https://mcp.loopxxi.com/mcp)
  | Category | MCP Servers
- | Last verified | 2026-12-07
+ | Last verified | 2026-12-09
  | Verdict | Working checked Dec 3, 2026
 Developers page and MCP server (v2.5.0) up; an unpaid call to a paid tool returned a 25-sat L402 Lightning invoice. [All verdicts](https://satsforbots.com/verdicts/)
 
@@ -36,7 +36,7 @@ MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/)
 
-Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint. Since version 2.5.0, its access_l402_resource tool also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)

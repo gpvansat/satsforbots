@@ -1,6 +1,6 @@
 # Lightning Enable MCP
 
-> Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
+> Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint. Since version 2.5.0, its access_l402_resource tool also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP
 
 Canonical: https://satsforbots.com/tool/lightning-enable-mcp/
 
@@ -9,14 +9,15 @@ Canonical: https://satsforbots.com/tool/lightning-enable-mcp/
 ## Lightning Enable MCP
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 
-Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint. Since version 2.5.0, its access_l402_resource tool also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP
+Note: Lightning Enable MCP 2.5.0 (released Dec 5, 2026): the access_l402_resource tool now also pays x402 sellers over Bitcoin Lightning (x402 version 2, exact scheme, lnbtc mainnet), alongside L402 and MPP. It uses x402 only when the 402 response has no usable L402 or MPP challenge, and checks the x402 invoice before paying. x402 endpoints that only offer other networks, such as USDC, are not supported. [Changelog ↗](https://github.com/refined-element/lightning-enable-mcp/blob/main/CHANGELOG.md)
 [Visit Lightning Enable MCP ↗](https://docs.lightningenable.com)
 
  | Website | [https://docs.lightningenable.com](https://docs.lightningenable.com)
  | Category | MCP Servers
- | Last verified | 2026-12-07
+ | Last verified | 2026-12-09
  | Verdict | Working checked Dec 3, 2026
-Docs up; the public test endpoint returned HTTP 402 with a 1-sat L402 Lightning invoice, MCP repo updated Nov 14, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+Docs up; the public test endpoint returned HTTP 402 with a 1-sat L402 Lightning invoice on Dec 9, 2026, and offered both an L402 and an MPP (Payment) Lightning challenge. MCP 2.5.0 was released Dec 5, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Lightning Enable MCP? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
