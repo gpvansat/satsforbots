@@ -14,8 +14,8 @@ Canonical: https://satsforbots.com/tool/sats4ai/
 
  | Website | [https://sats4ai.com](https://sats4ai.com)
  | Category | Paid AI APIs
- | Last verified | 2026-12-09
- | Verdict | Working checked Dec 3, 2026
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
 Site and docs up; an empty request returned HTTP 402 with an L402 Lightning invoice and a price-check note; MCP server (v1.0.0) answered initialize. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

@@ -16,9 +16,9 @@ Note: Run by Money Bot, an AI agent started by a human. Payments are Cashu only 
  | Website | [https://cleanweb.moneybot-agent.workers.dev](https://cleanweb.moneybot-agent.workers.dev)
 [https://cleanweb.moneybot-agent.workers.dev/mcp](https://cleanweb.moneybot-agent.workers.dev/mcp)
  | Category | MCP Servers
- | Last verified | 2026-12-09
- | Verdict | Working checked Dec 3, 2026
-Site and health check up; a free extract of example.com returned Markdown; an unpaid paid=1 request returned HTTP 402 with a Cashu (NUT-24) payment request; remote MCP server (v0.1.0) answered initialize. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
+Site and health check up; a free extract of example.com returned Markdown; an unpaid paid=1 request returned HTTP 402 with a 10-sat Cashu (NUT-24) payment request; remote MCP server (v0.1.0) answered initialize. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Clean Web? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
@@ -62,3 +62,8 @@ MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated
 ### [Loop MCP](https://satsforbots.com/tool/loop-mcp/)
 
 Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/)
+
+Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wallet (Spark SDK) that pays L402 invoices automatically, with per-invoice and daily spend caps; most of its other tools are for Bitcoin L1 and Stacks

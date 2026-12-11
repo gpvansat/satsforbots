@@ -11,14 +11,14 @@ Canonical: https://satsforbots.com/tool/loop-mcp/
 
 Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check
 Note: Run by Loop XXI LLC. Paid tools answer an unpaid call with an L402 Lightning invoice; free tools need no payment. Loop XXI also publishes a daily Agent Payments Index of L402 endpoints. [Docs ↗](https://mcp.loopxxi.com/)
-[Visit Loop MCP ↗](https://loopxxi.com/developers)
+[Visit Loop MCP ↗](https://loopxxi.com/products)
 
- | Website | [https://loopxxi.com/developers](https://loopxxi.com/developers)
+ | Website | [https://loopxxi.com/products](https://loopxxi.com/products)
 [https://mcp.loopxxi.com/mcp](https://mcp.loopxxi.com/mcp)
  | Category | MCP Servers
- | Last verified | 2026-12-09
- | Verdict | Working checked Dec 3, 2026
-Developers page and MCP server (v2.5.0) up; an unpaid call to a paid tool returned a 25-sat L402 Lightning invoice. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
+Products page and MCP server (v2.5.0) up; an unpaid call to a paid tool returned a 15-sat L402 Lightning invoice. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Loop MCP? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
@@ -62,3 +62,8 @@ MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated
 ### [Clean Web](https://satsforbots.com/tool/clean-web/)
 
 Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/)
+
+Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wallet (Spark SDK) that pays L402 invoices automatically, with per-invoice and daily spend caps; most of its other tools are for Bitcoin L1 and Stacks

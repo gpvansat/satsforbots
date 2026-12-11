@@ -17,9 +17,9 @@ Note: Public contact: info@send21.io. It never holds keys or funds; a person sig
 [https://send21.io/docs/lightning](https://send21.io/docs/lightning)
 [https://send21.io/mcp](https://send21.io/mcp)
  | Category | Payment APIs
- | Last verified | 2026-12-09
- | Verdict | Working checked Dec 3, 2026
-Site and Lightning docs up; live MCP server v1.7.0 at send21.io/mcp answered initialize. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
+Site and Lightning docs up; live MCP server v1.7.0 at send21.io/mcp answered initialize; MCP repo updated Dec 8, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built send21? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

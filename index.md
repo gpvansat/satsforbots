@@ -41,13 +41,13 @@ Index of paid L402/x402 API endpoints with health checks and MCP search
 L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
 
 ## Categories
-[Clients (3)](https://satsforbots.com/category/clients/) [Directories (3)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (8)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (2)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (5)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (3)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (4)](https://satsforbots.com/category/sdks/) [Seller Tools (6)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
+[Clients (3)](https://satsforbots.com/category/clients/) [Directories (3)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (9)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (2)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (5)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (3)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (4)](https://satsforbots.com/category/sdks/) [Seller Tools (6)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
 
 ## Guides
 [Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)](https://satsforbots.com/learn/best-lightning-ai-apis/): the tools we have tested, with how an agent pays each one.
 
 ## New this week
-[Clean Web](https://satsforbots.com/tool/clean-web/), a remote MCP server that turns a public URL into clean Markdown, with a free tier then 10 sats per page via Cashu. [See the launch log →](https://satsforbots.com/launches/)
+[AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/), an open-source MCP server whose embedded Lightning wallet pays L402 invoices for your agent, with spend caps. [See the launch log →](https://satsforbots.com/launches/)
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)

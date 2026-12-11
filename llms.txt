@@ -16,7 +16,7 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Submit a tool](https://satsforbots.com/submit.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Sponsor](https://satsforbots.com/sponsor.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Listed on Sats for Bots badge](https://satsforbots.com/badge.md): A README badge for tools listed on satsforbots.com, with copyable Markdown and HTML.
-- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 44 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 45 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 - [About](https://satsforbots.com/about.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Newsletter](https://satsforbots.com/newsletter.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 
@@ -65,6 +65,7 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Lampo](https://satsforbots.com/tool/lampo.md): pi402 seller of Kimi, GLM, DeepSeek and Nemotron models through one OpenAI-compatible API, paid in token bundles over L402 with no account or API key; its open-source l402-bridge lets OpenAI-compatible tools pay from any NWC wallet
 - [Loop MCP](https://satsforbots.com/tool/loop-mcp.md): Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check
 - [Clean Web](https://satsforbots.com/tool/clean-web.md): Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.
+- [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server.md): Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wallet (Spark SDK) that pays L402 invoices automatically, with per-invoice and daily spend caps; most of its other tools are for Bitcoin L1 and Stacks
 
 ## Categories
 - [Clients](https://satsforbots.com/category/clients.md)

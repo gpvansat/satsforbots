@@ -15,9 +15,9 @@ Note: Lightning Enable MCP 2.5.0 (released Dec 5, 2026): the access_l402_resourc
 
  | Website | [https://docs.lightningenable.com](https://docs.lightningenable.com)
  | Category | MCP Servers
- | Last verified | 2026-12-09
- | Verdict | Working checked Dec 3, 2026
-Docs up; the public test endpoint returned HTTP 402 with a 1-sat L402 Lightning invoice on Dec 9, 2026, and offered both an L402 and an MPP (Payment) Lightning challenge. MCP 2.5.0 was released Dec 5, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
+Docs up; the public test endpoint returned HTTP 402 with a 1-sat L402 Lightning invoice. MCP 2.5.0 (Dec 5, 2026) is the latest commit. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Lightning Enable MCP? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
@@ -61,3 +61,8 @@ Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid p
 ### [Clean Web](https://satsforbots.com/tool/clean-web/)
 
 Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/)
+
+Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wallet (Spark SDK) that pays L402 invoices automatically, with per-invoice and daily spend caps; most of its other tools are for Bitcoin L1 and Stacks

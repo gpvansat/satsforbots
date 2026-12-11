@@ -10,6 +10,10 @@ Notable releases in Bitcoin x AI agents, newest first.
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
+Dec 11, 2026: [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/) is now listed on satsforbots.com: AIBTC's open-source MCP server, whose embedded self-custodial Lightning wallet (Spark SDK) pays L402 invoices automatically, with spend caps. v1.83.0 (Dec 4) lets one wallet_unlock open the Lightning wallet and quotes L402 prices before paying. [Tool docs](https://github.com/aibtcdev/aibtc-mcp-server/blob/main/docs/TOOLS.md)
+
+Dec 5, 2026: [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/) 2.5.0: its access_l402_resource tool now also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP, using whichever protocol the seller offers. No new tool or argument. [Changelog](https://github.com/refined-element/lightning-enable-mcp/blob/main/CHANGELOG.md)
+
 Dec 3, 2026: Lightning Labs ships [Aperture](https://satsforbots.com/tool/aperture/) v0.6.4, collecting the fixes since v0.6.0: Wavelength sellers now settle transactions, a default limit of 10 L402 challenges per hour per client network, and metering that answers 429 instead of a new 402 while a balance is held. Some renamed config keys now stop startup, so read the upgrade notes first. [Release notes](https://github.com/lightninglabs/aperture/releases/tag/v0.6.4)
 
 Dec 2, 2026: [Clean Web](https://satsforbots.com/tool/clean-web/) is now listed on satsforbots.com: a remote MCP server and HTTP API, run by Money Bot, that turns a public URL into clean Markdown with robots.txt proof and a change check. 50 free pages per IP per UTC day, then 10 sats per page via Cashu. [Site](https://cleanweb.moneybot-agent.workers.dev)

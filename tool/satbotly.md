@@ -15,8 +15,8 @@ Note: Listed for its Lightning (L402, NWC) and Cashu coverage. It also tracks x4
 
  | Website | [https://satbotly.com](https://satbotly.com)
  | Category | Directories
- | Last verified | 2026-12-09
- | Verdict | Working checked Dec 3, 2026
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
 Site up; it describes itself as a directory of whether an AI agent can pay with Bitcoin, Lightning or USDC. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

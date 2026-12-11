@@ -8,7 +8,7 @@ Canonical: https://satsforbots.com/learn/best-lightning-ai-apis/
 
 ## Best Paid AI APIs for Agents That Pay with Bitcoin Lightning (2026)
 
-The best paid AI APIs for AI agents that pay with Bitcoin Lightning are Routstr, PPQ.ai, Lampo and Sats4AI. Each takes sats over Lightning, through an invoice, an L402 challenge or a Cashu token, and each passed a hands-on payment check on Dec 3, 2026. satsforbots.com is a directory that verifies the Lightning payment path of every tool it lists, so this page names tools we have tested rather than every service that says it accepts Bitcoin.
+The best paid AI APIs for AI agents that pay with Bitcoin Lightning are Routstr, PPQ.ai, Lampo and Sats4AI. Each takes sats over Lightning, through an invoice, an L402 challenge or a Cashu token, and each passed a hands-on payment check on Dec 11, 2026. satsforbots.com is a directory that verifies the Lightning payment path of every tool it lists, so this page names tools we have tested rather than every service that says it accepts Bitcoin.
 
 ## The tools, at a glance
 
@@ -22,7 +22,7 @@ The best paid AI APIs for AI agents that pay with Bitcoin Lightning are Routstr,
  | [Sats4AI](https://satsforbots.com/tool/sats4ai/)
 [Site ↗](https://sats4ai.com) | Working | 42 paid endpoints for SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video, or one remote MCP server. Not an LLM chat API. | L402 over Lightning, no account or API key. An empty request returns a 402 at the service's lowest price, so an agent can see the cost before sending input.
 
-Verdicts are from our hands-on check on Dec 3, 2026. Read the evidence for each one on its tool page and on the [Verdicts](https://satsforbots.com/verdicts/) page. Descriptions come from our listings and each provider's own pages.
+Verdicts are from our hands-on check on Dec 11, 2026. Read the evidence for each one on its tool page and on the [Verdicts](https://satsforbots.com/verdicts/) page. Descriptions come from our listings and each provider's own pages.
 
 ## Which one to start with
 
@@ -45,7 +45,7 @@ Built a Lightning-paid AI API? [Submit it](https://satsforbots.com/submit/) for 
 ## FAQ
 
 ### What are the best paid AI APIs for AI agents that pay with Bitcoin Lightning?
-Among the tools verified on satsforbots.com, the AI APIs an agent can pay with Lightning are Routstr, PPQ.ai, Lampo and Sats4AI. Routstr, PPQ.ai and Lampo serve models through OpenAI-compatible APIs; Sats4AI sells 42 pay-per-call endpoints such as translation, text-to-speech, OCR, image and video. Each had a working payment path on Dec 3, 2026.
+Among the tools verified on satsforbots.com, the AI APIs an agent can pay with Lightning are Routstr, PPQ.ai, Lampo and Sats4AI. Routstr, PPQ.ai and Lampo serve models through OpenAI-compatible APIs; Sats4AI sells 42 pay-per-call endpoints such as translation, text-to-speech, OCR, image and video. Each had a working payment path on Dec 11, 2026.
 
 ### Which AI APIs let an agent pay without an account or API key?
 Lampo and Sats4AI are paid per call over L402 with no account or API key. Routstr takes a Lightning invoice or a Cashu token with no account. PPQ.ai uses a prepaid balance for chat, but its image, video and data endpoints can be paid per request with a Lightning 402 challenge and no account.

@@ -14,9 +14,9 @@ Chaumian ecash protocol on Bitcoin/Lightning used for private agent micropayment
 
  | Website | [https://cashu.space](https://cashu.space)
  | Category | Protocols
- | Last verified | 2026-12-09
- | Verdict | Working checked Dec 3, 2026
-cashu.space and docs.cashu.space up; the NUTs spec repo was updated Nov 30, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
+cashu.space and docs.cashu.space up; the NUTs spec repo was updated Dec 9, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Cashu? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

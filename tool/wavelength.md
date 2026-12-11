@@ -15,9 +15,9 @@ Note: Alpha on mainnet (launched Oct 23, 2026). For now each account holds up to
 
  | Website | [https://github.com/lightninglabs/wavelength](https://github.com/lightninglabs/wavelength)
  | Category | Wallets & Nodes
- | Last verified | 2026-12-09
- | Verdict | Working checked Dec 3, 2026
-Repo and site up; release v0.2.1 on Oct 31, 2026, latest commit Dec 2, 2026. Alpha on mainnet. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
+Repo and site up; release v0.2.1 on Oct 31, 2026, latest commit Dec 10, 2026. Alpha on mainnet. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Wavelength? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

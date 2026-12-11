@@ -16,9 +16,9 @@ Note: Run by Unnecessary Pixels (Italy); contact contact@lampo.run. Bundles have
  | Website | [https://lampo.run](https://lampo.run)
 [https://github.com/lamporun/l402-bridge](https://github.com/lamporun/l402-bridge)
  | Category | Paid AI APIs
- | Last verified | 2026-12-09
- | Verdict | Working checked Dec 3, 2026
-Site up; an unpaid chat request returned HTTP 402 with an L402 Lightning invoice; l402-bridge repo updated Nov 27, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
+Site up; an unpaid chat request returned HTTP 402 with a 1,000-sat L402 Lightning invoice; l402-bridge repo updated Nov 27, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Lampo? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

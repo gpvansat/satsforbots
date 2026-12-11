@@ -1,0 +1,70 @@
+# AIBTC MCP Server
+
+> Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wallet (Spark SDK) that pays L402 invoices automatically, with per-invoice and daily spend caps; most of its other tools are for Bitcoin L1 and Stacks
+
+Canonical: https://satsforbots.com/tool/aibtc-mcp-server/
+
+[← Directory](https://satsforbots.com/directory/)
+
+## AIBTC MCP Server
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+
+Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wallet (Spark SDK) that pays L402 invoices automatically, with per-invoice and daily spend caps; most of its other tools are for Bitcoin L1 and Stacks
+Note: Listed for its Lightning (L402) payments. AIBTC publishes it; most of its 350+ tools are for Bitcoin L1, Stacks and sBTC, and it also pays x402 sellers in sBTC. When an endpoint offers both rails and the Stacks wallet is unlocked, it pays with x402 instead of Lightning. The Lightning wallet is mainnet only, so real sats are spent; default caps are 10,000 sats per L402 invoice and a cumulative per-session and per-day spend limit.
+[Visit AIBTC MCP Server ↗](https://github.com/aibtcdev/aibtc-mcp-server)
+
+ | Website | [https://github.com/aibtcdev/aibtc-mcp-server](https://github.com/aibtcdev/aibtc-mcp-server)
+[https://github.com/aibtcdev/aibtc-mcp-server/blob/main/docs/TOOLS.md](https://github.com/aibtcdev/aibtc-mcp-server/blob/main/docs/TOOLS.md)
+[https://aibtc.com](https://aibtc.com)
+ | Category | MCP Servers
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
+Repo and tool docs up; release v1.83.4 on Dec 8, 2026 (npm @aibtc/mcp-server 1.83.4). Its L402 rail is a client, so there is no public endpoint to test. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built AIBTC MCP Server? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/aibtc-mcp-server/)
+HTML
+<a href="https://satsforbots.com/tool/aibtc-mcp-server/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
+
+## Related
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/)
+
+MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/)
+
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint. Since version 2.5.0, its access_l402_resource tool also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)
+
+Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Spark MCP](https://satsforbots.com/tool/spark-mcp/)
+
+Official MCP server for Spark wallets: agents create and pay Lightning invoices. Spark is a separate Bitcoin layer that connects to Lightning; keys stay local, but transfers rely on Spark operators
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [bark-mcp](https://satsforbots.com/tool/bark-mcp/)
+
+Second's MCP server that gives agents a Bark (barkd) wallet: pay Lightning invoices and L402 APIs, create invoices and check balances, with spend caps, network gating and confirmation guardrails
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [402-mcp](https://satsforbots.com/tool/402-mcp/)
+
+MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated endpoints over NWC within spend limits you set
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Loop MCP](https://satsforbots.com/tool/loop-mcp/)
+
+Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Clean Web](https://satsforbots.com/tool/clean-web/)
+
+Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.

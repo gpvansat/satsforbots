@@ -1,22 +1,22 @@
 {
-"checked": "2026-12-03",
+"checked": "2026-12-11",
 "method": "Each tool's listed URL, docs and extra links were opened on the check date. Open-source repos were checked for their latest commit and release on GitHub or GitLab. Paid L402 endpoints count as working when an unpaid request returns HTTP 402 with a Lightning invoice; nothing was paid. Stale means no commits or releases in about six months; for protocol specs we check that the spec is published and in active use rather than how often it is edited.",
 "tools": {
 "lightning-agent-tools": [
 "Stale",
-"Repo and README up, but the latest commit is May 29, 2026 (more than six months ago) and the latest release is v0.2.5 (Feb 11, 2026). Still usable; check for updates before relying on it."
+"Repo and README up, but the latest commit is still May 29, 2026 (more than six months ago) and the latest release is v0.2.5 (Feb 11, 2026). Still usable; check for updates before relying on it."
 ],
 "lnget": [
 "Stale",
-"Repo up, but the latest release and the latest commit to main are v1.1.0 on Mar 20, 2026; the newest commit on any branch is Jun 10, 2026. Check for updates before relying on it."
+"Repo up, but the latest release and the latest commit to main are still v1.1.0 on Mar 20, 2026; the newest push to any branch is Jun 10, 2026. Check for updates before relying on it."
 ],
 "aperture": [
 "Working",
-"Repo up; release v0.6.4 on Dec 3, 2026 (fixes since v0.6.0, plus config changes that can stop startup; read the upgrade notes), latest commit Dec 2, 2026."
+"Repo up; release v0.6.4 on Dec 3, 2026 (read the upgrade notes: some renamed config keys stop startup), latest commit Dec 10, 2026."
 ],
 "l402-protocol-spec": [
 "Working",
-"Spec published and readable; last edited Mar 20, 2026, and in active use (Aperture v0.6.4 released Dec 3, 2026; live L402 endpoints such as Lampo, Sats4AI and Bitrovas answered with L402 invoices on the check date)."
+"Spec published and readable; last edited Mar 20, 2026, and in active use (Aperture commits on Dec 10, 2026; live L402 endpoints such as Lampo, Bitrovas and Sats4AI answered with L402 invoices on the check date)."
 ],
 "langchainbitcoin": [
 "Stale",
@@ -36,11 +36,11 @@
 ],
 "breez-sdk": [
 "Working",
-"Site and docs up; breez/spark-sdk release 0.29.0 on Nov 30, 2026, latest commit Dec 2, 2026."
+"Site and docs up; breez/spark-sdk release 0.29.0 on Nov 30, 2026, latest commit Dec 10, 2026."
 ],
 "lnbits": [
 "Working",
-"Site and docs up; release v1.7.1 on Nov 11, 2026, commits on the dev branch Dec 2, 2026. Run v1.7.1 or later (see note)."
+"Site and docs up; release v1.7.1 on Nov 11, 2026, commits on the dev branch Dec 10, 2026. Run v1.7.1 or later (see note)."
 ],
 "voltage": [
 "Working",
@@ -52,15 +52,15 @@
 ],
 "cashu": [
 "Working",
-"cashu.space and docs.cashu.space up; the NUTs spec repo was updated Nov 30, 2026."
+"cashu.space and docs.cashu.space up; the NUTs spec repo was updated Dec 9, 2026."
 ],
 "routstr": [
 "Working",
-"Site and docs up; routstr-core release v0.5.1 on Nov 16, 2026, latest commit Dec 3, 2026; routstr-chat updated Dec 1, 2026."
+"Site and docs up; routstr-core release v0.5.1 on Nov 16, 2026, latest commit Dec 10, 2026; routstr-chat updated Dec 10, 2026."
 ],
 "ppq-ai": [
 "Working",
-"Site and API docs up; the API answers unauthenticated calls with a 401 asking for a credit ID or API key, as expected."
+"Site and API docs up; the public model list answered, and chat calls without a key get a 401 asking for a credit ID or API key, as expected."
 ],
 "sats4ai": [
 "Working",
@@ -68,11 +68,11 @@
 ],
 "402-index": [
 "Working",
-"Site up; its public API returned live service listings, including new L402 entries on Nov 29, 2026; repo last commit Dec 1, 2026."
+"Site up; its free public API returned 1,459 live L402 listings, including new entries on Dec 10, 2026. Its paid L402 bulk query answered 503 (its own Lightning payment rail unavailable) on the check date."
 ],
 "satring": [
 "Working",
-"Site and docs up; its search API returned live service listings. Listing pages, analytics and repeat searches now ask for an L402 payment (100 to 500 sats)."
+"Site and docs up; its search API returned live service listings. Listing pages, analytics and repeat searches ask for an L402 payment (100 to 500 sats)."
 ],
 "satbotly": [
 "Working",
@@ -80,31 +80,31 @@
 ],
 "hal-market": [
 "Working",
-"Site up; still marked beta."
+"Site up; still in open beta."
 ],
 "saturnzap": [
 "Working",
-"Repo up; release v1.4.1 on Sep 25, 2026, the latest commit. saturnzap.ai now redirects to the GitHub repo."
+"Repo up; release v1.4.1 on Sep 25, 2026, the latest commit. saturnzap.ai redirects to the GitHub repo."
 ],
 "lightning-enable-mcp": [
 "Working",
-"Docs up; the public test endpoint returned HTTP 402 with a 1-sat L402 Lightning invoice on Dec 9, 2026, and offered both an L402 and an MPP (Payment) Lightning challenge. MCP 2.5.0 was released Dec 5, 2026."
+"Docs up; the public test endpoint returned HTTP 402 with a 1-sat L402 Lightning invoice. MCP 2.5.0 (Dec 5, 2026) is the latest commit."
 ],
 "l402sdk": [
 "Working",
-"Repo up with docs and examples; latest commit to main Dec 1, 2026."
+"Repo up with docs and examples; latest commit to main Dec 1, 2026, with branch activity Dec 10, 2026."
 ],
 "lightning-wallet-mcp": [
 "Working",
-"Site and docs up; npm lightning-wallet-mcp 1.16.3 published Dec 3, 2026."
+"Site and docs up; npm lightning-wallet-mcp 1.16.4 published Dec 5, 2026."
 ],
 "agent-bitcoin": [
 "Working",
-"Repo up with a full README; release v27.1.3 on Nov 22, 2026, latest commit Nov 25, 2026."
+"Repo up with a full README; release v27.1.3 on Nov 22, 2026, latest commit Dec 8, 2026."
 ],
 "spark-mcp": [
 "Working",
-"Package README up; npm @buildonspark/spark-mcp 0.2.5 published Nov 16, 2026."
+"Package README up; npm @buildonspark/spark-mcp 0.2.6 published Dec 3, 2026."
 ],
 "bark-mcp": [
 "Working",
@@ -112,15 +112,15 @@
 ],
 "402-mcp": [
 "Working",
-"Repo up; release v4.5.1 on Nov 15, 2026, latest commit Nov 30, 2026."
+"Repo up; release v4.5.2 on Dec 4, 2026, latest commit Dec 7, 2026."
 ],
 "wavelength": [
 "Working",
-"Repo and site up; release v0.2.1 on Oct 31, 2026, latest commit Dec 2, 2026. Alpha on mainnet."
+"Repo and site up; release v0.2.1 on Oct 31, 2026, latest commit Dec 10, 2026. Alpha on mainnet."
 ],
 "bark": [
 "Working",
-"Repo up; release bark-0.9.0 on Nov 19, 2026, latest commit Dec 3, 2026."
+"Repo up; release bark-0.9.1 on Dec 9, 2026, latest commit Dec 11, 2026."
 ],
 "phoenixd-l402-sdk": [
 "Working",
@@ -132,11 +132,11 @@
 ],
 "pi402": [
 "Working",
-"Repo and pi402.tech up; latest commit Nov 12, 2026, npm @lightninglabs/pi-402 0.0.6 published Nov 12, 2026."
+"Repo and pi402.tech up; latest commit Dec 7, 2026, npm @lightninglabs/pi-402 0.0.6 published Nov 12, 2026."
 ],
 "amazap": [
 "Working",
-"Site up; the remote MCP server (v0.5.23) answered an initialize request."
+"Site up; the remote MCP server (v0.5.23) answered initialize, and an unpaid call to a paid API returned HTTP 402 with a 43-sat L402 Lightning invoice."
 ],
 "payagents": [
 "Working",
@@ -144,23 +144,23 @@
 ],
 "agent-escrow": [
 "Working",
-"Site up; npm @yuvlero/mark 0.8.2 published Dec 2, 2026."
+"Site up; npm @yuvlero/mark 0.9.0 published Dec 8, 2026."
 ],
 "lightmeter": [
 "Working",
-"Repo up with a full README; latest commit Nov 5, 2026."
+"Repo up with a full README; latest commit Dec 7, 2026."
 ],
 "bitrovas-api": [
 "Working",
-"Docs and service list up; an unpaid poisoncheck request returned HTTP 402 with a 21-sat L402 Lightning invoice."
+"Docs and service list up; an unpaid poisoncheck request returned HTTP 402 with a 21-sat L402 Lightning invoice. New UTXO planner service registered Dec 9, 2026."
 ],
 "send21": [
 "Working",
-"Site and Lightning docs up; live MCP server v1.7.0 at send21.io/mcp answered initialize."
+"Site and Lightning docs up; live MCP server v1.7.0 at send21.io/mcp answered initialize; MCP repo updated Dec 8, 2026."
 ],
 "ngx-l402": [
 "Working",
-"Site and docs up; release v1.4.0 on Nov 19, 2026, latest commit Dec 2, 2026."
+"Site and docs up; release v1.4.0 on Nov 19, 2026, latest commit Dec 10, 2026."
 ],
 "barkgate": [
 "Working",
@@ -168,15 +168,19 @@
 ],
 "lampo": [
 "Working",
-"Site up; an unpaid chat request returned HTTP 402 with an L402 Lightning invoice; l402-bridge repo updated Nov 27, 2026."
+"Site up; an unpaid chat request returned HTTP 402 with a 1,000-sat L402 Lightning invoice; l402-bridge repo updated Nov 27, 2026."
 ],
 "loop-mcp": [
 "Working",
-"Developers page and MCP server (v2.5.0) up; an unpaid call to a paid tool returned a 25-sat L402 Lightning invoice."
+"Products page and MCP server (v2.5.0) up; an unpaid call to a paid tool returned a 15-sat L402 Lightning invoice."
 ],
 "clean-web": [
 "Working",
-"Site and health check up; a free extract of example.com returned Markdown; an unpaid paid=1 request returned HTTP 402 with a Cashu (NUT-24) payment request; remote MCP server (v0.1.0) answered initialize."
+"Site and health check up; a free extract of example.com returned Markdown; an unpaid paid=1 request returned HTTP 402 with a 10-sat Cashu (NUT-24) payment request; remote MCP server (v0.1.0) answered initialize."
+],
+"aibtc-mcp-server": [
+"Working",
+"Repo and tool docs up; release v1.83.4 on Dec 8, 2026 (npm @aibtc/mcp-server 1.83.4). Its L402 rail is a client, so there is no public endpoint to test."
 ]
 }
 }

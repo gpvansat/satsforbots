@@ -16,9 +16,9 @@ Note: Security: Docker images up to 1.3.2 ship nginx 1.28.0, which is exposed to
  | Website | [https://ngx-l402.org](https://ngx-l402.org)
 [https://github.com/ngx-l402/ngx-l402](https://github.com/ngx-l402/ngx-l402)
  | Category | Seller Tools
- | Last verified | 2026-12-09
- | Verdict | Working checked Dec 3, 2026
-Site and docs up; release v1.4.0 on Nov 19, 2026, latest commit Dec 2, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
+Site and docs up; release v1.4.0 on Nov 19, 2026, latest commit Dec 10, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built ngx-l402? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

@@ -14,8 +14,8 @@ LangChain tools letting agents hold sats and pay L402 APIs
 
  | Website | [https://github.com/lightninglabs/LangChainBitcoin](https://github.com/lightninglabs/LangChainBitcoin)
  | Category | Frameworks & Skills
- | Last verified | 2026-12-09
- | Verdict | Stale checked Dec 3, 2026
+ | Last verified | 2026-12-11
+ | Verdict | Stale checked Dec 11, 2026
 Repo up, but the latest commit is Jul 3, 2024 and there are no releases. Lightning Labs' L402sdk now ships LangChain bindings. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

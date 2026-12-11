@@ -15,9 +15,9 @@ Note: Run by Bitrovas (in formation), Switzerland; contact info@bitrovas.ch. Mos
 
  | Website | [https://api.bitrovas.ch/docs](https://api.bitrovas.ch/docs)
  | Category | Paid AI APIs
- | Last verified | 2026-12-09
- | Verdict | Working checked Dec 3, 2026
-Docs and service list up; an unpaid poisoncheck request returned HTTP 402 with a 21-sat L402 Lightning invoice. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-11
+ | Verdict | Working checked Dec 11, 2026
+Docs and service list up; an unpaid poisoncheck request returned HTTP 402 with a 21-sat L402 Lightning invoice. New UTXO planner service registered Dec 9, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Bitrovas API? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

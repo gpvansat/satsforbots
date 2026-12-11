@@ -228,3 +228,8 @@ Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid p
 ### [Clean Web](https://satsforbots.com/tool/clean-web/)
 
 Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/)
+
+Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wallet (Spark SDK) that pays L402 invoices automatically, with per-invoice and daily spend caps; most of its other tools are for Bitcoin L1 and Stacks
