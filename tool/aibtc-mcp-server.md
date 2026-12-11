@@ -10,7 +10,7 @@ Canonical: https://satsforbots.com/tool/aibtc-mcp-server/
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 
 Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wallet (Spark SDK) that pays L402 invoices automatically, with per-invoice and daily spend caps; most of its other tools are for Bitcoin L1 and Stacks
-Note: Listed for its Lightning (L402) payments. AIBTC publishes it; most of its 350+ tools are for Bitcoin L1, Stacks and sBTC, and it also pays x402 sellers in sBTC. When an endpoint offers both rails and the Stacks wallet is unlocked, it pays with x402 instead of Lightning. The Lightning wallet is mainnet only, so real sats are spent; default caps are 10,000 sats per L402 invoice and a cumulative per-session and per-day spend limit.
+Note: Listed for its Lightning (L402) payments. AIBTC publishes it; most of its 350+ tools are for Bitcoin L1, Stacks and sBTC, and it also pays x402 sellers in sBTC. When an endpoint offers both rails and the Stacks wallet is unlocked, it pays with x402 instead of Lightning. The Lightning wallet is mainnet only, so real sats are spent. By default it won't auto-pay an L402 invoice over 10,000 sats, and a per-session and per-day spend limit (50,000 sats) applies on top.
 [Visit AIBTC MCP Server ↗](https://github.com/aibtcdev/aibtc-mcp-server)
 
  | Website | [https://github.com/aibtcdev/aibtc-mcp-server](https://github.com/aibtcdev/aibtc-mcp-server)
