@@ -10,7 +10,7 @@ Canonical: https://satsforbots.com/tool/send21/
 [Payment APIs](https://satsforbots.com/category/payment-apis/)
 
 Non-custodial pay links and payment drafts for people and AI agents: creates Lightning invoices from a Lightning address and confirms them with LUD-21 (an address without LUD-21 is refused); the payer signs and sends it from their own wallet. REST API and MCP server. Also on-chain BTC and other crypto rails.
-Note: Public contact: info@send21.io. It never holds keys or funds; a person signs and sends every payment from their own wallet. Lightning invoices come from the receiver's Lightning address and are confirmed with LUD-21; an address without LUD-21 is refused.
+Note: It never holds keys or funds; a person signs and sends every payment from their own wallet. Lightning invoices come from the receiver's Lightning address and are confirmed with LUD-21; an address without LUD-21 is refused.
 [Visit send21 ↗](https://send21.io/)
 
  | Website | [https://send21.io/](https://send21.io/)

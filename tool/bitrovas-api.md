@@ -10,7 +10,7 @@ Canonical: https://satsforbots.com/tool/bitrovas-api/
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 
 Pay-per-request utility APIs for agents over L402, no account: pre-sign PSBT check, address-poisoning check, document to Markdown, JSON and data-format checks, OpenTimestamps and Swiss QR-bill checks, most calls 10 to 100 sats
-Note: Run by Bitrovas (in formation), Switzerland; contact info@bitrovas.ch. Most endpoints take a POST with a JSON body, and several offer a free quote call that returns the price first. A machine-readable list is at api.bitrovas.ch/.well-known/l402-services. The main site, bitrovas.ch, is in German.
+Note: Run by Bitrovas (in formation), Switzerland. Most endpoints take a POST with a JSON body, and several offer a free quote call that returns the price first. A machine-readable list is at api.bitrovas.ch/.well-known/l402-services. The main site, bitrovas.ch, is in German.
 [Visit Bitrovas API ↗](https://api.bitrovas.ch/docs)
 
  | Website | [https://api.bitrovas.ch/docs](https://api.bitrovas.ch/docs)

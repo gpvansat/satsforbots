@@ -10,7 +10,7 @@ Canonical: https://satsforbots.com/tool/lampo/
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 
 pi402 seller of Kimi, GLM, DeepSeek and Nemotron models through one OpenAI-compatible API, paid in token bundles over L402 with no account or API key; its open-source l402-bridge lets OpenAI-compatible tools pay from any NWC wallet
-Note: Run by Unnecessary Pixels (Italy); contact contact@lampo.run. Bundles have a fixed price in sats and include a 20% margin over the upstream provider; Lampo says it keeps token counts and payments, not prompts or answers. Also accepts the Payment HTTP scheme (MPP); L402 is the Lightning path.
+Note: Run by Unnecessary Pixels (Italy). Bundles have a fixed price in sats and include a 20% margin over the upstream provider; Lampo says it keeps token counts and payments, not prompts or answers. Also accepts the Payment HTTP scheme (MPP); L402 is the Lightning path.
 [Visit Lampo ↗](https://lampo.run)
 
  | Website | [https://lampo.run](https://lampo.run)
