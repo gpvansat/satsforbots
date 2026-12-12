@@ -7,7 +7,7 @@ def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 L=list(csv.DictReader(open(os.path.join(ROOT,'listings.csv'))))
 for x in L: x['slug']=slug(x['name']); x['cslug']=slug(x['category'])
 cats=sorted({x['category'] for x in L})
-EXTRA_URLS={"ngx-l402":["https://github.com/ngx-l402/ngx-l402"],"lampo":["https://github.com/lamporun/l402-bridge"],"loop-mcp":["https://mcp.loopxxi.com/mcp"],"send21":["https://send21.io/docs/lightning","https://send21.io/mcp"],"clean-web":["https://cleanweb.moneybot-agent.workers.dev/mcp"],"aibtc-mcp-server":["https://github.com/aibtcdev/aibtc-mcp-server/blob/main/docs/TOOLS.md","https://aibtc.com"]}
+EXTRA_URLS={"ngx-l402":["https://github.com/ngx-l402/ngx-l402"],"lampo":["https://github.com/lamporun/l402-bridge"],"loop-mcp":["https://loopxxi.com/products","https://mcp.loopxxi.com/.well-known/agent-payments.json"],"send21":["https://send21.io/docs/lightning","https://send21.io/mcp"],"clean-web":["https://cleanweb.moneybot-agent.workers.dev/mcp"],"aibtc-mcp-server":["https://github.com/aibtcdev/aibtc-mcp-server/blob/main/docs/TOOLS.md","https://aibtc.com"]}
 VERIFIED={}
 VD=json.load(open(os.path.join(ROOT,'verdicts.json'))); VT=VD['tools']
 def fdate(d): return datetime.date.fromisoformat(d).strftime('%b %-d, %Y')

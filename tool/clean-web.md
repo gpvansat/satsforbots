@@ -61,7 +61,7 @@ MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [Loop MCP](https://satsforbots.com/tool/loop-mcp/)
 
-Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check
+Loop XXI LLC offers 18 remote MCP tools for agents: 10 free and 8 paid, including Bitcoin fee estimates, cash runway calculations and text summaries. Paid calls cost 10 to 25 sats each over Lightning (L402).
 
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 ### [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/)

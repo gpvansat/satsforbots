@@ -1,6 +1,6 @@
 # Loop MCP
 
-> Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check
+> Loop XXI LLC offers 18 remote MCP tools for agents: 10 free and 8 paid, including Bitcoin fee estimates, cash runway calculations and text summaries. Paid calls cost 10 to 25 sats each over Lightning (L402).
 
 Canonical: https://satsforbots.com/tool/loop-mcp/
 
@@ -9,16 +9,17 @@ Canonical: https://satsforbots.com/tool/loop-mcp/
 ## Loop MCP
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 
-Loop XXI's remote MCP server with 17 tools for agents: ten free and seven paid per call over L402 (10 to 25 sats), including a Bitcoin send decision, transaction explainer and Lightning address check
+Loop XXI LLC offers 18 remote MCP tools for agents: 10 free and 8 paid, including Bitcoin fee estimates, cash runway calculations and text summaries. Paid calls cost 10 to 25 sats each over Lightning (L402).
 Note: Run by Loop XXI LLC. Paid tools answer an unpaid call with an L402 Lightning invoice; free tools need no payment. Loop XXI also publishes a daily Agent Payments Index of L402 endpoints. [Docs ↗](https://mcp.loopxxi.com/)
-[Visit Loop MCP ↗](https://loopxxi.com/products)
+[Visit Loop MCP ↗](https://mcp.loopxxi.com/mcp)
 
- | Website | [https://loopxxi.com/products](https://loopxxi.com/products)
-[https://mcp.loopxxi.com/mcp](https://mcp.loopxxi.com/mcp)
+ | Website | [https://mcp.loopxxi.com/mcp](https://mcp.loopxxi.com/mcp)
+[https://loopxxi.com/products](https://loopxxi.com/products)
+[https://mcp.loopxxi.com/.well-known/agent-payments.json](https://mcp.loopxxi.com/.well-known/agent-payments.json)
  | Category | MCP Servers
  | Last verified | 2026-12-11
  | Verdict | Working checked Dec 11, 2026
-Products page and MCP server (v2.5.0) up; an unpaid call to a paid tool returned a 15-sat L402 Lightning invoice. [All verdicts](https://satsforbots.com/verdicts/)
+Products page and MCP server (v2.5.0) up; an unpaid call to a paid tool returned a 15-sat L402 Lightning invoice. On Dec 12, 2026, the tool list and agent-payments.json showed 18 tools (10 free, 8 paid at 10 to 25 sats over L402), and an unpaid call to btc_price returned HTTP 402 with a 10-sat Lightning invoice. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Loop MCP? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
