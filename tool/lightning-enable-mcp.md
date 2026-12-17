@@ -1,6 +1,6 @@
 # Lightning Enable MCP
 
-> Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint. Since version 2.5.0, its access_l402_resource tool also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP
+> Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint. Since version 2.5.0, its access_l402_resource tool also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP. Since version 2.6.0, it can also connect to an Alby wallet in one click, with no NWC string to copy
 
 Canonical: https://satsforbots.com/tool/lightning-enable-mcp/
 
@@ -9,11 +9,12 @@ Canonical: https://satsforbots.com/tool/lightning-enable-mcp/
 ## Lightning Enable MCP
 [MCP Servers](https://satsforbots.com/category/mcp-servers/)
 
-Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint. Since version 2.5.0, its access_l402_resource tool also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP
-Note: Lightning Enable MCP 2.5.0 (released Dec 5, 2026): the access_l402_resource tool now also pays x402 sellers over Bitcoin Lightning (x402 version 2, exact scheme, lnbtc mainnet), alongside L402 and MPP. It uses x402 only when the 402 response has no usable L402 or MPP challenge, and checks the x402 invoice before paying. x402 endpoints that only offer other networks, such as USDC, are not supported. [Changelog ↗](https://github.com/refined-element/lightning-enable-mcp/blob/main/CHANGELOG.md)
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint. Since version 2.5.0, its access_l402_resource tool also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP. Since version 2.6.0, it can also connect to an Alby wallet in one click, with no NWC string to copy
+Note: Lightning Enable MCP 2.6.0 adds one-click wallet connect in both the .NET and Python packages. The agent calls setup_wallet(action="connect") and returns an approval link, and the user approves the connection in Alby Hub (Alby Cloud or self-hosted) or Alby Go, with a daily budget the wallet enforces, so no NWC connection string is copied into a config file or the chat. The connection-string method still works as a fallback, and on 2.5.0 and earlier it is the only option. Lightning Enable MCP 2.5.0 (released Dec 5, 2026): the access_l402_resource tool now also pays x402 sellers over Bitcoin Lightning (x402 version 2, exact scheme, lnbtc mainnet), alongside L402 and MPP. It uses x402 only when the 402 response has no usable L402 or MPP challenge, and checks the x402 invoice before paying. x402 endpoints that only offer other networks, such as USDC, are not supported. [Wallet setup ↗](https://docs.lightningenable.com/products/agentic-commerce/mcp-wallet-setup)
 [Visit Lightning Enable MCP ↗](https://docs.lightningenable.com)
 
  | Website | [https://docs.lightningenable.com](https://docs.lightningenable.com)
+[https://github.com/refined-element/lightning-enable-mcp/blob/main/CHANGELOG.md](https://github.com/refined-element/lightning-enable-mcp/blob/main/CHANGELOG.md)
  | Category | MCP Servers
  | Last verified | 2026-12-11
  | Verdict | Working checked Dec 11, 2026
