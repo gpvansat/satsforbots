@@ -15,8 +15,8 @@ Note: Security update (Nov 11, 2026): LNbits v1.7.0 fixed the vulnerability foun
 
  | Website | [https://lnbits.com](https://lnbits.com)
  | Category | Wallets & Nodes
- | Last verified | 2026-12-11
- | Verdict | Working checked Dec 11, 2026
+ | Last verified | 2026-12-18
+ | Verdict | Working checked Dec 18, 2026
 Site and docs up; release v1.7.1 on Nov 11, 2026, commits on the dev branch Dec 10, 2026. Run v1.7.1 or later (see note). [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

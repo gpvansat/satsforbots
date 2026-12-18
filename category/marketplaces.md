@@ -5,7 +5,7 @@
 Canonical: https://satsforbots.com/category/marketplaces/
 
 ## Marketplaces
-2 tools. [All tools](https://satsforbots.com/directory/)
+3 tools. [All tools](https://satsforbots.com/directory/)
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
@@ -18,3 +18,8 @@ Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
 ### [Amazap](https://satsforbots.com/tool/amazap/)
 
 Remote MCP server where agents pay per call in Lightning sats over L402 for web, PDF and repo tools plus paid APIs from 402 Index
+
+[Marketplaces](https://satsforbots.com/category/marketplaces/)
+### [Paygress](https://satsforbots.com/tool/paygress/)
+
+Decentralized bare-metal cloud compute marketplace (containers and VMs) billed per second with Cashu ecash and Lightning over Nostr, with no accounts or KYC. Ships a CLI and a built-in MCP server with six tools so AI agents can discover hosts, spawn sandboxes, extend leases and run code.

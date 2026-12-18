@@ -15,8 +15,8 @@ Note: Listed for its Lightning (L402) payments. Its catalog also shows x402 (USD
 
  | Website | [https://amazap.com](https://amazap.com)
  | Category | Marketplaces
- | Last verified | 2026-12-11
- | Verdict | Working checked Dec 11, 2026
+ | Last verified | 2026-12-18
+ | Verdict | Working checked Dec 18, 2026
 Site up; the remote MCP server (v0.5.23) answered initialize, and an unpaid call to a paid API returned HTTP 402 with a 43-sat L402 Lightning invoice. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
@@ -31,3 +31,8 @@ HTML
 ### [HAL Market](https://satsforbots.com/tool/hal-market/)
 
 Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
+
+[Marketplaces](https://satsforbots.com/category/marketplaces/)
+### [Paygress](https://satsforbots.com/tool/paygress/)
+
+Decentralized bare-metal cloud compute marketplace (containers and VMs) billed per second with Cashu ecash and Lightning over Nostr, with no accounts or KYC. Ships a CLI and a built-in MCP server with six tools so AI agents can discover hosts, spawn sandboxes, extend leases and run code.

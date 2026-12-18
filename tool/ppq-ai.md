@@ -14,8 +14,8 @@ PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or 
 
  | Website | [https://ppq.ai](https://ppq.ai)
  | Category | Paid AI APIs
- | Last verified | 2026-12-11
- | Verdict | Working checked Dec 11, 2026
+ | Last verified | 2026-12-18
+ | Verdict | Working checked Dec 18, 2026
 Site and API docs up; the public model list answered, and chat calls without a key get a 401 asking for a credit ID or API key, as expected. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

@@ -14,8 +14,8 @@ L402 reverse proxy that gates any API behind Lightning payments, now with metere
 
  | Website | [https://github.com/lightninglabs/aperture](https://github.com/lightninglabs/aperture)
  | Category | Seller Tools
- | Last verified | 2026-12-11
- | Verdict | Working checked Dec 11, 2026
+ | Last verified | 2026-12-18
+ | Verdict | Working checked Dec 18, 2026
 Repo up; release v0.6.4 on Dec 3, 2026 (read the upgrade notes: some renamed config keys stop startup), latest commit Dec 10, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

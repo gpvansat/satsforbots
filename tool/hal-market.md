@@ -14,8 +14,8 @@ Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
 
  | Website | [https://halmarket.dev](https://halmarket.dev)
  | Category | Marketplaces
- | Last verified | 2026-12-11
- | Verdict | Working checked Dec 11, 2026
+ | Last verified | 2026-12-18
+ | Verdict | Working checked Dec 18, 2026
 Site up; still in open beta. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
@@ -30,3 +30,8 @@ HTML
 ### [Amazap](https://satsforbots.com/tool/amazap/)
 
 Remote MCP server where agents pay per call in Lightning sats over L402 for web, PDF and repo tools plus paid APIs from 402 Index
+
+[Marketplaces](https://satsforbots.com/category/marketplaces/)
+### [Paygress](https://satsforbots.com/tool/paygress/)
+
+Decentralized bare-metal cloud compute marketplace (containers and VMs) billed per second with Cashu ecash and Lightning over Nostr, with no accounts or KYC. Ships a CLI and a built-in MCP server with six tools so AI agents can discover hosts, spawn sandboxes, extend leases and run code.

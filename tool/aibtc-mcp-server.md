@@ -17,9 +17,9 @@ Note: Listed for its Lightning (L402) payments. AIBTC publishes it; most of its 
 [https://github.com/aibtcdev/aibtc-mcp-server/blob/main/docs/TOOLS.md](https://github.com/aibtcdev/aibtc-mcp-server/blob/main/docs/TOOLS.md)
 [https://aibtc.com](https://aibtc.com)
  | Category | MCP Servers
- | Last verified | 2026-12-11
- | Verdict | Working checked Dec 11, 2026
-Repo and tool docs up; release v1.83.4 on Dec 8, 2026 (npm @aibtc/mcp-server 1.83.4). Its L402 rail is a client, so there is no public endpoint to test. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-18
+ | Verdict | Working checked Dec 18, 2026
+Repo and tool docs up; release v2.0.0 on Dec 16, 2026 (trimmed 92 deprecated tools from 390 to 298; Spark-backed Lightning L402 wallet intact). Its L402 rail is a client, so there is no public endpoint to test. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built AIBTC MCP Server? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

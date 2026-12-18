@@ -14,8 +14,8 @@ Curated directory of L402/x402 paid APIs for AI agents
 
  | Website | [https://satring.com](https://satring.com)
  | Category | Directories
- | Last verified | 2026-12-11
- | Verdict | Working checked Dec 11, 2026
+ | Last verified | 2026-12-18
+ | Verdict | Working checked Dec 18, 2026
 Site and docs up; its search API returned live service listings. Listing pages, analytics and repeat searches ask for an L402 payment (100 to 500 sats). [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

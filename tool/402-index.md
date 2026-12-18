@@ -14,8 +14,8 @@ Index of paid L402/x402 API endpoints with health checks and MCP search
 
  | Website | [https://402index.io](https://402index.io)
  | Category | Directories
- | Last verified | 2026-12-11
- | Verdict | Working checked Dec 11, 2026
+ | Last verified | 2026-12-18
+ | Verdict | Working checked Dec 18, 2026
 Site up; its free public API returned 1,459 live L402 listings, including new entries on Dec 10, 2026. Its paid L402 bulk query answered 503 (its own Lightning payment rail unavailable) on the check date. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

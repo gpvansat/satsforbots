@@ -14,9 +14,9 @@ Self-custodial Lightning SDK for embedding payments in apps and agents
 
  | Website | [https://breez.technology/sdk/](https://breez.technology/sdk/)
  | Category | SDKs
- | Last verified | 2026-12-11
- | Verdict | Working checked Dec 11, 2026
-Site and docs up; breez/spark-sdk release 0.29.0 on Nov 30, 2026, latest commit Dec 10, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-18
+ | Verdict | Working checked Dec 18, 2026
+Site and docs up; breez/spark-sdk release 0.32.0 on Dec 16, 2026 (BOLT11 description hash for LNURL-pay, Flutter uniffi-dart); latest commit Dec 17, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Breez SDK? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
