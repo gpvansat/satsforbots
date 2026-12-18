@@ -19,7 +19,7 @@ Note: Run by Loop XXI LLC. Paid tools answer an unpaid call with an L402 Lightni
  | Category | MCP Servers
  | Last verified | 2026-12-18
  | Verdict | Working checked Dec 18, 2026
-Products page and MCP server (v2.5.0) up; an unpaid call to a paid tool returned a 15-sat L402 Lightning invoice. On Dec 12, 2026, the tool list and agent-payments.json showed 18 tools (10 free, 8 paid at 10 to 25 sats over L402), and an unpaid call to btc_price returned HTTP 402 with a 10-sat Lightning invoice. [All verdicts](https://satsforbots.com/verdicts/)
+Products page and MCP server (v2.5.0) up; an unpaid call to a paid tool returned a 15-sat L402 Lightning invoice. On Dec 12, 2026, the tool list and agent-payments.json showed 18 tools (10 free, 8 paid at 10 to 25 sats over L402), and an unpaid call to btc_price returned HTTP 402 with a 10-sat Lightning invoice. On Dec 18, 2026, a test wallet paid the btc_price route once: the unpaid GET returned HTTP 402 with a standard L402 challenge, and after paying the 10-sat invoice the retry with Authorization: L402 <macaroon>:<preimage> returned HTTP 200 with BTC prices. The payment flow itself did not get stuck. The routing fee was 10 sats, equal to the price, so the call cost 20 sats in total. An invoice left unpaid for about two hours had expired, and a fresh 10-sat invoice was issued on the next request. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Loop MCP? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
