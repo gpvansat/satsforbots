@@ -10,6 +10,16 @@ Notable releases in Bitcoin x AI agents, newest first.
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
+Dec 18, 2026: [Paygress](https://satsforbots.com/tool/paygress/) is now listed on satsforbots.com: a decentralized bare-metal cloud compute marketplace billed per second with Cashu ecash and Lightning over Nostr, with no accounts or KYC, plus a CLI and a 6-tool MCP server for agents. [Repo](https://github.com/DhananjayPurohit/Paygress)
+
+Dec 16, 2026: [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/) 2.6.0 ships one-click wallet connect in .NET and Python: the agent calls setup_wallet(action="connect"), and you approve it in Alby Hub or Alby Go with a wallet-enforced daily budget, so no NWC string goes into chat or config files. [Docs](https://docs.lightningenable.com/products/agentic-commerce/mcp-wallet-setup)
+
+Dec 16, 2026: [Breez SDK](https://satsforbots.com/tool/breez-sdk/) 0.32.0 ships BOLT11 description hash support for apps serving their own LNURL-pay endpoints, a Flutter package on uniffi-dart, and Mt Pelerin bitcoin purchases. [Release](https://github.com/breez/spark-sdk/releases/tag/0.32.0)
+
+Dec 16, 2026: [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/) v2.0.0 trims 92 dead or deprecated tools (390 down to 298) while keeping its embedded Spark-backed Lightning L402 wallet intact. [Release](https://github.com/aibtcdev/aibtc-mcp-server/releases/tag/mcp-server-v2.0.0)
+
+Dec 13, 2026: [402-mcp](https://satsforbots.com/tool/402-mcp/) v4.6.0 adds discovery for x402 and Cashu offers, validates MPP Lightning charges, and ships reproducible builds verified across two CI runners. [Release](https://github.com/forgesworn/402-mcp/releases/tag/v4.6.0)
+
 Dec 11, 2026: [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/) is now listed on satsforbots.com: AIBTC's open-source MCP server, whose embedded self-custodial Lightning wallet (Spark SDK) pays L402 invoices automatically, with spend caps. v1.83.0 (Dec 4) lets one wallet_unlock open the Lightning wallet and quotes L402 prices before paying. [Tool docs](https://github.com/aibtcdev/aibtc-mcp-server/blob/main/docs/TOOLS.md)
 
 Dec 5, 2026: [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/) 2.5.0: its access_l402_resource tool now also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP, using whichever protocol the seller offers. No new tool or argument. [Changelog](https://github.com/refined-element/lightning-enable-mcp/blob/main/CHANGELOG.md)
