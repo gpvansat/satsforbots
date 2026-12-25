@@ -14,8 +14,8 @@ Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and 
 
  | Website | [https://github.com/lightninglabs/L402sdk](https://github.com/lightninglabs/L402sdk)
  | Category | SDKs
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
 Repo up with docs and examples; latest commit to main Dec 1, 2026, with branch activity Dec 10, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

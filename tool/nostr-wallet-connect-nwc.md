@@ -14,8 +14,8 @@ Open protocol for apps and agents to control a remote Lightning wallet with scop
 
  | Website | [https://nwc.dev](https://nwc.dev)
  | Category | Protocols
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
 nwc.dev and docs.nwc.dev up; the NIPs repo that holds the NWC spec (NIP-47) was updated Dec 2, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

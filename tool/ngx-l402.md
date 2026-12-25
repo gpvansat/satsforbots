@@ -16,9 +16,9 @@ Note: Security: Docker images up to 1.3.2 ship nginx 1.28.0, which is exposed to
  | Website | [https://ngx-l402.org](https://ngx-l402.org)
 [https://github.com/ngx-l402/ngx-l402](https://github.com/ngx-l402/ngx-l402)
  | Category | Seller Tools
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
-Site and repo up; release v1.4.1 on Dec 12, 2026, latest commit Dec 16, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
+Site and repo up; release v1.4.1 on Dec 12, 2026, latest commit Dec 24, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built ngx-l402? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
@@ -52,3 +52,8 @@ Lightning Labs' token-metering price server for Aperture: turns a provider's USD
 ### [barkgate](https://satsforbots.com/tool/barkgate/)
 
 Second's open-source 402 payment gateway on a Bark (barkd) wallet, like Aperture without a Lightning node: unpaid requests get an Aperture-compatible L402 Lightning invoice or an Ark 402 offer, and each payment opens a credit line that requests draw down
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/)
+
+Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing

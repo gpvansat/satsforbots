@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-18",
+  "checked": "2026-12-25",
   "method": "Each tool's listed URL, docs and extra links were opened on the check date. Open-source repos were checked for their latest commit and release on GitHub or GitLab. Paid L402 endpoints count as working when an unpaid request returns HTTP 402 with a Lightning invoice; nothing was paid. Stale means no commits or releases in about six months; for protocol specs we check that the spec is published and in active use rather than how often it is edited.",
   "tools": {
     "lightning-agent-tools": [
@@ -12,7 +12,7 @@
     ],
     "aperture": [
       "Working",
-      "Repo up; release v0.6.4 on Dec 3, 2026 (read the upgrade notes: some renamed config keys stop startup), latest commit Dec 10, 2026."
+      "Repo up; release v0.6.4 on Dec 3, 2026 (read the upgrade notes: some renamed config keys stop startup), latest commit Dec 18, 2026."
     ],
     "l402-protocol-spec": [
       "Working",
@@ -36,11 +36,11 @@
     ],
     "breez-sdk": [
       "Working",
-      "Site and docs up; breez/spark-sdk release 0.32.0 on Dec 16, 2026 (BOLT11 description hash for LNURL-pay, Flutter uniffi-dart); latest commit Dec 17, 2026."
+      "Site and docs up; breez/spark-sdk release 0.32.0 (Dec 16 / Dec 21 update), latest commit Dec 24, 2026."
     ],
     "lnbits": [
       "Working",
-      "Site and docs up; release v1.7.1 on Nov 11, 2026, commits on the dev branch Dec 10, 2026. Run v1.7.1 or later (see note)."
+      "Site and docs up; release v1.7.1 on Nov 11, 2026, latest commit Dec 23, 2026. Run v1.7.1 or later (see note)."
     ],
     "voltage": [
       "Working",
@@ -68,7 +68,7 @@
     ],
     "402-index": [
       "Working",
-      "Site up; its free public API returned 1,459 live L402 listings, including new entries on Dec 10, 2026. Its paid L402 bulk query answered 503 (its own Lightning payment rail unavailable) on the check date."
+      "Site and llms.txt up; indexing 1,403 L402 endpoints alongside x402 and MPP, and its free public API (/api/v1/services) answered live queries on the check date."
     ],
     "satring": [
       "Working",
@@ -88,7 +88,7 @@
     ],
     "lightning-enable-mcp": [
       "Working",
-      "Docs up; public test endpoint returned HTTP 402 with an L402 Lightning invoice. MCP 2.6.0 (Dec 16, 2026) adds one-click wallet connect via Alby Hub or Alby Go; latest commit Dec 18, 2026."
+      "Docs up; MCP 2.6.0 (Dec 16, 2026) adds one-click wallet connect via Alby Hub or Alby Go; latest commit Dec 24, 2026."
     ],
     "l402sdk": [
       "Working",
@@ -104,7 +104,7 @@
     ],
     "spark-mcp": [
       "Working",
-      "Package README up; npm @buildonspark/spark-mcp 0.2.6 published Dec 3, 2026."
+      "Package README up; npm @buildonspark/spark-mcp 0.2.7 published Dec 23, 2026."
     ],
     "bark-mcp": [
       "Working",
@@ -112,11 +112,11 @@
     ],
     "402-mcp": [
       "Working",
-      "Repo up; release v4.6.0 on Dec 13, 2026 (x402/Cashu offer discovery, MPP Lightning validation, reproducible build); latest commit Dec 16, 2026."
+      "Repo up; release v4.6.0 on Dec 13, 2026 (x402/Cashu offer discovery, MPP Lightning validation, reproducible build); latest commit Dec 23, 2026."
     ],
     "wavelength": [
       "Working",
-      "Repo up; pre-release v0.3.0-rc1 on Dec 17, 2026, latest commit Dec 17, 2026."
+      "Repo up; release v0.3.0 on Dec 23, 2026 adds Ark-backed private Lightning channels funded from VTXOs with embedded lnd runtime and cooperative closes; latest commit Dec 23, 2026."
     ],
     "bark": [
       "Working",
@@ -144,11 +144,11 @@
     ],
     "agent-escrow": [
       "Working",
-      "Site up; npm @yuvlero/mark 0.9.0 published Dec 8, 2026."
+      "Site up; npm @yuvlero/mark 0.9.4 published Dec 24, 2026."
     ],
     "lightmeter": [
       "Working",
-      "Repo up with a full README; latest commit Dec 7, 2026."
+      "Repo up with a full README; latest commit Dec 18, 2026."
     ],
     "bitrovas-api": [
       "Working",
@@ -160,7 +160,7 @@
     ],
     "ngx-l402": [
       "Working",
-      "Site and repo up; release v1.4.1 on Dec 12, 2026, latest commit Dec 16, 2026."
+      "Site and repo up; release v1.4.1 on Dec 12, 2026, latest commit Dec 24, 2026."
     ],
     "barkgate": [
       "Working",
@@ -180,11 +180,15 @@
     ],
     "aibtc-mcp-server": [
       "Working",
-      "Repo and tool docs up; release v2.0.0 on Dec 16, 2026 (trimmed 92 deprecated tools from 390 to 298; Spark-backed Lightning L402 wallet intact). Its L402 rail is a client, so there is no public endpoint to test."
+      "Repo and tool docs up; release v2.1.0 on Dec 21, 2026 adds AIBTC Swarm MCP tools (following v2.0.0 on Dec 16, which trimmed 92 deprecated tools while keeping its Spark-backed Lightning L402 wallet intact). Its L402 rail is a client, so there is no public endpoint to test."
     ],
     "paygress": [
       "Working",
       "Site (paygress.net) and GitHub repo up; live site shows 2 active provider nodes and README documents the CLI and 6-tool MCP server; latest commit Sep 20, 2026."
+    ],
+    "tollbooth-dpyc": [
+      "Working",
+      "Site (tollbooth-dpyc.com), About page, hosted MCP catalog (mcps.tollbooth-dpyc.com) and sample repo (github.com/lonniev/tollbooth-sample, latest commit Dec 25, 2026) all up. Documents Nostr npub identity, out-of-band Lightning L402 credit-tranche top-ups, and per-tool FastMCP pricing."
     ]
   }
 }

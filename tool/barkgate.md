@@ -15,8 +15,8 @@ Note: Not a Lightning node. barkgate runs on a barkd wallet on Ark, a separate B
 
  | Website | [https://gitlab.com/ark-bitcoin/labs/barkgate](https://gitlab.com/ark-bitcoin/labs/barkgate)
  | Category | Seller Tools
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
 Repo up with a full README; latest commit Nov 17, 2026. Self-hosted, so there is no public endpoint to test. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
@@ -51,3 +51,8 @@ Lightning Labs' token-metering price server for Aperture: turns a provider's USD
 ### [ngx-l402](https://satsforbots.com/tool/ngx-l402/)
 
 Open-source nginx module that puts an L402 Lightning paywall in front of any HTTP API or MCP server, with per-tool MCP pricing (l402_mcp, new in v1.4.0), optional Cashu payments and LND, LNC, CLN, Eclair, LNURL, NWC and BOLT12 backends
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/)
+
+Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing

@@ -15,8 +15,8 @@ Note: Not a Lightning node. barkget pays from a barkd wallet on Ark, a separate 
 
  | Website | [https://gitlab.com/ark-bitcoin/labs/barkget](https://gitlab.com/ark-bitcoin/labs/barkget)
  | Category | Clients
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
 Repo up; latest commit Nov 9, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

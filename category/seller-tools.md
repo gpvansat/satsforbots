@@ -5,7 +5,7 @@
 Canonical: https://satsforbots.com/category/seller-tools/
 
 ## Seller Tools
-6 tools. [All tools](https://satsforbots.com/directory/)
+7 tools. [All tools](https://satsforbots.com/directory/)
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
@@ -38,3 +38,8 @@ Open-source nginx module that puts an L402 Lightning paywall in front of any HTT
 ### [barkgate](https://satsforbots.com/tool/barkgate/)
 
 Second's open-source 402 payment gateway on a Bark (barkd) wallet, like Aperture without a Lightning node: unpaid requests get an Aperture-compatible L402 Lightning invoice or an Ark 402 offer, and each payment opens a credit line that requests draw down
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/)
+
+Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing

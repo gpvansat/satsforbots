@@ -238,3 +238,8 @@ Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wal
 ### [Paygress](https://satsforbots.com/tool/paygress/)
 
 Decentralized bare-metal cloud compute marketplace (containers and VMs) billed per second with Cashu ecash and Lightning over Nostr, with no accounts or KYC. Ships a CLI and a built-in MCP server with six tools so AI agents can discover hosts, spawn sandboxes, extend leases and run code.
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/)
+
+Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing

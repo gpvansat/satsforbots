@@ -10,6 +10,14 @@ Notable releases in Bitcoin x AI agents, newest first.
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
+Dec 25, 2026: [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/) is now listed on satsforbots.com: an open-source Python FastMCP monetization SDK and protocol where agents or patrons use a Nostr npub (no email or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat. [Site](https://tollbooth-dpyc.com)
+
+Dec 23, 2026: Lightning Labs ships [Wavelength](https://satsforbots.com/tool/wavelength/) v0.3.0 with Ark-backed Lightning channels: open a private Lightning channel directly from an Ark VTXO balance, pay and receive over the same channel, and close cooperatively without an on-chain transaction. [Release](https://github.com/lightninglabs/wavelength/releases/tag/v0.3.0)
+
+Dec 21, 2026: [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/) v2.1.0 adds AIBTC Swarm MCP tools, following v2.0.0's tool cleanup. [Release](https://github.com/aibtcdev/aibtc-mcp-server/releases/tag/mcp-server-v2.1.0)
+
+Dec 18, 2026: Lightning Labs releases LND v0.22.0-beta ("Security and Usability in a Post-AI World") with security fixes, BOLT 12 receive for subscriptions and recurring payments, and faster light-client sync. [Release](https://github.com/lightningnetwork/lnd/releases/tag/v0.22.0-beta)
+
 Dec 18, 2026: [Paygress](https://satsforbots.com/tool/paygress/) is now listed on satsforbots.com: a decentralized bare-metal cloud compute marketplace billed per second with Cashu ecash and Lightning over Nostr, with no accounts or KYC, plus a CLI and a 6-tool MCP server for agents. [Repo](https://github.com/DhananjayPurohit/Paygress)
 
 Dec 16, 2026: [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/) 2.6.0 ships one-click wallet connect in .NET and Python: the agent calls setup_wallet(action="connect"), and you approve it in Alby Hub or Alby Go with a wallet-enforced daily budget, so no NWC string goes into chat or config files. [Docs](https://docs.lightningenable.com/products/agentic-commerce/mcp-wallet-setup)

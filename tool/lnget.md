@@ -14,8 +14,8 @@ L402-aware wget/curl-style CLI that auto-pays Lightning invoices on HTTP 402
 
  | Website | [https://github.com/lightninglabs/lnget](https://github.com/lightninglabs/lnget)
  | Category | Clients
- | Last verified | 2026-12-18
- | Verdict | Stale checked Dec 18, 2026
+ | Last verified | 2026-12-25
+ | Verdict | Stale checked Dec 25, 2026
 Repo up, but the latest release and the latest commit to main are still v1.1.0 on Mar 20, 2026; the newest push to any branch is Jun 10, 2026. Check for updates before relying on it. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

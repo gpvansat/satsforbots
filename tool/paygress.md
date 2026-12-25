@@ -16,8 +16,8 @@ Note: Built by Dhananjay Purohit (open source). Consumers pay per second with Ca
  | Website | [https://paygress.net](https://paygress.net)
 [https://github.com/DhananjayPurohit/Paygress](https://github.com/DhananjayPurohit/Paygress)
  | Category | Marketplaces
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
 Site (paygress.net) and GitHub repo up; live site shows 2 active provider nodes and README documents the CLI and 6-tool MCP server; latest commit Sep 20, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

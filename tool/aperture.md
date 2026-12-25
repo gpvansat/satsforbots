@@ -14,9 +14,9 @@ L402 reverse proxy that gates any API behind Lightning payments, now with metere
 
  | Website | [https://github.com/lightninglabs/aperture](https://github.com/lightninglabs/aperture)
  | Category | Seller Tools
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
-Repo up; release v0.6.4 on Dec 3, 2026 (read the upgrade notes: some renamed config keys stop startup), latest commit Dec 10, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
+Repo up; release v0.6.4 on Dec 3, 2026 (read the upgrade notes: some renamed config keys stop startup), latest commit Dec 18, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Aperture? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
@@ -50,3 +50,8 @@ Open-source nginx module that puts an L402 Lightning paywall in front of any HTT
 ### [barkgate](https://satsforbots.com/tool/barkgate/)
 
 Second's open-source 402 payment gateway on a Bark (barkd) wallet, like Aperture without a Lightning node: unpaid requests get an Aperture-compatible L402 Lightning invoice or an Ark 402 offer, and each payment opens a credit line that requests draw down
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/)
+
+Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing

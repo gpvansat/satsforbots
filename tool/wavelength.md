@@ -15,9 +15,9 @@ Note: Alpha on mainnet (launched Oct 23, 2026). For now each account holds up to
 
  | Website | [https://github.com/lightninglabs/wavelength](https://github.com/lightninglabs/wavelength)
  | Category | Wallets & Nodes
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
-Repo up; pre-release v0.3.0-rc1 on Dec 17, 2026, latest commit Dec 17, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
+Repo up; release v0.3.0 on Dec 23, 2026 adds Ark-backed private Lightning channels funded from VTXOs with embedded lnd runtime and cooperative closes; latest commit Dec 23, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Wavelength? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

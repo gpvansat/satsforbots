@@ -15,8 +15,8 @@ Note: Agent Skill Pack: Voltage now ships a voltage-api skill for Claude Code, C
 
  | Website | [https://voltage.cloud](https://voltage.cloud)
  | Category | Wallets & Nodes
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
 Site and docs up, including the agent-skills page; agent-skills repo last commit Oct 2, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

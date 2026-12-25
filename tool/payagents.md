@@ -15,8 +15,8 @@ Note: Listed for its Lightning (L402) payments. It also supports USDC via x402. 
 
  | Website | [https://payagents.io](https://payagents.io)
  | Category | Seller Tools
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
 Site up; npm payagents-mcp 0.1.2 published Aug 22, 2026. Free in beta. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
@@ -51,3 +51,8 @@ Open-source nginx module that puts an L402 Lightning paywall in front of any HTT
 ### [barkgate](https://satsforbots.com/tool/barkgate/)
 
 Second's open-source 402 payment gateway on a Bark (barkd) wallet, like Aperture without a Lightning node: unpaid requests get an Aperture-compatible L402 Lightning invoice or an Ark 402 offer, and each payment opens a credit line that requests draw down
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/)
+
+Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing

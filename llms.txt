@@ -16,7 +16,7 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Submit a tool](https://satsforbots.com/submit.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Sponsor](https://satsforbots.com/sponsor.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Listed on Sats for Bots badge](https://satsforbots.com/badge.md): A README badge for tools listed on satsforbots.com, with copyable Markdown and HTML.
-- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 46 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 47 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 - [About](https://satsforbots.com/about.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Newsletter](https://satsforbots.com/newsletter.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 
@@ -67,6 +67,7 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Clean Web](https://satsforbots.com/tool/clean-web.md): Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.
 - [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server.md): Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wallet (Spark SDK) that pays L402 invoices automatically, with per-invoice and daily spend caps; most of its other tools are for Bitcoin L1 and Stacks
 - [Paygress](https://satsforbots.com/tool/paygress.md): Decentralized bare-metal cloud compute marketplace (containers and VMs) billed per second with Cashu ecash and Lightning over Nostr, with no accounts or KYC. Ships a CLI and a built-in MCP server with six tools so AI agents can discover hosts, spawn sandboxes, extend leases and run code.
+- [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc.md): Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing
 
 ## Categories
 - [Clients](https://satsforbots.com/category/clients.md)

@@ -14,8 +14,8 @@ Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
 
  | Website | [https://halmarket.dev](https://halmarket.dev)
  | Category | Marketplaces
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
 Site up; still in open beta. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README

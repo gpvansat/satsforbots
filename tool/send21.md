@@ -17,8 +17,8 @@ Note: It never holds keys or funds; a person signs and sends every payment from 
 [https://send21.io/docs/lightning](https://send21.io/docs/lightning)
 [https://send21.io/mcp](https://send21.io/mcp)
  | Category | Payment APIs
- | Last verified | 2026-12-18
- | Verdict | Working checked Dec 18, 2026
+ | Last verified | 2026-12-25
+ | Verdict | Working checked Dec 25, 2026
 Site and Lightning docs up; live MCP server v1.7.0 at send21.io/mcp answered initialize; MCP repo updated Dec 8, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
