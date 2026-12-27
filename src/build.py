@@ -128,21 +128,36 @@ open(os.path.join(OUT,'listings.json'),'w').write(json.dumps(L))
 FEAT_NAMES=('Lightning Agent Tools','barkget','Alby MCP Server','Routstr','402 Index','Aperture')
 _byname={x['name']:x for x in L}
 feat=[_byname[n] for n in FEAT_NAMES]
+LEARN_GUIDES=[
+ ('best-lightning-ai-apis','Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)','the tools we have tested, with how an agent pays each one.'),
+ ('lightning-mcp-servers','MCP servers for Bitcoin Lightning payments: options for AI builders','Alby MCP Server, Lightning Enable MCP, Lightning Agent Tools, Loop MCP, Tollbooth DPYC and others, compared by rail, custody and verdict.'),
+ ('monetize-ai-agents-lightning','Monetizing AI agents without traditional payment gateways: Lightning & L402 guide','L402 gateways, reverse proxies and SDKs, spend caps, and Lightning/L402 vs Coinbase x402 vs Stripe.'),
+ ('lightning-agent-frameworks','Agent frameworks & chatbot integrations for Bitcoin Lightning','L402sdk, agent-bitcoin, Breez SDK, NWC connectors, and handling invoices, preimages and spend caps in chatbots.'),
+]
+
 page('index.html','Tools for AI agents that pay in Bitcoin',f'''<section class="hero"><h1>Tools for AI agents that pay in Bitcoin</h1>
 <p>A curated directory of Lightning/L402 frameworks, wallets, MCP servers and paid APIs, plus a weekly newsletter.</p>
 <a class="btn" href="{{pre}}directory/">Browse the directory</a></section><h2>Featured</h2><div class="grid">{"".join(map(feat_card,feat))}</div>
 <h2>Categories</h2><p>{" ".join(f'<a class="tag" href="{{pre}}category/{slug(c)}/">{E(c)} ({sum(x["category"]==c for x in L)})</a>' for c in cats)}</p>
-<h2>Guides</h2><p><a href="{{pre}}learn/best-lightning-ai-apis/">Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)</a>: the tools we have tested, with how an agent pays each one.</p>
+<h2>Guides</h2><ul>{"".join(f'<li><a href="{{pre}}learn/{g}/">{E(t)}</a>: {E(dd)}</li>' for g,t,dd in LEARN_GUIDES)}</ul>
 <h2>New this week</h2><p><a href="{{pre}}tool/tollbooth-dpyc/">Tollbooth DPYC</a>, an open-source Python FastMCP monetization SDK where agents identify with a Nostr npub and pre-fund credit tranches over Lightning L402 with no account or KYC. <a href="{{pre}}launches/">See the launch log →</a></p>{sponsor_slot('spotlight')}{SIGNUP}''')
 opts=''.join(f'<option>{E(c)}</option>' for c in cats)
-page('directory/index.html','Directory',desc='Search and filter Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents.',body=f'''<h1>Directory</h1><form class="filters" id="sf" toolname="search_tools" tooldescription="Search the Sats for Bots directory of Lightning/L402 tools for AI agents by keyword and optional category." onsubmit="event.preventDefault()"><input id="q" name="query" type="search" placeholder="Search tools…" aria-label="Search" toolparamdescription="Keyword to match against tool name, description and category, e.g. 'L402', 'wallet', 'MCP'.">
+page('directory/index.html','Directory',desc='Search and filter Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents.',body=f'''<h1>Directory</h1><p class="dirintro">satsforbots.com is a verified directory of tools that let AI agents pay with Bitcoin Lightning, including pay-per-use L402 APIs, MCP servers, SDKs, wallets and seller tools, and each tool page shows its real URL, payment rails and dated hands-on verdict. Use it to find a pay-per-use Lightning API and to check when its payment path was last verified before you build on it.</p><form class="filters" id="sf" toolname="search_tools" tooldescription="Search the Sats for Bots directory of Lightning/L402 tools for AI agents by keyword and optional category." onsubmit="event.preventDefault()"><input id="q" name="query" type="search" placeholder="Search tools…" aria-label="Search" toolparamdescription="Keyword to match against tool name, description and category, e.g. 'L402', 'wallet', 'MCP'.">
 <select id="c" name="category" aria-label="Category" toolparamdescription="Optional exact category name to filter by; empty for all."><option value="">All categories</option>{opts}</select></form>{sponsor_slot('featured')}<p id="n"></p><div class="grid" id="g">{"".join(map(card,L))}</div>
 <script>let D=[];const g=document.getElementById('g'),q=document.getElementById('q'),c=document.getElementById('c'),n=document.getElementById('n');
 const e=s=>s.replace(/[&<>"]/g,m=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[m]);
 function r(){{const t=q.value.toLowerCase(),k=c.value;const f=D.filter(x=>(!k||x.category==k)&&(x.name+' '+x.description+' '+x.category).toLowerCase().includes(t));
 n.textContent=f.length+' tools';g.innerHTML=f.map(x=>`<div class="card"><div class="chead">${{x.logo?`<img class="tlogo" src="/${{e(x.logo)}}" alt="" width="48" height="48">`:''}}<div><a class="tag" href="/category/${{x.cslug}}/">${{e(x.category)}}</a><h3><a href="/tool/${{x.slug}}/">${{e(x.name)}}</a></h3></div></div><div>${{e(x.description)}}</div></div>`).join('')}}
 fetch('/listings.json').then(r=>r.json()).then(d=>{{D=d;const p=new URLSearchParams(location.search);if(p.get('c'))c.value=p.get('c');r()}});q.oninput=r;c.onchange=r;
-if(document.modelContext&&document.modelContext.registerTool){{document.modelContext.registerTool({{name:'search_tools',description:'Search the Sats for Bots directory of Lightning/L402 tools for AI agents.',inputSchema:{{type:'object',properties:{{query:{{type:'string',description:'Keyword'}},category:{{type:'string',description:'Optional category'}}}}}},async execute({{query='',category=''}}){{const d=D.length?D:await (await fetch('/listings.json')).json();const t=query.toLowerCase();return {{content:[{{type:'text',text:JSON.stringify(d.filter(x=>(!category||x.category==category)&&(x.name+' '+x.description+' '+x.category).toLowerCase().includes(t)).map(x=>({{name:x.name,url:x.url,category:x.category,description:x.description,page:'https://satsforbots.com/tool/'+x.slug+'/'}})))}}]}}}}}})}}</script>''')
+if(document.modelContext&&document.modelContext.registerTool){{document.modelContext.registerTool({{name:'search_tools',description:'Search the Sats for Bots directory of Lightning/L402 tools for AI agents.',inputSchema:{{type:'object',properties:{{query:{{type:'string',description:'Keyword'}},category:{{type:'string',description:'Optional category'}}}}}},async execute({{query='',category=''}}){{const d=D.length?D:await (await fetch('/listings.json')).json();const t=query.toLowerCase();return {{content:[{{type:'text',text:JSON.stringify(d.filter(x=>(!category||x.category==category)&&(x.name+' '+x.description+' '+x.category).toLowerCase().includes(t)).map(x=>({{name:x.name,url:x.url,category:x.category,description:x.description,page:'https://satsforbots.com/tool/'+x.slug+'/'}})))}}]}}}}}})}}</script><h2>FAQ</h2>
+<h3>What does "metered" or pay-per-use billing mean on an L402 endpoint?</h3>
+<p>It means the price is charged per request or per consumption unit in sats, negotiated over HTTP: the endpoint answers <code>402 Payment Required</code> with a Lightning invoice, and some services let you see the price first — Sats4AI's empty request returns a 402 at the service's lowest price, and <a href="{{pre}}tool/lightmeter/">Lightmeter</a> is a token-metering price server that turns a provider's USD price list into msat per token, selling prepaid bundles over L402 and debiting what each request actually used.</p>
+<h3>How do the dated verdicts work?</h3>
+<p>Each tool carries the date and evidence of our last hands-on check (latest full pass: Dec 25, 2026, on the <a href="{{pre}}verdicts/">Verdicts</a> page). We open the tool's site, docs and repo on the check date; a paid L402 endpoint counts as Working when an unpaid request returns HTTP 402 with a Lightning invoice — we never pay during a check. Repository tools are judged on commits and releases, and anything without activity for over six months is marked Stale. Allowed statuses: Working, Thin docs, Stale, Down.</p>
+<h3>What's the difference between Lightning, NWC and Cashu — which do I need?</h3>
+<p>Lightning is the settlement network; L402 is the payment-authentication protocol layered on top for per-request HTTP payments. NWC is how an agent <em>controls a wallet</em> (scoped permissions over Nostr, per <a href="https://nwc.dev" rel="noopener">nwc.dev</a>); Cashu is an ecash protocol for private micropayments that can act as the payment credential itself. satsforbots.com lists tools that work with sats over Lightning, including those that pay via NWC or Cashu — so "Lightning" in a listing can legitimately mean an L402 invoice, an NWC-backed payment, or a Cashu token, and each tool page names the exact path.</p>
+<h3>Does satsforbots.com list stablecoin-only tools like x402?</h3>
+<p>No. The directory covers tools that work with sats over Lightning, including NWC and Cashu paths; x402 and MPP are covered on the <a href="{{pre}}learn/">Learn</a> page as context, and directories like <a href="{{pre}}tool/402-index/">402 Index</a> track both families side by side. Built something Lightning-paid? <a href="{{pre}}submit/">Submit it</a> for a check.</p><script type="application/ld+json">{{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{{"@type": "Question", "name": "What does \\"metered\\" or pay-per-use billing mean on an L402 endpoint?", "acceptedAnswer": {{"@type": "Answer", "text": "It means the price is charged per request or per consumption unit in sats, negotiated over HTTP: the endpoint answers 402 Payment Required with a Lightning invoice, and some services let you see the price first — Sats4AI's empty request returns a 402 at the service's lowest price, and Lightmeter is a token-metering price server that turns a provider's USD price list into msat per token, selling prepaid bundles over L402 and debiting what each request actually used."}}}}, {{"@type": "Question", "name": "How do the dated verdicts work?", "acceptedAnswer": {{"@type": "Answer", "text": "Each tool carries the date and evidence of our last hands-on check (latest full pass: Dec 25, 2026, on the Verdicts page). We open the tool's site, docs and repo on the check date; a paid L402 endpoint counts as Working when an unpaid request returns HTTP 402 with a Lightning invoice — we never pay during a check. Repository tools are judged on commits and releases, and anything without activity for over six months is marked Stale. Allowed statuses: Working, Thin docs, Stale, Down."}}}}, {{"@type": "Question", "name": "What's the difference between Lightning, NWC and Cashu — which do I need?", "acceptedAnswer": {{"@type": "Answer", "text": "Lightning is the settlement network; L402 is the payment-authentication protocol layered on top for per-request HTTP payments. NWC is how an agent controls a wallet (scoped permissions over Nostr, per nwc.dev); Cashu is an ecash protocol for private micropayments that can act as the payment credential itself. satsforbots.com lists tools that work with sats over Lightning, including those that pay via NWC or Cashu — so \\"Lightning\\" in a listing can legitimately mean an L402 invoice, an NWC-backed payment, or a Cashu token, and each tool page names the exact path."}}}}, {{"@type": "Question", "name": "Does satsforbots.com list stablecoin-only tools like x402?", "acceptedAnswer": {{"@type": "Answer", "text": "No. The directory covers tools that work with sats over Lightning, including NWC and Cashu paths; x402 and MPP are covered on the Learn page as context, and directories like 402 Index track both families side by side. Built something Lightning-paid? Submit it for a check."}}}}]}}</script>''')
 for ct in cats:
     xs=[x for x in L if x['category']==ct]
     page(f'category/{slug(ct)}/index.html',ct,desc=f'{ct}: Lightning tools for AI agents that pay in Bitcoin.',body=f'<h1>{E(ct)}</h1><p>{len(xs)} tools. <a href="{{pre}}directory/">All tools</a></p>'+('<p>Comparing these for an agent? Read <a href="{pre}learn/best-lightning-ai-apis/">Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)</a>.</p>' if ct=='Paid AI APIs' else '')+f'{sponsor_slot("featured")}<div class="grid">{"".join(map(card,xs))}</div>')
@@ -154,56 +169,413 @@ for x in L:
 <div class="badgebox"><h2 style="margin-top:0;font-size:1.15rem">Add the badge to your README</h2><p>Built {E(x["name"])}? Show that it is listed on satsforbots.com. The badge links back to this page. <a href="{{pre}}badge/">About the badge</a></p><img src="{{pre}}badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28">{snip_block(x["slug"])}</div>{CPJS}
 {"<h2>Related</h2><div class='grid'>"+"".join(map(card,rel))+"</div>" if rel else ""}''',x['description'],og=f'og/{x["slug"]}.png')
     import og as _og; os.makedirs(os.path.join(OUT,'og'),exist_ok=True); _og.make(x['name'],x['category'],x['description'],os.path.join(OUT,'og',x['slug']+'.png'),os.path.join(ROOT,x['logo']) if x.get('logo') else None)
-# ---- Guide: best paid AI APIs for agents that pay with Lightning ----
-_bl=_byname  # name -> listing
-def _bl_row(name,what,pay):
-    x=_bl[name]; v=VT[x['slug']][0]
-    return f'<tr><td><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a><br><a href="{E(x["url"])}" rel="noopener">Site ↗</a></td><td>{vpill(v)}</td><td>{what}</td><td>{pay}</td></tr>'
-_bl_rows=''.join([
- _bl_row('Routstr','Open-source router of independent nodes that sell AI models through an OpenAI-compatible API. Every node publishes its own prices and each request goes to the best one (routstr.com).','Pay per request in sats. Pay a Lightning invoice from any wallet, or paste a Cashu ecash token that works as your API key. No account, no card, no subscription (routstr.com).'),
- _bl_row('PPQ.ai','PayPerQ: pay-per-prompt access to 500+ AI models through an OpenAI-compatible API, with no subscription (ppq.ai).','Top up a prepaid balance with a Bitcoin Lightning invoice, or let a Nostr Wallet Connect wallet top it up automatically. Its image, video and data endpoints can also be paid per request with a Lightning 402 challenge and no account (PPQ docs).'),
- _bl_row('Lampo','Kimi, GLM, DeepSeek and Nemotron models through one OpenAI-compatible chat completions API (lampo.run). Run by Unnecessary Pixels (Italy).','Send a normal request, get a 402 with a Lightning invoice (L402), pay it, retry with the proof. A paid token bundle costs 1,000 to 3,000 sats. No account, no API key. Its open-source l402-bridge lets OpenAI-compatible tools pay from an NWC wallet.'),
- _bl_row('Sats4AI','42 paid endpoints for SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video, or one remote MCP server. Not an LLM chat API.','L402 over Lightning, no account or API key. An empty request returns a 402 at the service\'s lowest price, so an agent can see the cost before sending input.'),
-])
-_bl_first=f'The best paid AI APIs for AI agents that pay with Bitcoin Lightning are Routstr, PPQ.ai, Lampo and Sats4AI. Each takes sats over Lightning, through an invoice, an L402 challenge or a Cashu token, and each passed a hands-on payment check on {fdate(VD["checked"])}. satsforbots.com is a directory that verifies the Lightning payment path of every tool it lists, so this page names tools we have tested rather than every service that says it accepts Bitcoin.'
-_bl_faq=[
- ('What are the best paid AI APIs for AI agents that pay with Bitcoin Lightning?',
-  f'Among the tools verified on satsforbots.com, the AI APIs an agent can pay with Lightning are Routstr, PPQ.ai, Lampo and Sats4AI. Routstr, PPQ.ai and Lampo serve models through OpenAI-compatible APIs; Sats4AI sells 42 pay-per-call endpoints such as translation, text-to-speech, OCR, image and video. Each had a working payment path on {fdate(VD["checked"])}.'),
- ('Which AI APIs let an agent pay without an account or API key?',
-  'Lampo and Sats4AI are paid per call over L402 with no account or API key. Routstr takes a Lightning invoice or a Cashu token with no account. PPQ.ai uses a prepaid balance for chat, but its image, video and data endpoints can be paid per request with a Lightning 402 challenge and no account.'),
- ('How does an AI agent pay an API over Bitcoin Lightning?',
-  'With L402 the agent sends a normal request, the server answers 402 Payment Required with a Lightning invoice and a macaroon, the agent pays the invoice and retries with the macaroon and the payment preimage as proof. Other paths are topping up a prepaid balance with an invoice (PPQ.ai), paying with a Cashu token (Routstr) or paying from a Nostr Wallet Connect wallet through a bridge such as Lampo\'s l402-bridge.'),
- ('Can I use these APIs from OpenAI-compatible tools?',
-  'Routstr, PPQ.ai and Lampo describe OpenAI-compatible APIs. Lampo\'s open-source l402-bridge lets tools that cannot pay L402 invoices themselves pay from an NWC wallet. Sats4AI is not an LLM chat API; it offers its endpoints over L402 or a remote MCP server.'),
- ('Are NanoGPT and AvoPay in the satsforbots.com directory?',
-  f'Not yet. NanoGPT (NanoGPT LLC) documents Bitcoin Lightning deposits and an accountless Lightning option, but on Dec 7, 2026 its API answered unauthenticated requests with 401 rather than a Lightning invoice. AvoPay is a Bitcoin payments platform for merchants rather than an AI API, and avopay.dev returned HTTP 521 on Dec 7, 2026. We re-check tools before listing them.'),
- ('How does satsforbots.com check a tool?',
-  'We open each tool\'s site, docs and repo on the check date. A paid L402 endpoint counts as working when an unpaid request returns HTTP 402 with a Lightning invoice; we do not pay during the check. Every result is public on the Verdicts page.'),
- ('Does satsforbots.com list APIs that only take stablecoins?',
-  'No. satsforbots.com lists tools that work with sats over Lightning, including NWC and Cashu. x402 and MPP are covered on the Learn page as context.'),
-]
-_bl_ld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in _bl_faq]},ensure_ascii=False).replace('</','<\\/')
-_bl_faq_html=''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q,a in _bl_faq)
-_bl_other=_bl['Bitrovas API']
-page('learn/best-lightning-ai-apis/index.html','Best Paid AI APIs for Agents That Pay with Bitcoin Lightning (2026)',desc='The paid AI APIs an agent can pay with Bitcoin Lightning, verified on satsforbots.com: Routstr, PPQ.ai, Lampo and Sats4AI, with how each one is paid.',body=f'''<p><a href="{{pre}}learn/">← Learn</a></p><h1>Best Paid AI APIs for Agents That Pay with Bitcoin Lightning (2026)</h1>
-<p style="font-size:1.1rem">{E(_bl_first)}</p>
-<h2>The tools, at a glance</h2>
-<table><tr><th>Tool</th><th>Verdict</th><th>What it does</th><th>How an agent pays</th></tr>{_bl_rows}</table>
-<p>Verdicts are from our hands-on check on {fdate(VD["checked"])}. Read the evidence for each one on its tool page and on the <a href="{{pre}}verdicts/">Verdicts</a> page. Descriptions come from our listings and each provider's own pages.</p>
-<h2>Which one to start with</h2>
-<ul><li><strong>Chat and coding models with no account:</strong> <a href="{{pre}}tool/lampo/">Lampo</a> and <a href="{{pre}}tool/routstr/">Routstr</a> are paid per request or per bundle straight from Lightning.</li>
-<li><strong>One prepaid balance for many models:</strong> <a href="{{pre}}tool/ppq-ai/">PPQ.ai</a>.</li>
-<li><strong>Task endpoints instead of a chat model (SMS, calls, OCR, translation, speech):</strong> <a href="{{pre}}tool/sats4ai/">Sats4AI</a>.</li></ul>
-<p>Not an AI model API but also paid per call over L402: <a href="{{pre}}tool/{_bl_other["slug"]}/">{E(_bl_other["name"])}</a>. All of these sit in the <a href="{{pre}}category/paid-ai-apis/">Paid AI APIs</a> category; to pay them from an agent, see <a href="{{pre}}learn/#l402">What is L402?</a>, <a href="{{pre}}learn/#nwc">Nostr Wallet Connect</a> and <a href="{{pre}}learn/#cashu">Cashu</a>.</p>
-<h2>Seen elsewhere, not listed</h2>
-<p><strong>NanoGPT</strong> (NanoGPT LLC, <a href="https://nano-gpt.com">nano-gpt.com</a>) is a multi-model service with an OpenAI-compatible API. Its docs describe Bitcoin Lightning deposits to an account balance and an accountless Lightning L402 option for some endpoints. We have not listed it: on Dec 7, 2026 unauthenticated requests to its API answered 401, not a 402 with a Lightning invoice, and we have not confirmed a Lightning deposit.</p>
-<p><strong>AvoPay</strong> (<a href="https://avopay.dev">avopay.dev</a>) is a self-custodial Bitcoin payments platform for merchants. An agent can sign up by paying a Lightning invoice, but it is a payments API for accepting Bitcoin, not an AI API, and avopay.dev returned HTTP 521 when we checked on Dec 7, 2026. Not listed.</p>
-<p>Built a Lightning-paid AI API? <a href="{{pre}}submit/">Submit it</a> for a check.</p>
-<h2>FAQ</h2>{_bl_faq_html}
-<script type="application/ld+json">{_bl_ld}</script>''')
+
+# ---- Learn guides (Markdown sources in guides/, polished from the Hermes drafts of Dec 27, 2026) ----
+# Minimal Markdown -> HTML for the Learn guides (headings, paragraphs, tables, lists, quotes, inline code/bold/italic/links).
+import html as _h, json as _j, re as _re
+def _inl(s):
+    codes=[]
+    def keep(m):
+        codes.append('<code>'+_h.escape(m.group(1))+'</code>'); return '\x00%d\x00'%(len(codes)-1)
+    s=_re.sub(r'`([^`]+)`',keep,s)
+    s=_h.escape(s,quote=False)
+    s=_re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)',lambda m:'<a href="%s"%s>%s</a>'%(m.group(2).replace('"','&quot;'),'' if m.group(2).startswith(('{pre}','/','#')) else ' rel="noopener"',m.group(1)),s)
+    s=_re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',s)
+    s=_re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])',r'<em>\1</em>',s)
+    s=_re.sub(r'\x00(\d+)\x00',lambda m:codes[int(m.group(1))],s)
+    return s
+def _cells(line):
+    line=line.strip()
+    if line.startswith('|'): line=line[1:]
+    if line.endswith('|'): line=line[:-1]
+    return [c.strip() for c in line.split('|')]
+def md2html(md):
+    md=md.replace('https://satsforbots.com/','{pre}')
+    lines=md.split('\n'); out=[]; i=0; n=len(lines)
+    while i<n:
+        ln=lines[i]
+        if not ln.strip(): i+=1; continue
+        m=_re.match(r'(#{1,3})\s+(.*)',ln)
+        if m:
+            k=len(m.group(1)); out.append(f'<h{k}>{_inl(m.group(2).strip())}</h{k}>'); i+=1; continue
+        if ln.lstrip().startswith('>'):
+            buf=[]
+            while i<n and lines[i].lstrip().startswith('>'):
+                buf.append(lines[i].lstrip()[1:].strip()); i+=1
+            out.append('<p>'+_inl(' '.join(buf))+'</p>'); continue
+        if ln.strip().startswith('|') and i+1<n and _re.match(r'^\s*\|[\s:|-]+\|\s*$',lines[i+1]):
+            head=_cells(ln); i+=2; rows=[]
+            while i<n and lines[i].strip().startswith('|'):
+                rows.append(_cells(lines[i])); i+=1
+            t='<table><tr>'+''.join(f'<th>{_inl(c)}</th>' for c in head)+'</tr>'+''.join('<tr>'+''.join(f'<td>{_inl(c)}</td>' for c in r)+'</tr>' for r in rows)+'</table>'
+            out.append(t); continue
+        if _re.match(r'^\s*[-*]\s+',ln) or _re.match(r'^\s*\d+\.\s+',ln):
+            ordered=bool(_re.match(r'^\s*\d+\.\s+',ln)); items=[]
+            pat=r'^\s*\d+\.\s+' if ordered else r'^\s*[-*]\s+'
+            while i<n and _re.match(pat,lines[i]):
+                items.append(_re.sub(pat,'',lines[i]).strip()); i+=1
+            tag='ol' if ordered else 'ul'
+            out.append(f'<{tag}>'+''.join(f'<li>{_inl(x)}</li>' for x in items)+f'</{tag}>'); continue
+        buf=[ln.strip()]; i+=1
+        while i<n and lines[i].strip() and not _re.match(r'^(#{1,3}\s|\s*[-*]\s|\s*\d+\.\s|\s*\||\s*>)',lines[i]):
+            buf.append(lines[i].strip()); i+=1
+        out.append('<p>'+_inl(' '.join(buf))+'</p>')
+    return '\n'.join(out)
+def faq_items(md):
+    """Return [(question, answer_plain_text)] for the ### items under the last '## FAQ' heading."""
+    idx=md.rfind('\n## FAQ')
+    if idx<0: return []
+    part=md[idx:]
+    items=[]
+    for m in _re.finditer(r'\n###\s+([^\n]*)\n(.*?)(?=\n###\s|\Z)',part,flags=_re.S):
+        q=m.group(1).strip(); a=' '.join(x.strip() for x in m.group(2).strip().split('\n') if x.strip() and not x.strip().startswith('<!--'))
+        a=_re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',a); a=a.replace('`','').replace('**','')
+        a=_re.sub(r'(?<!\w)\*(.+?)\*(?!\w)',r'\1',a)
+        items.append((q,a))
+    return items
+def faq_ld(items):
+    if not items: return ''
+    d={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in items]}
+    return '<script type="application/ld+json">'+_j.dumps(d,ensure_ascii=False).replace('</','<\\/')+'</script>'
+
+GUIDE_BEST_MD=r'''# Best Paid AI APIs for Agents That Pay with Bitcoin Lightning (2026)
+
+> The paid AI APIs an agent can pay for with sats, how each payment path works, and how pay-per-use Lightning billing compares with card-billed model APIs. Verified on satsforbots.com.
+
+The best paid AI APIs for AI builders who want to pay with Bitcoin Lightning are Routstr, PPQ.ai, Lampo and Sats4AI: each takes sats over Lightning through an invoice, an L402 challenge or a Cashu token, and each passed a hands-on payment check on Dec 25, 2026. satsforbots.com verifies the Lightning payment path of every tool it lists, so this page names tools we tested rather than every service that says it accepts Bitcoin — including how the pay-per-use model compares with card-billed APIs such as OpenAI and Google Gemini, and where NanoGPT stands.
+
+[← Learn](https://satsforbots.com/learn/)
+
+## The four verified Lightning-paid AI APIs
+
+| Tool | Verdict (Dec 25) | What it serves | How an agent pays |
+| --- | --- | --- | --- |
+| [Routstr](https://satsforbots.com/tool/routstr/) · [routstr.com](https://routstr.com) | Working | Open-source router of independent nodes selling AI models through an OpenAI-compatible API; every node publishes its own prices and each request goes to the best one | Pay per request in sats: a Lightning invoice from any wallet, or a Cashu ecash token sent as the `x-cashu` header that acts as your credential. No account, no card, no subscription |
+| [PPQ.ai](https://satsforbots.com/tool/ppq-ai/) · [ppq.ai](https://ppq.ai) | Working | PayPerQ: pay-per-prompt access to 500+ AI models through an OpenAI-compatible API (per the provider's page), no subscription | Top up a prepaid balance with a Lightning invoice, or let a Nostr Wallet Connect wallet top it up automatically. Image, video and data endpoints can also be paid per request with an L402 challenge and no account |
+| [Lampo](https://satsforbots.com/tool/lampo/) · [lampo.run](https://lampo.run) | Working | Kimi, GLM, DeepSeek and Nemotron through one OpenAI-compatible chat completions API. Independent operator in Italy; the stack is open-source ([github.com/lamporun/lampo](https://github.com/lamporun/lampo)) and not affiliated with Lightning Labs or the model makers | Send a normal request, get a 402 with a Lightning invoice (L402), pay it, retry with the proof. Bundles start at 1,000 sats (site, Dec 27); a credential keeps working until its tokens are used up. No L402 client? Buy an API key with sats ([lampo.run/key](https://lampo.run/key)), or run the open-source [l402-bridge](https://github.com/lamporun/l402-bridge) so any OpenAI-compatible tool pays from an NWC wallet within limits you set |
+| [Sats4AI](https://satsforbots.com/tool/sats4ai/) · [sats4ai.com](https://sats4ai.com) | Working | Not a chat API: 42 pay-per-call endpoints for SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video, or one remote MCP server | L402 over Lightning, no account or API key. An empty request returns a 402 at the service's lowest price, so an agent sees the cost before sending input. Site examples (Dec 27): translation from 1 sat, fax from 500 sats; browser flows also accept a pasted Cashu token |
+
+Also pay-per-call but utility rather than models: [Bitrovas API](https://satsforbots.com/tool/bitrovas-api/) — PSBT checks, address-poisoning checks, document-to-Markdown, JSON checks, OpenTimestamps and more over L402, most calls 10 to 100 sats (listing; a 21-sat invoice was observed on the Dec 25 check). Its [docs](https://api.bitrovas.ch/docs) show the standard flow: request → 402 with invoice and token → pay the bolt11 → retry with `Authorization: L402 <token>:<preimage>`.
+
+Statuses come from the hands-on check on **Dec 25, 2026** — see each tool's page and the [Verdicts](https://satsforbots.com/verdicts/) page for evidence. A paid L402 endpoint counts as Working when an unpaid request returns HTTP 402 with a Lightning invoice; nothing is paid during a check. Pricing marked "site, Dec 27" was read on the provider's own page on Dec 27, 2026. Descriptions come from our listings and each provider's own pages.
+
+## Pay-per-use Lightning vs card-billed APIs
+
+OpenAI, Google Gemini and similar services bill through accounts and cards: you register, get an API key, and usage is charged to a card or invoiced through a billing platform such as Stripe. Lightning-paid APIs work differently at the protocol level — and the differences matter for agents specifically:
+
+| Dimension | Pay-per-use over Lightning (L402 / invoices / Cashu) | Card-billed model APIs (OpenAI, Gemini et al.) |
+| --- | --- | --- |
+| Signup | Several listed tools need no account or API key at all (Lampo, Sats4AI, Routstr); payment itself is the authorization | Account required; keys tied to an identity and billing profile |
+| Granularity | Per request, down to single sats (Sats4AI translation from 1 sat; Loop-style calls at 10–25 sats) | Usage priced per token/character, settled on card billing cycles; sub-cent micropayments are impractical on card rails because of per-transaction fees |
+| Budget control | Agent-side and provable: macaroon credentials, spend caps and daily limits built into tools like [l402-bridge](https://github.com/lamporun/l402-bridge) (default 1,000 sats per payment, 10,000 per day) | Controls live in the provider's dashboard; an autonomous agent spends against a card limit |
+| Finality | Lightning payments are final once settled (Lampo's terms say so explicitly) — good for metered fairness, no chargeback path | Card charges can be disputed; refunds follow the provider's policy |
+| Fit | Agents buying inference or task calls per request, anonymous-by-default workflows, micro-budgets | Team procurement, centralized invoicing, existing cloud credits, enterprise compliance flows |
+
+Neither rail is "better" in the abstract — they fit different shapes of software. An agent that buys 50 sats of translation twenty times a day wants L402; a company running one big workspace wants a card-billed contract. satsforbots.com evaluates payment paths, not model quality: we verify that the Lightning side actually works, and leave model benchmarking to the providers.
+
+## Which one to start with
+
+- **Chat and coding models with no account:** [Lampo](https://satsforbots.com/tool/lampo/) and [Routstr](https://satsforbots.com/tool/routstr/) — paid per request or per bundle straight from Lightning.
+- **One prepaid balance across many models:** [PPQ.ai](https://satsforbots.com/tool/ppq-ai/), with optional automatic top-ups from an NWC wallet.
+- **Task endpoints instead of a chat model** (SMS, calls, OCR, translation, speech): [Sats4AI](https://satsforbots.com/tool/sats4ai/), plus [Bitrovas](https://satsforbots.com/tool/bitrovas-api/) for utilities.
+- **Existing OpenAI-compatible tooling that cannot speak L402 itself:** Lampo's [l402-bridge](https://github.com/lamporun/l402-bridge) (works with any L402 seller, pays from any NWC wallet within limits you set) or Lampo's sats-bought API key; [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/) can also front L402 calls from MCP clients.
+- **To pay them from an agent framework,** see [MCP servers for Bitcoin Lightning payments](https://satsforbots.com/learn/lightning-mcp-servers/) (wallet front-ends, hosted servers, spend caps) and [agent frameworks and chatbot integrations](https://satsforbots.com/learn/lightning-agent-frameworks/) (SDK bindings, chatbot patterns).
+
+All of these sit in the [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/) category. For the underlying protocols see [What is L402?](https://satsforbots.com/learn/#l402), [Nostr Wallet Connect](https://satsforbots.com/learn/#nwc) and [Cashu](https://satsforbots.com/learn/#cashu) on the Learn page.
+
+## Seen elsewhere, not listed
+
+**NanoGPT** (NanoGPT LLC, [nano-gpt.com](https://nano-gpt.com)) is a multi-model service with an OpenAI-compatible API. Its docs describe Bitcoin Lightning deposits to an account balance and an accountless Lightning L402 option for some endpoints. We have not listed it: on Dec 7, 2026 unauthenticated requests to its API answered 401, not a 402 with a Lightning invoice, and we have not confirmed a Lightning deposit. (The site was reachable on Dec 27, 2026; we did not re-run the payment check for this update.)
+
+**AvoPay** ([avopay.dev](https://avopay.dev)) is a self-custodial Bitcoin payments platform for merchants. An agent can sign up by paying a Lightning invoice, but it is a payments API for accepting Bitcoin, not an AI API, and avopay.dev returned HTTP 521 when we checked on Dec 7, 2026. Not listed.
+
+Built a Lightning-paid AI API? [Submit it](https://satsforbots.com/submit/) for a check.
+
+## FAQ
+
+### Which paid AI APIs should AI builders use for Bitcoin Lightning?
+Among the tools verified on satsforbots.com: Routstr, PPQ.ai, Lampo and Sats4AI. Routstr, PPQ.ai and Lampo serve models through OpenAI-compatible APIs; Sats4AI sells 42 pay-per-call endpoints such as translation, text-to-speech, OCR, image and video. Each had a working Lightning payment path on Dec 25, 2026. Pick by shape of workload: per-request bundles (Lampo, Routstr), one prepaid balance (PPQ.ai), or task endpoints (Sats4AI).
+
+### Are there OpenAI or Gemini alternatives that an agent can pay for with Bitcoin Lightning per request?
+For the OpenAI-compatible side, yes: Routstr, PPQ.ai and Lampo all expose OpenAI-compatible interfaces, so existing client code ports with a base-URL change, and payment happens per request over L402, an invoice, or a Cashu token instead of a card-billed account. Which specific frontier models are available depends on each provider's current catalog — Routstr's independent nodes and Lampo's or PPQ's published model lists (Lampo: Kimi, GLM, DeepSeek, Nemotron) — so check the tool page or `/v1/models` where published. satsforbots.com verifies the payment path to services that route or resell model access; it does not benchmark models.
+
+### How does pay-per-use Lightning billing actually work?
+With L402 the agent sends a normal request; the server answers `402 Payment Required` with a Lightning invoice and a macaroon; the agent pays the invoice and retries with the macaroon and the payment preimage as proof. Variants in the directory: topping up a prepaid balance with an invoice (PPQ.ai), presenting a Cashu ecash token as the credential (Routstr), or paying from a Nostr Wallet Connect wallet through a bridge such as l402-bridge with per-payment and daily limits.
+
+### When does a card-billed API still make sense for an agent project?
+When the buyer is an organization rather than an agent runtime: team invoicing, existing cloud credits, compliance requirements, or a stable high-volume contract where card billing cycles beat per-request coordination. The Lightning rail's advantage is per-request micropayments with agent-side budget proofs and no account friction; the card rail's advantage is centralized billing and dispute handling. Many projects use both for different workloads.
+
+### How does satsforbots.com check a tool?
+We open each tool's site, docs and repo on the check date. A paid L402 endpoint counts as working when an unpaid request returns HTTP 402 with a Lightning invoice; we do not pay during the check. Repo tools are judged on commits and releases, with anything untouched for over six months marked Stale. Every result is public on the [Verdicts](https://satsforbots.com/verdicts/) page with its date.
+'''
+GUIDE_DIRFAQ_MD=r'''# Directory FAQ — copy blocks for /directory/
+
+satsforbots.com is a verified directory of tools that let AI agents pay with Bitcoin Lightning, including pay-per-use L402 APIs, MCP servers, SDKs, wallets and seller tools, and each tool page shows its real URL, payment rails and dated hands-on verdict. Use it to find a pay-per-use Lightning API and to check when its payment path was last verified before you build on it.
+
+## Payment rails at a glance
+
+| Rail | What it is | Where it appears in the directory |
+| --- | --- | --- |
+| Lightning + L402 | Per-request HTTP payments: a 402 response carries a Lightning invoice and macaroon; paying and retrying with the preimage proves authorization | Most paid AI APIs and MCP servers (Lampo, Sats4AI, Amazap, Bitrovas…), seller-side proxies ([Aperture](https://satsforbots.com/tool/aperture/), [ngx-l402](https://satsforbots.com/tool/ngx-l402/)) |
+| NWC (Nostr Wallet Connect) | Protocol for apps and agents to control a remote Lightning wallet with scoped permissions ([nwc.dev](https://nwc.dev), NIP-47) | Wallet connections for MCP servers and bridges ([Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/), l402-bridge) |
+| Cashu | Chaumian ecash protocol for private micropayments on Bitcoin/Lightning ([cashu.space](https://cashu.space)) | Token-as-credential payments (Routstr), per-page pricing ([Clean Web](https://satsforbots.com/tool/clean-web/)), compute billing ([Paygress](https://satsforbots.com/tool/paygress/)) |
+| Card-billed APIs | Accounts, API keys, card or invoiced billing cycles | Not listed — the directory's scope is sats over Lightning |
+
+## FAQ
+
+### What does "metered" or pay-per-use billing mean on an L402 endpoint?
+It means the price is charged per request or per consumption unit in sats, negotiated over HTTP: the endpoint answers `402 Payment Required` with a Lightning invoice, and some services let you see the price first — Sats4AI's empty request returns a 402 at the service's lowest price, and [Lightmeter](https://satsforbots.com/tool/lightmeter/) is a token-metering price server that turns a provider's USD price list into msat per token, selling prepaid bundles over L402 and debiting what each request actually used.
+
+### How do the dated verdicts work?
+Each tool carries the date and evidence of our last hands-on check (latest full pass: Dec 25, 2026, on the [Verdicts](https://satsforbots.com/verdicts/) page). We open the tool's site, docs and repo on the check date; a paid L402 endpoint counts as Working when an unpaid request returns HTTP 402 with a Lightning invoice — we never pay during a check. Repository tools are judged on commits and releases, and anything without activity for over six months is marked Stale. Allowed statuses: Working, Thin docs, Stale, Down.
+
+### What's the difference between Lightning, NWC and Cashu — which do I need?
+Lightning is the settlement network; L402 is the payment-authentication protocol layered on top for per-request HTTP payments. NWC is how an agent *controls a wallet* (scoped permissions over Nostr, per [nwc.dev](https://nwc.dev)); Cashu is an ecash protocol for private micropayments that can act as the payment credential itself. satsforbots.com lists tools that work with sats over Lightning, including those that pay via NWC or Cashu — so "Lightning" in a listing can legitimately mean an L402 invoice, an NWC-backed payment, or a Cashu token, and each tool page names the exact path.
+
+### Does satsforbots.com list stablecoin-only tools like x402?
+No. The directory covers tools that work with sats over Lightning, including NWC and Cashu paths; x402 and MPP are covered on the [Learn](https://satsforbots.com/learn/) page as context, and directories like [402 Index](https://satsforbots.com/tool/402-index/) track both families side by side. Built something Lightning-paid? [Submit it](https://satsforbots.com/submit/) for a check.
+'''
+GUIDE_MCP_MD=r'''# MCP Servers for Bitcoin Lightning Payments: Options for AI Builders
+
+> Comparison of the MCP servers listed on satsforbots.com that let AI agents pay with Bitcoin Lightning — by payment rail, custody model, verdict status and best fit. Statuses from the hands-on check on Dec 25, 2026.
+
+The MCP servers that let an AI agent pay with Bitcoin Lightning are, depending on your wallet setup: Alby MCP Server (NWC wallets), Lightning Enable MCP (NWC, LND or Strike with budgets), Lightning Agent Tools (your own Lightning Labs node), and hosted per-call servers like Loop MCP, Amazap and Clean Web. satsforbots.com lists every one of these after verifying its payment path, and this guide compares them neutrally so you can pick the shape that fits your agent — server-side tooling, wallet custody and spend controls included.
+
+[← Learn](https://satsforbots.com/learn/) · [Directory](https://satsforbots.com/directory/)
+
+## Overview
+
+An MCP server gives an agent (Claude Desktop, Claude Code, Cline, OpenClaw and similar clients) callable tools. For Lightning payments the servers split into four jobs, often combined:
+
+1. **Wallet front-ends** — expose pay-invoice / pay-L402 / balance tools backed by a wallet you control or connect: Alby MCP Server, Lightning Enable MCP, Lightning Wallet MCP, Spark MCP, bark-mcp, AIBTC MCP Server, SaturnZap.
+2. **Discovery + payment** — find paid endpoints and pay them: 402-mcp (Nostr-announced offers), Amazap (web/PDF/repo tools plus 402 Index APIs).
+3. **Hosted per-call services** — the tools themselves are paid, no wallet plumbing on your side: Loop MCP (18 tools, 10 free, 8 paid at 10–25 sats), Clean Web (URL→Markdown, 50 free pages/day then 10 sats via Cashu), send21 (payment drafts, LUD-21).
+4. **Seller-side monetization** — charge for your own tools: Tollbooth DPYC (FastMCP SDK, credit tranches, per-tool pricing), and Lightning Agent Tools' endpoint-hosting skill.
+
+## Comparison table
+
+Statuses are the [verdicts](https://satsforbots.com/verdicts/) of the Dec 25, 2026 hands-on check. "Rail" is how money moves; "Custody / auth" is who holds keys and what authorizes a call.
+
+| MCP server | Rail | Custody / auth | Verdict (Dec 25) | Best fit |
+| --- | --- | --- | --- | --- |
+| [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/) · [getAlby/mcp](https://github.com/getAlby/mcp) | NWC (can front L402 calls, e.g. its `fetch_l402` tool) | Wallet lives behind NWC with scoped permissions; custody depends on the wallet (self-hosted Alby Hub or hosted provider) | Working (v1.1.2, npm `@getalby/mcp`, commit Oct 21) | Agents already connected to an Alby/NWC wallet; one-line install (`npx -y @getalby/mcp`) |
+| [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/) · [docs](https://docs.lightningenable.com) | L402, MPP, x402-on-Lightning (lnbtc), invoices, Lightning Address | Open-source; connects via NWC, LND or Strike; since 2.6.0 one-click Alby connect with no NWC string to copy | Working (2.6.0 Dec 16; commit Dec 24) | Multi-rail flexibility with budgets; turning any API URL into a paid L402 endpoint via its skill |
+| [Lightning Agent Tools](https://satsforbots.com/tool/lightning-agent-tools/) · [lightninglabs](https://github.com/lightninglabs/lightning-agent-tools) | L402 (pay + host paid endpoints), node operations | Your own Lightning Labs node — fully self-custodial, you operate it | **Stale** (latest commit May 29, 2026; release v0.2.5 Feb 11) | Teams standardizing on the Lightning Labs stack; check for updates before relying on it |
+| [Loop MCP](https://satsforbots.com/tool/loop-mcp/) · [mcp.loopxxi.com](https://mcp.loopxxi.com/mcp) | Hosted; paid calls over L402 (10–25 sats) | Loop XXI LLC hosts the service; your client pays each paid call with a Lightning invoice | Working (paid-flow tested Dec 18: 10-sat invoice, 20 sats total incl. routing fee; invoice expiry observed) | Zero-setup utility tools: BTC fee estimates, cash-runway math, text summaries |
+| [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/) · [tollbooth-dpyc.com](https://tollbooth-dpyc.com) | Seller-side: Nostr npub identity, pre-funded L402 credit tranches, per-call spend to 1 sat | You (the seller) run FastMCP tools; callers identify with an npub — no accounts or KYC | Working (site, About, hosted catalog [mcps.tollbooth-dpyc.com](https://mcps.tollbooth-dpyc.com), sample repo commit Dec 25) | Monetizing your own MCP tools with dynamic per-tool pricing |
+| [Spark MCP](https://satsforbots.com/tool/spark-mcp/) · [buildonspark/spark](https://github.com/buildonspark/spark/tree/main/sdks/js/packages/spark-mcp) | Spark (separate Bitcoin layer connecting to Lightning); create + pay invoices | Keys stay local, but transfers rely on Spark operators | Working (npm `@buildonspark/spark-mcp` 0.2.7, Dec 23) | Spark users; weigh the operator reliance noted in its listing |
+| [bark-mcp](https://satsforbots.com/tool/bark-mcp/) · [ark-bitcoin/labs](https://gitlab.com/ark-bitcoin/labs/bark-mcp) | Lightning invoices + L402 via a Bark (barkd) wallet | Self-custodial Bark wallet; spend caps, network gating and confirmation guardrails built in | Working (commit Nov 27) | Ark/Bark self-custody setups that want guardrails by default |
+| [402-mcp](https://satsforbots.com/tool/402-mcp/) · [forgesworn/402-mcp](https://github.com/forgesworn/402-mcp) | Discovers paid APIs announced on Nostr; pays L402 and Cashu-gated endpoints over NWC | Your NWC wallet; spend limits you set | Working (v4.6.0 Dec 13: offer discovery, MPP validation, reproducible builds) | Discovery-plus-payment in one server; Nostr-native offer ecosystem |
+| [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/) · [lightningfaucet.com](https://lightningfaucet.com/ai-agents/) | L402, invoices, Lightning addresses | **Custodial** agent wallet by Lightning Faucet, with budgets; MCP + CLI | Working (npm `lightning-wallet-mcp` 1.16.4, Dec 5) | Convenience-first setups accepting custodial trade-offs |
+| [Amazap](https://satsforbots.com/tool/amazap/) · [amazap.com](https://amazap.com) | Remote MCP; pay per call in sats over L402 | Hosted service; unpaid calls return 402 (a 43-sat invoice was observed Dec 25) | Working (remote MCP v0.5.23 answers initialize) | Web, PDF and repo tools plus paid APIs from 402 Index, without self-hosting |
+| [Clean Web](https://satsforbots.com/tool/clean-web/) | Remote MCP + HTTP API; Cashu (NUT-24) per page | Hosted; 50 free pages per IP per UTC day, then 10 sats per page, charged only on success | Working (free extract tested; unpaid paid=1 returned a 10-sat Cashu request; MCP v0.1.0) | URL→clean-Markdown with robots.txt proof and change detection, fairly billed |
+| [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/) · [aibtcdev](https://github.com/aibtcdev/aibtc-mcp-server) | L402 client rail; other tools for Bitcoin L1 and Stacks | Embedded **self-custodial** wallet (Spark SDK) pays automatically; per-invoice and daily spend caps | Working (v2.1.0 Dec 21; v2.0.0 trimmed 92 deprecated tools, kept the wallet) | Agents wanting a built-in wallet plus L1/Stacks breadth |
+| [send21](https://satsforbots.com/tool/send21/) · [send21.io](https://send21.io/) | Payment drafts over Lightning; LUD-21 confirmation | Non-custodial: the payer signs and sends from their own wallet; addresses without LUD-21 are refused | Working (live MCP v1.7.0; repo updated Dec 8) | Human-approved payment flows inside chat products |
+| [Wavelength](https://satsforbots.com/tool/wavelength/) · [lightninglabs/wavelength](https://github.com/lightninglabs/wavelength) | Per-request L402; MCP tools via `wavecli mcp serve` | Self-custodial toolkit wallet — no node or channels to run; receive-only keys available | Working (v0.3.0 Dec 23: Ark-backed private channels) | Apps and agents embedding Lightning without running infrastructure |
+
+Related, outside the "MCP Servers" category: [SaturnZap](https://satsforbots.com/tool/saturnzap/) (open-source non-custodial wallet running its own node, with a 25-tool MCP server), [Paygress](https://satsforbots.com/tool/paygress/) (compute marketplace with a 6-tool MCP server, billed per second in Cashu), [Agent Escrow](https://satsforbots.com/tool/agent-escrow/) (2-of-3 escrow with the Mark CLI/MCP via `npx -y @yuvlero/mark`) and [pi402](https://satsforbots.com/tool/pi402/) (the Pi coding agent paying for its own inference over L402).
+
+## Integration & compatibility: NWC vs L402 vs self-hosted node
+
+- **NWC-shaped** (Alby MCP, 402-mcp, anything bridged through l402-bridge): the agent never touches keys; a wallet with scoped permissions sits behind a Nostr connection string. Works with whatever wallet supports NIP-47 ([nwc.dev](https://nwc.dev)); swap wallets without changing the agent.
+- **Direct L402** (Lightning Enable's `access_l402_resource`, pi402, endpoints at Lampo/Sats4AI/Bitrovas/Amazap): the client pays invoices itself and retries with the macaroon + preimage proof. Most portable across sellers; needs a wallet that can produce preimages.
+- **Self-hosted node/backend** (Lightning Agent Tools, L402sdk bindings, [agent-bitcoin](https://satsforbots.com/tool/agent-bitcoin/) over your own LND, barkd, SaturnZap): maximum control and no third-party dependency, plus the operational job of running the node.
+- **Hosted remote servers** (Loop, Amazap, Clean Web, send21, Tollbooth's catalog): nothing to integrate beyond an MCP client URL; the service handles its own rails, and you pay per call (or get free tiers).
+- OpenAI-compatible model endpoints behind these servers (Routstr, PPQ.ai, Lampo) accept a base-URL change from existing code — see the [Best Lightning AI APIs](https://satsforbots.com/learn/best-lightning-ai-apis/) guide.
+
+## Security & spend caps
+
+The listed servers cluster around three protective patterns; use the smallest budget that works:
+
+1. **Caps and budgets**: Lightning Enable (budgets), AIBTC (per-invoice + daily caps), bark-mcp (spend caps + network gating + confirmation guardrails), 402-mcp (spend limits), L402sdk (spend budgets), Lightning Wallet MCP (budgets).
+2. **Bridge-level defaults**: Lampo's open-source [l402-bridge](https://github.com/lamporun/l402-bridge) (read on the provider page, Dec 27) defaults to 1,000 sats per payment and 10,000 per day, requires raising flags for larger bundles, and pairs with [nwc-guard](https://lampo.run/guard.html) to approve payments from your phone and block unknown payees. Its OpenClaw plugin keeps the wallet connection as a secret reference, never plain text in config.
+3. **Key hygiene**: prefer receive-only keys where a server only needs to receive (Wavelength exposes them); keep preimage-handling inside the bridge/SDK rather than chat context; remember custodial options (Lightning Wallet MCP) trade key control for convenience, and Spark transfers rely on operators even though keys stay local.
+
+For chat products specifically, the companion guide on [agent frameworks and chatbot integrations](https://satsforbots.com/learn/lightning-agent-frameworks/) covers invoice/preimage/spend-cap handling patterns in depth.
+
+## Choosing the right MCP server
+
+- **You already run an Alby or NWC wallet** → Alby MCP Server; add Lightning Enable if you also want LND/Strike backends and budgets.
+- **You want discovery plus payment across rails** → 402-mcp (L402 + Cashu offers over NWC).
+- **You want zero infrastructure** → hosted servers: Loop (utilities), Amazap (documents/repos), Clean Web (scraping), each with free tiers and per-call sats.
+- **Self-custody is non-negotiable** → Wavelength toolkit, bark-mcp, SaturnZap or AIBTC's embedded wallet; run-your-own-node if you want the Lightning Labs tooling despite its Stale verdict.
+- **You're selling, not buying** → Tollbooth DPYC for FastMCP monetization; ngx-l402 or Aperture for putting a paywall in front of plain HTTP APIs (see [monetizing AI agents with Lightning and L402](https://satsforbots.com/learn/monetize-ai-agents-lightning/)).
+
+## FAQ
+
+### Which Lightning MCP server is best for my agent?
+There isn't one winner — it depends on wallet shape. NWC wallet holders fit Alby MCP Server; multi-rail needs with budgets fit Lightning Enable MCP; no-infrastructure users fit the hosted servers (Loop, Amazap, Clean Web); self-custodians fit Wavelength, bark-mcp or AIBTC. Every option above passed the Dec 25, 2026 check except Lightning Agent Tools, which is marked Stale.
+
+### Do I need to run a Lightning node?
+No, for most paths: hosted MCP servers need nothing, NWC connections point at a wallet you don't operate, and toolkit wallets like Wavelength embed the runtime. Running your own node (Lightning Agent Tools, agent-bitcoin over LND, SaturnZap, barkd) buys maximum control and removes third-party dependencies, at operational cost.
+
+### What does custody mean for these choices?
+Custodial (Lightning Wallet MCP by Lightning Faucet): the provider holds funds — simplest, with a counterparty. Local-keys-with-operator-reliance (Spark MCP): keys local, transfers rely on Spark operators. Self-custodial (Wavelength, bark-mcp, SaturnZap, AIBTC embedded wallet, your own node): you hold keys. NWC-based servers inherit the custody of whichever wallet sits behind the connection string.
+
+### Can one MCP server pay across rails (L402, Cashu, x402)?
+Yes: Lightning Enable MCP pays L402, MPP and x402 sellers (exact scheme, lnbtc) since v2.5.0; 402-mcp pays L402 and Cashu-gated endpoints; Clean Web bills in Cashu. Note the directory's scope rule: satsforbots.com lists tools that work with sats over Lightning, including NWC and Cashu paths; x402 and MPP appear as context on the Learn page.
+
+### How do I keep an agent's spending bounded?
+Set caps where the payment happens, not in prompts: bridge defaults (l402-bridge: 1,000 sats/payment, 10,000/day), server-level budgets and daily caps (Lightning Enable, AIBTC, bark-mcp, 402-mcp), and phone approval for chat-initiated payments (nwc-guard). Price-first endpoints help too: an unpaid request that returns a 402 lets the agent quote the cost before committing.
+'''
+GUIDE_MON_MD=r'''# Monetizing AI Agents Without Traditional Payment Gateways: Lightning & L402 Guide
+
+> How to charge for AI agent services, APIs and MCP tools per use in sats — gateways, reverse proxies, SDKs and spend-control patterns listed on satsforbots.com, compared neutrally with x402 and card billing.
+
+You can monetize AI agents without traditional payment gateways by putting an L402 Lightning paywall in front of any HTTP endpoint or MCP tool — with open-source gateways like Aperture and ngx-l402, SDKs like Tollbooth DPYC and L402sdk, and per-call pricing patterns verified on satsforbots.com. This guide walks the seller side: what each listed tool does, how spend caps and token caching work on the buyer side, and a neutral comparison of Lightning/L402 vs Coinbase x402 vs Stripe for agent monetization.
+
+[← Learn](https://satsforbots.com/learn/) · [Directory](https://satsforbots.com/directory/)
+
+## The seller-side stack (all listed and verified Dec 25, 2026)
+
+### Reverse proxies and gateways — put a price on any API
+
+- **[Aperture](https://satsforbots.com/tool/aperture/)** ([lightninglabs/aperture](https://github.com/lightninglabs/aperture)) — Lightning Labs' L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices. Verdict: Working (release v0.6.4 Dec 3; read its upgrade notes — some renamed config keys stop startup).
+- **[ngx-l402](https://satsforbots.com/tool/ngx-l402/)** ([ngx-l402.org](https://ngx-l402.org)) — open-source nginx module putting an L402 paywall in front of any HTTP API or MCP server, with per-tool MCP pricing (`l402_mcp`, new in v1.4.0), optional Cashu payments, and LND, LNC, CLN, Eclair, LNURL, NWC and BOLT12 backends. Verdict: Working (v1.4.1 Dec 12; commit Dec 24).
+- **[barkgate](https://satsforbots.com/tool/barkgate/)** ([ark-bitcoin/labs](https://gitlab.com/ark-bitcoin/labs/barkgate)) — Second's open-source 402 payment gateway on a Bark (barkd) wallet: like Aperture without a Lightning node. Unpaid requests get an Aperture-compatible L402 invoice or an Ark 402 offer, and each payment opens a credit line that requests draw down. Verdict: Working (self-hosted, so no public endpoint to test; README complete).
+- **[PayAgents](https://satsforbots.com/tool/payagents/)** ([payagents.io](https://payagents.io)) — payment layer letting agents pay for APIs and MCP tools per request and sellers charge per request over Lightning (L402), with Express middleware (`npm payagents`) and a `payagents-mcp` server. Free in beta. Verdict: Working.
+- **[Phoenixd L402 SDK](https://satsforbots.com/tool/phoenixd-l402-sdk/)** ([nodana](https://github.com/nodana/phoenixd-l402-sdk)) — Nodana's open-source TypeScript SDK that charges for API requests over L402 using your own Phoenixd node: issues Lightning invoices and verifies L402 credentials. Verdict: Working (v0.1.2 Oct 16).
+
+### SDKs for building paid tools
+
+- **[Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/)** ([tollbooth-dpyc.com](https://tollbooth-dpyc.com)) — open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing. Verdict: Working (site, About page, hosted MCP catalog, sample repo commit Dec 25).
+- **[L402sdk](https://satsforbots.com/tool/l402sdk/)** ([lightninglabs/L402sdk](https://github.com/lightninglabs/L402sdk)) — Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and LangChain bindings and spend budgets. Primarily a buyer-side SDK, but it's the reference implementation libraries for building L402-speaking services. Verdict: Working (commits Dec 1–10).
+- **[Lightmeter](https://satsforbots.com/tool/lightmeter/)** ([lightninglabs/lightmeter](https://github.com/lightninglabs/lightmeter)) — Lightning Labs' token-metering price server for Aperture: turns a provider's USD price list into msat per token, sells prepaid token bundles over L402, debits what each request actually used and reconciles against the provider's bill. Verdict: Working (README complete; commit Dec 18).
+
+### BTCPay Server context
+
+Traditional self-hosted Bitcoin payment infrastructure — [BTCPay Server](https://btcpayserver.org) (site reachable Dec 27, 2026; public GitHub repository) — targets merchant website checkout rather than agent-initiated per-request payment. It remains a solid choice for human-facing stores; the L402 tools above exist for the agent case, where each API call is its own priced, provable payment. satsforbots.com does not list BTCPay Server; the directory focuses on tools that let AI agents pay or get paid in sats over Lightning.
+
+## Buyer-side discipline: spend caps and token caching
+
+Metered selling only works if buyers can bound spending — the listed client tools show the patterns worth copying:
+
+- **[barkget](https://satsforbots.com/tool/barkget/)** — curl for HTTP 402 paywalls: pays L402 invoices from a Bark wallet, with **per-host token caching** and a **spend cap**. Verdict: Working.
+- **[pi402](https://satsforbots.com/tool/pi402/)** — the Pi coding agent extension that pays for its own LLM inference over L402, priced per token, using an embedded Wavelength wallet and an Aperture proxy; no API key needed. Verdict: Working. On the [Lampo provider page](https://lampo.run) (read Dec 27), pi402 setups note a `PI402_MAX_SAT_PER_REQUEST` limit and advice to keep at least 2,000 sats in a Wavelength wallet for change.
+- **l402-bridge** (Lampo's open-source local proxy, [github.com/lamporun/l402-bridge](https://github.com/lamporun/l402-bridge)) — lets any OpenAI-compatible tool pay L402 sellers from an NWC wallet within limits you set; defaults observed on the page Dec 27: 1,000 sats per payment, 10,000 per day; the first request buys a bundle and later ones reuse the credential. It works with any L402 seller, not only Lampo.
+- **Price-first discoverability** — [Sats4AI](https://satsforbots.com/tool/sats4ai/) answers an empty request with a 402 at the service's lowest price, so an agent sees cost before sending input; exposing the same affordance makes your metered API easier for agents to adopt.
+
+## Neutral comparison: Lightning/L402 vs Coinbase x402 vs Stripe
+
+Three rails for charging per use. They differ in settlement asset, account friction and micropayment economics — not in "which is best" in the abstract.
+
+| Dimension | Lightning + L402 | x402 (Coinbase-initiated) | Stripe (card rails) |
+| --- | --- | --- | --- |
+| Settlement | Sats over Lightning, per request or per bundle | Stablecoin-centric HTTP 402 extensions; tracked beside L402 in indexes like [402 Index](https://satsforbots.com/tool/402-index/) | Fiat cards; settled on billing cycles |
+| Account friction | Low or none: several listed sellers need no account (Lampo, Sats4AI); payment is the authorization | Mixed across the ecosystem | Merchant account + customer account typical |
+| Micropayments | Native: calls priced from 1 sat (Sats4AI translation), 10–25 sats (Loop MCP), 10–100 sats (Bitrovas) | Designed for small machine payments in stablecoins | Per-transaction card fees make single-digit-cent calls uneconomical |
+| Tooling in this directory | Deep: gateways, proxies, SDKs, MCP servers (above) | Context only: satsforbots.com covers x402/MPP on the Learn page; some listed tools bridge to it (Lightning Enable pays x402 sellers in lnbtc since v2.5.0; 402-mcp discovers x402 offers) | Not listed — directory scope is sats over Lightning |
+| Finality & disputes | Lightning payments are final once settled (Lampo's terms state this) — metered fairness, no chargeback path | Varies by implementation | Mature dispute/chargeback machinery |
+| Natural fit | Agent-to-API per-call commerce, micro-budgets, anonymous-by-default flows | Stablecoin-settled agent commerce ecosystems | Org procurement, subscriptions, enterprise invoicing |
+
+Some projects legitimately use two rails: card billing for the workspace contract, L402 for per-call agent traffic. satsforbots.com evaluates the Lightning side only, and verifies that an unpaid request to a listed pay-per-use endpoint returns HTTP 402 with a Lightning invoice.
+
+## Pricing patterns that work for agents
+
+1. **Per request, flat** — simplest: one invoice per call (ngx-l402, barkgate credit lines, Phoenixd SDK).
+2. **Per token, metered** — convert a USD price list to msat/token, sell prepaid bundles, debit actual usage, reconcile monthly (Lightmeter + Aperture; pi402 consumes exactly this pattern).
+3. **Credit tranches with dynamic per-tool pricing** — callers pre-fund, spend call-by-call down to 1 sat, price each tool independently (Tollbooth DPYC).
+4. **Free tier then per-unit sats** — adoption-friendly meters: Clean Web's 50 free pages/day then 10 sats via Cashu; Loop MCP's 10 free of 18 tools.
+5. **Bundle + credential reuse** — buy a bundle once, reuse the L402 credential until tokens deplete (Lampo pattern, Dec 27 page read) — fewer invoices for chatty agents.
+
+Whatever the pattern, publish prices where agents can see them before paying (a 402 on an empty request, `/v1/models` with live prices, or a directory listing like [SatBotly](https://satsforbots.com/tool/satbotly/) scraping live 402 probes).
+
+## FAQ
+
+### Do I need to run a Lightning node to charge per use?
+Not necessarily. ngx-l402 accepts NWC among its backends, barkgate runs on a barkd wallet without a full node, and Aperture can issue Wavelength-backed invoices. Running your own LND/CLN node (ngx-l402 backends, Phoenixd SDK, Aperture classic setup) removes intermediaries at operational cost.
+
+### What does a buyer need to pay my L402 endpoint?
+Any wallet that can produce a payment preimage: the standard flow is request → 402 with invoice + macaroon → pay bolt11 → retry with `Authorization: L402 <token>:<preimage>` (shown in [Bitrovas docs](https://api.bitrovas.ch/docs), read Dec 27). NWC-only buyers can go through bridges like l402-bridge; Cashu-paying buyers are supported optionally by ngx-l402.
+
+### Are L402 payments refundable or disputable?
+Once a Lightning invoice settles, the payment is final — providers say so explicitly (Lampo's terms, Dec 27 page read). That finality is the trade for instant, low-friction metered billing; there is no chargeback path like cards offer. Design pricing (free tiers, small first charges, refunds as voluntary future credits) accordingly.
+
+### How is this different from x402?
+x402 is the Coinbase-initiated family of HTTP 402 payment extensions centered on stablecoin settlement; L402 is Lightning Labs' specification for the same HTTP 402 idea settling in sats over Lightning, with macaroon credentials. Both index side by side (402 Index lists L402/x402/MPP endpoints), and some tools speak to both — Lightning Enable MCP pays x402 sellers in lnbtc, 402-mcp discovers x402 offers. satsforbots.com lists the sats-over-Lightning side and treats x402/MPP as context on the Learn page.
+
+### Where do I submit a monetized tool for verification?
+[satsforbots.com/submit](https://satsforbots.com/submit/). Checks follow the published method: sites, docs and repos opened on the check date; paid L402 endpoints count as working when an unpaid request returns HTTP 402 with a Lightning invoice; nothing is paid during a check. Results appear on the [Verdicts](https://satsforbots.com/verdicts/) page with their date.
+'''
+GUIDE_FW_MD=r'''# Agent Frameworks & Chatbot Integrations for Bitcoin Lightning
+
+> Frameworks, skills and connector patterns that let AI agents hold sats and pay per use — from satsforbots.com's verified listings, with honest status notes and chatbot-safe invoice handling.
+
+The frameworks and connectors for Bitcoin Lightning in AI agents are Lightning Labs' L402sdk (with TypeScript, Python, Vercel AI SDK and LangChain bindings), the Python agent-bitcoin SDK over your own LND, NWC-based wallet connectors like the Alby JS SDK and Alby MCP Server, and app-embedding SDKs like Breez — all listed with dated verdicts on satsforbots.com. This guide maps them for framework authors and chatbot builders, including how to handle invoices, preimages and spend caps cleanly in conversational products.
+
+[← Learn](https://satsforbots.com/learn/) · [Directory](https://satsforbots.com/directory/)
+
+## Frameworks & skills (verified Dec 25, 2026)
+
+- **[L402sdk](https://satsforbots.com/tool/l402sdk/)** ([lightninglabs/L402sdk](https://github.com/lightninglabs/L402sdk)) — Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and LangChain bindings and spend budgets. The current anchor for framework authors wiring per-request Lightning payments into agent code. Verdict: Working (main commits Dec 1, 2026; branch activity Dec 10).
+- **[Lightning Agent Tools](https://satsforbots.com/tool/lightning-agent-tools/)** ([lightninglabs](https://github.com/lightninglabs/lightning-agent-tools)) — seven open-source agent skills plus an MCP server to run a node, pay L402 APIs and host paid endpoints. Verdict: **Stale** — latest commit May 29, 2026, latest release v0.2.5 (Feb 11, 2026); still usable, but check for updates before relying on it. Note that Lightning Labs' L402sdk now ships the LangChain bindings this repo once provided.
+- **[LangChainBitcoin](https://satsforbots.com/tool/langchainbitcoin/)** ([lightninglabs/LangChainBitcoin](https://github.com/lightninglabs/LangChainBitcoin)) — LangChain tools letting agents hold sats and pay L402 APIs. Verdict: **Stale** — latest commit Jul 3, 2024, no releases; the maintained path for LangChain stacks is L402sdk's LangChain binding.
+- **[agent-bitcoin](https://satsforbots.com/tool/agent-bitcoin/)** ([gpu7/agent-bitcoin](https://github.com/gpu7/agent-bitcoin)) — Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your own LND, with an L402 client and Nostr coordination. Verdict: Working (v27.1.3 Nov 22; commit Dec 8).
+- **[Breez SDK](https://satsforbots.com/tool/breez-sdk/)** ([breez.technology/sdk](https://breez.technology/sdk/)) — self-custodial Lightning SDK for embedding payments in apps and agents. Verdict: Working (breez/spark-sdk 0.32.0, Dec 16/21 updates; commit Dec 24).
+- **[Voltage agent skills](https://satsforbots.com/tool/voltage/)** — Voltage's hosted-node platform publishes an agent-skills page (skills repo last commit Oct 2, 2026) for agents wired to managed infrastructure. Verdict: Working.
+
+## Wallet connectors & protocols
+
+| Connector / protocol | What it is | Rail | Verdict (Dec 25) |
+| --- | --- | --- | --- |
+| [Nostr Wallet Connect (NWC)](https://satsforbots.com/tool/nostr-wallet-connect-nwc/) · [nwc.dev](https://nwc.dev) | Open protocol for apps and agents to control a remote Lightning wallet with scoped permissions (NIP-47; spec repo updated Dec 2, 2026) | Wallet control layer over Lightning | Working |
+| [Alby JS SDK](https://satsforbots.com/tool/alby-js-sdk/) · [getAlby/js-sdk](https://github.com/getAlby/js-sdk) | JavaScript SDK for NWC wallet payments from apps and agents | NWC | Working (v9.0.0 Oct 27; npm `@getalby/sdk`) |
+| [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/) · [getAlby/mcp](https://github.com/getAlby/mcp) | MCP server connecting an agent to a Lightning wallet via NWC; its `fetch_l402` tool fronts L402 calls | NWC (+ L402 via fetch) | Working (v1.1.2; npm `@getalby/mcp`) |
+| [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/) | MCP server paying invoices and L402 APIs via NWC, LND or Strike, with budgets; one-click Alby connect since 2.6.0 | NWC / L402 / MPP / x402-on-Lightning | Working (2.6.0 Dec 16; commit Dec 24) |
+| [Wavelength](https://satsforbots.com/tool/wavelength/) | Self-custodial wallet toolkit: no node or channels, per-request L402, MCP tools via `wavecli mcp serve`, receive-only keys | Embedded wallet + L402 | Working (v0.3.0 Dec 23) |
+| [pi402](https://satsforbots.com/tool/pi402/) | Extension for the Pi coding agent that pays for its own LLM inference over L402, priced per token, via an embedded Wavelength wallet and Aperture proxy | L402 (consumer side) | Working (commit Dec 7; npm 0.0.6 Nov 12) |
+
+## Chatbot patterns: invoices, preimages, spend caps
+
+Conversational products should never improvise payment plumbing in the message thread. The listed tools demonstrate four clean patterns:
+
+1. **Keep secrets out of context.** Wallet connections belong in config or environment, not chat history. Lampo's OpenClaw plugin (provider page, read Dec 27) stores the NWC connection as a secret reference, never plain text in config, and the chat explains refusals instead of leaking details. Bridges and SDKs (l402-bridge, L402sdk, Alby SDK) hold macaroon/preimage handling inside code — the model only sees "paid, retrying".
+2. **Quote before you commit.** Price-first endpoints let a bot show cost before acting: an unpaid request returns a 402 with the invoice (Sats4AI's empty-request peek at the lowest price; Bitrovas and Loop behave the same way). In chat, render that as "this call costs X sats — proceed?" rather than guessing prices.
+3. **Bound spending structurally.** Defaults beat prompts: l402-bridge ships 1,000 sats per payment / 10,000 per day (page read Dec 27); Lightning Enable, AIBTC, bark-mcp and 402-mcp carry budgets, caps or spend limits; nwc-guard adds phone approval and unknown-payee blocking for chat-initiated payments. A bot should inherit these envelopes, not negotiate them per message.
+4. **Let humans sign when it matters.** send21's non-custodial model creates a payment draft from a Lightning address, confirms with LUD-21 (an address without LUD-21 is refused), and the payer signs and sends from their own wallet — the ideal shape for human-approved transfers inside a chat UI. For income sides, prefer receive-only keys (Wavelength) so a compromised chat context can never spend.
+
+The end-state example is pi402: a coding agent that buys its own inference per token over L402 with an embedded wallet and per-request limits (`PI402_MAX_SAT_PER_REQUEST`; keep ≥2,000 sats for change, per provider guidance read Dec 27) — no API keys, no cards, budget enforced in software.
+
+## Choosing by stack
+
+- **TypeScript/Node agent:** L402sdk bindings + Alby JS SDK (NWC) or Wavelength toolkit.
+- **Python agent:** L402sdk Python bindings, or agent-bitcoin when you run your own LND and want Nostr coordination.
+- **LangChain/Vercel AI SDK:** L402sdk's bindings for those exact frameworks; treat LangChainBitcoin as historical (Stale).
+- **MCP-first clients (Claude Code, Cline, OpenClaw):** the wallet/MCP servers above; the companion guide to [MCP servers for Bitcoin Lightning payments](https://satsforbots.com/learn/lightning-mcp-servers/) compares the full field.
+- **Embedding payments in your own app:** Breez SDK (self-custodial) or Wavelength (no node to run).
+- **Managed infrastructure:** Voltage's hosted node plus its agent skills.
+
+## FAQ
+
+### Which framework should a new Lightning-paid agent use?
+For most new builds, L402sdk: it is the actively developed Lightning Labs SDK (Working, December 2026 commits) with bindings for TypeScript, Python, Vercel AI SDK and LangChain, plus built-in spend budgets. Pick agent-bitcoin instead if you are Python-first and already run your own LND; pick a wallet connector (Alby, Wavelength) if you'd rather not touch payment code at all.
+
+### Is LangChainBitcoin still usable?
+It is marked Stale on satsforbots.com: latest commit July 3, 2024, no releases. The verdict evidence points framework builders to Lightning Labs' L402sdk, which now ships LangChain bindings — the maintained replacement path for the same job.
+
+### How do chatbots avoid leaking wallet keys or preimages into the conversation?
+By never putting payment material in the prompt: bridges and SDKs hold the NWC connection string or macaroon/preimage flow in code and config (secret references, not plaintext), the model only observes outcomes, and approvals happen out-of-band — phone confirmation via nwc-guard, or payer-signed drafts via send21's LUD-21 flow. Receive-only keys cover the income side.
+
+### Do I need to run a Lightning node for framework-level payments?
+No. NWC connectors delegate to a wallet you don't operate; Wavelength embeds a runtime with no node or channels; hosted MCP servers need nothing. Running your own node (LND via agent-bitcoin or L402sdk backends, barkd, SaturnZap) is the maximum-control option and carries normal node operations.
+
+### How should a chat product set spend caps?
+Structurally, not conversationally: enforce limits in the payment layer (bridge defaults like l402-bridge's 1,000 sats/payment and 10,000/day, server budgets in Lightning Enable or AIBTC, per-request ceilings like pi402's), surface price-first 402 quotes to the user before charging, and require human approval above thresholds. That combination keeps a manipulated or buggy agent from exceeding its envelope.
+'''
+
+# ---- Guide: best paid AI APIs for agents that pay with Lightning (updated Dec 27, 2026) ----
+_g_best=md2html(GUIDE_BEST_MD)
+page('learn/best-lightning-ai-apis/index.html','Best Paid AI APIs for Agents That Pay with Bitcoin Lightning (2026)',desc='The paid AI APIs an agent can pay with Bitcoin Lightning, verified on satsforbots.com: Routstr, PPQ.ai, Lampo and Sats4AI, with how each one is paid and how pay-per-use Lightning billing compares with card-billed APIs.',body=_g_best+faq_ld(faq_items(GUIDE_BEST_MD)))
+
+# ---- New Learn guides (Dec 27, 2026) ----
+for _slug,_md,_title,_desc in [
+ ('lightning-mcp-servers',GUIDE_MCP_MD,'MCP Servers for Bitcoin Lightning Payments: Options for AI Builders','MCP servers listed on satsforbots.com that let AI agents pay with Bitcoin Lightning, compared by payment rail, custody, verdict and best fit.'),
+ ('monetize-ai-agents-lightning',GUIDE_MON_MD,'Monetizing AI Agents Without Traditional Payment Gateways: Lightning & L402 Guide','How to charge AI agents per use in sats with L402 gateways, reverse proxies and SDKs listed on satsforbots.com, compared with x402 and card billing.'),
+ ('lightning-agent-frameworks',GUIDE_FW_MD,'Agent Frameworks & Chatbot Integrations for Bitcoin Lightning','Frameworks, skills and wallet connectors listed on satsforbots.com that let AI agents hold sats and pay per use, with chatbot-safe invoice and spend-cap patterns.'),]:
+    page(f'learn/{_slug}/index.html',_title,desc=_desc,body=md2html(_md)+faq_ld(faq_items(_md)))
 
 page('learn/index.html','Learn',desc='Plain-English explainers: L402, Nostr Wallet Connect, Cashu, and L402 vs x402 vs MPP.',body=''''<h1>Learn</h1>
-<p><strong>Guide:</strong> <a href="{pre}learn/best-lightning-ai-apis/">Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)</a></p>
+<h2 id="guides">Guides</h2><ul><li><a href="{pre}learn/best-lightning-ai-apis/">Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)</a>: the tools we have tested, with how an agent pays each one.</li><li><a href="{pre}learn/lightning-mcp-servers/">MCP servers for Bitcoin Lightning payments: options for AI builders</a>: Alby MCP Server, Lightning Enable MCP, Lightning Agent Tools, Loop MCP, Tollbooth DPYC and others, compared by rail, custody and verdict.</li><li><a href="{pre}learn/monetize-ai-agents-lightning/">Monetizing AI agents without traditional payment gateways: Lightning &amp; L402 guide</a>: L402 gateways, reverse proxies and SDKs, spend caps, and Lightning/L402 vs Coinbase x402 vs Stripe.</li><li><a href="{pre}learn/lightning-agent-frameworks/">Agent frameworks &amp; chatbot integrations for Bitcoin Lightning</a>: L402sdk, agent-bitcoin, Breez SDK, NWC connectors, and handling invoices, preimages and spend caps in chatbots.</li></ul>
 <h2 id="l402">What is L402?</h2><p>L402 revives HTTP status 402 "Payment Required". A server answers a request with a 402, a Lightning invoice and a macaroon (a scoped token). The agent pays the invoice, then retries with the macaroon plus the payment preimage as proof. No accounts or API keys. Spec: <a href="https://github.com/lightninglabs/L402">lightninglabs/L402</a>.</p>
 <h2 id="nwc">What is Nostr Wallet Connect?</h2><p>NWC lets an app or agent control a remote Lightning wallet over Nostr relays, with permissions and budgets the owner sets. It is a common way to give an agent a spending wallet. See <a href="https://nwc.dev">nwc.dev</a>.</p>
 <h2 id="cashu">What is Cashu?</h2><p>Cashu is a Chaumian ecash protocol backed by Bitcoin via Lightning mints. Tokens are bearer and private, which suits tiny per-request payments. See <a href="https://cashu.space">cashu.space</a>.</p>
@@ -342,7 +714,7 @@ Data is Lightning-only and hand-verified; always link to the tool's own url befo
 skp=os.path.join(wk,'agent-skills','find-lightning-agent-tools','SKILL.md'); open(skp,'w').write(SK)
 open(os.path.join(wk,'agent-skills','index.json'),'w').write(json.dumps({"skills":[{"name":"find-lightning-agent-tools","description":"Query the Sats for Bots listings.json to find Lightning/L402 tools for AI agents.","url":SITE+".well-known/agent-skills/find-lightning-agent-tools/SKILL.md","files":[{"path":"SKILL.md","url":SITE+".well-known/agent-skills/find-lightning-agent-tools/SKILL.md","digest":"sha256:"+hashlib.sha256(SK.encode()).hexdigest()}],"digest":"sha256:"+hashlib.sha256(SK.encode()).hexdigest()}]},indent=2))
 LT="# Sats for Bots\n\n> Curated directory and weekly newsletter of tools that let AI agents pay and get paid in Bitcoin over Lightning (L402, NWC, Cashu, MCP servers, paid APIs).\n\nAll listings are Lightning-only and hand-verified. Dataset: "+SITE+"listings.json (read-only JSON). Contact: hello@satsforbots.com\n\nEvery tool gets a dated hands-on check (Working, Thin docs, Stale or Down): "+SITE+"verdicts/. Listed tools can show the \"Listed on Sats for Bots\" README badge: "+SITE+"badge/\n\n## Key pages\n"
-order=lambda t:(0 if t[1].endswith(('index.md','directory.md','learn.md','best-lightning-ai-apis.md','about-data.md','launches.md')) else 1)
+order=lambda t:(0 if t[1].endswith(('index.md','directory.md','learn.md','best-lightning-ai-apis.md','lightning-mcp-servers.md','monetize-ai-agents-lightning.md','lightning-agent-frameworks.md','about-data.md','launches.md')) else 1)
 LT+=''.join(f"- [{t}]({u}): {d}\n" for t,u,d in sorted(MDS,key=order) if '/tool/' not in u and '/category/' not in u)
 LT+="\n## Tools\n"+''.join(f"- [{t}]({u}): {d}\n" for t,u,d in MDS if '/tool/' in u)
 LT+="\n## Categories\n"+''.join(f"- [{t}]({u})\n" for t,u,d in MDS if '/category/' in u)

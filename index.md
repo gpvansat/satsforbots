@@ -44,7 +44,11 @@ L402 reverse proxy that gates any API behind Lightning payments, now with metere
 [Clients (3)](https://satsforbots.com/category/clients/) [Directories (3)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (9)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (3)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (5)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (3)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (4)](https://satsforbots.com/category/sdks/) [Seller Tools (7)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
 
 ## Guides
-[Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)](https://satsforbots.com/learn/best-lightning-ai-apis/): the tools we have tested, with how an agent pays each one.
+
+- [Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)](https://satsforbots.com/learn/best-lightning-ai-apis/): the tools we have tested, with how an agent pays each one.
+- [MCP servers for Bitcoin Lightning payments: options for AI builders](https://satsforbots.com/learn/lightning-mcp-servers/): Alby MCP Server, Lightning Enable MCP, Lightning Agent Tools, Loop MCP, Tollbooth DPYC and others, compared by rail, custody and verdict.
+- [Monetizing AI agents without traditional payment gateways: Lightning & L402 guide](https://satsforbots.com/learn/monetize-ai-agents-lightning/): L402 gateways, reverse proxies and SDKs, spend caps, and Lightning/L402 vs Coinbase x402 vs Stripe.
+- [Agent frameworks & chatbot integrations for Bitcoin Lightning](https://satsforbots.com/learn/lightning-agent-frameworks/): L402sdk, agent-bitcoin, Breez SDK, NWC connectors, and handling invoices, preimages and spend caps in chatbots.
 
 ## New this week
 [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/), an open-source Python FastMCP monetization SDK where agents identify with a Nostr npub and pre-fund credit tranches over Lightning L402 with no account or KYC. [See the launch log →](https://satsforbots.com/launches/)

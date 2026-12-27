@@ -6,7 +6,12 @@ Canonical: https://satsforbots.com/learn/
 
 ## Learn
 
-Guide: [Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)](https://satsforbots.com/learn/best-lightning-ai-apis/)
+## Guides
+
+- [Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)](https://satsforbots.com/learn/best-lightning-ai-apis/): the tools we have tested, with how an agent pays each one.
+- [MCP servers for Bitcoin Lightning payments: options for AI builders](https://satsforbots.com/learn/lightning-mcp-servers/): Alby MCP Server, Lightning Enable MCP, Lightning Agent Tools, Loop MCP, Tollbooth DPYC and others, compared by rail, custody and verdict.
+- [Monetizing AI agents without traditional payment gateways: Lightning & L402 guide](https://satsforbots.com/learn/monetize-ai-agents-lightning/): L402 gateways, reverse proxies and SDKs, spend caps, and Lightning/L402 vs Coinbase x402 vs Stripe.
+- [Agent frameworks & chatbot integrations for Bitcoin Lightning](https://satsforbots.com/learn/lightning-agent-frameworks/): L402sdk, agent-bitcoin, Breez SDK, NWC connectors, and handling invoices, preimages and spend caps in chatbots.
 
 ## What is L402?
 L402 revives HTTP status 402 "Payment Required". A server answers a request with a 402, a Lightning invoice and a macaroon (a scoped token). The agent pays the invoice, then retries with the macaroon plus the payment preimage as proof. No accounts or API keys. Spec: [lightninglabs/L402](https://github.com/lightninglabs/L402).

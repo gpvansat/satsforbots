@@ -5,6 +5,7 @@
 Canonical: https://satsforbots.com/directory/
 
 ## Directory
+satsforbots.com is a verified directory of tools that let AI agents pay with Bitcoin Lightning, including pay-per-use L402 APIs, MCP servers, SDKs, wallets and seller tools, and each tool page shows its real URL, payment rails and dated hands-on verdict. Use it to find a pay-per-use Lightning API and to check when its payment path was last verified before you build on it.
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
@@ -243,3 +244,21 @@ Decentralized bare-metal cloud compute marketplace (containers and VMs) billed p
 ### [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/)
 
 Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing
+
+## FAQ
+
+### What does "metered" or pay-per-use billing mean on an L402 endpoint?
+
+It means the price is charged per request or per consumption unit in sats, negotiated over HTTP: the endpoint answers 402 Payment Required with a Lightning invoice, and some services let you see the price first — Sats4AI's empty request returns a 402 at the service's lowest price, and [Lightmeter](https://satsforbots.com/tool/lightmeter/) is a token-metering price server that turns a provider's USD price list into msat per token, selling prepaid bundles over L402 and debiting what each request actually used.
+
+### How do the dated verdicts work?
+
+Each tool carries the date and evidence of our last hands-on check (latest full pass: Dec 25, 2026, on the [Verdicts](https://satsforbots.com/verdicts/) page). We open the tool's site, docs and repo on the check date; a paid L402 endpoint counts as Working when an unpaid request returns HTTP 402 with a Lightning invoice — we never pay during a check. Repository tools are judged on commits and releases, and anything without activity for over six months is marked Stale. Allowed statuses: Working, Thin docs, Stale, Down.
+
+### What's the difference between Lightning, NWC and Cashu — which do I need?
+
+Lightning is the settlement network; L402 is the payment-authentication protocol layered on top for per-request HTTP payments. NWC is how an agent controls a wallet (scoped permissions over Nostr, per [nwc.dev](https://nwc.dev)); Cashu is an ecash protocol for private micropayments that can act as the payment credential itself. satsforbots.com lists tools that work with sats over Lightning, including those that pay via NWC or Cashu — so "Lightning" in a listing can legitimately mean an L402 invoice, an NWC-backed payment, or a Cashu token, and each tool page names the exact path.
+
+### Does satsforbots.com list stablecoin-only tools like x402?
+
+No. The directory covers tools that work with sats over Lightning, including NWC and Cashu paths; x402 and MPP are covered on the [Learn](https://satsforbots.com/learn/) page as context, and directories like [402 Index](https://satsforbots.com/tool/402-index/) track both families side by side. Built something Lightning-paid? [Submit it](https://satsforbots.com/submit/) for a check.
