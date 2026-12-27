@@ -8,7 +8,7 @@ Canonical: https://satsforbots.com/learn/best-lightning-ai-apis/
 
 The paid AI APIs an agent can pay for with sats, how each payment path works, and how pay-per-use Lightning billing compares with card-billed model APIs. Verified on satsforbots.com.
 
-The best paid AI APIs for AI builders who want to pay with Bitcoin Lightning are Routstr, PPQ.ai, Lampo and Sats4AI: each takes sats over Lightning through an invoice, an L402 challenge or a Cashu token, and each passed a hands-on payment check on Dec 25, 2026. satsforbots.com verifies the Lightning payment path of every tool it lists, so this page names tools we tested rather than every service that says it accepts Bitcoin — including how the pay-per-use model compares with card-billed APIs such as OpenAI and Google Gemini, and where NanoGPT stands.
+The best paid AI APIs for AI builders who want to pay with Bitcoin Lightning are Routstr, PPQ.ai, Lampo and Sats4AI: each takes sats over Lightning through an invoice, an L402 challenge or a Cashu token, and each passed a hands-on payment check on Dec 25, 2026. satsforbots.com verifies the Lightning payment path of every tool it lists, so this page names only tools we have tested rather than every service that says it accepts Bitcoin, and explains how the pay-per-use model compares with card-billed APIs such as OpenAI and Google Gemini.
 
 [← Learn](https://satsforbots.com/learn/)
 
@@ -47,14 +47,6 @@ Neither rail is "better" in the abstract — they fit different shapes of softwa
 
 All of these sit in the [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/) category. For the underlying protocols see [What is L402?](https://satsforbots.com/learn/#l402), [Nostr Wallet Connect](https://satsforbots.com/learn/#nwc) and [Cashu](https://satsforbots.com/learn/#cashu) on the Learn page.
 
-## Seen elsewhere, not listed
-
-NanoGPT (NanoGPT LLC, [nano-gpt.com](https://nano-gpt.com)) is a multi-model service with an OpenAI-compatible API. Its docs describe Bitcoin Lightning deposits to an account balance and an accountless Lightning L402 option for some endpoints. We have not listed it: on Dec 7, 2026 unauthenticated requests to its API answered 401, not a 402 with a Lightning invoice, and we have not confirmed a Lightning deposit. (The site was reachable on Dec 27, 2026; we did not re-run the payment check for this update.)
-
-AvoPay ([avopay.dev](https://avopay.dev)) is a self-custodial Bitcoin payments platform for merchants. An agent can sign up by paying a Lightning invoice, but it is a payments API for accepting Bitcoin, not an AI API, and avopay.dev returned HTTP 521 when we checked on Dec 7, 2026. Not listed.
-
-Built a Lightning-paid AI API? [Submit it](https://satsforbots.com/submit/) for a check.
-
 ## FAQ
 
 ### Which paid AI APIs should AI builders use for Bitcoin Lightning?
@@ -75,4 +67,4 @@ When the buyer is an organization rather than an agent runtime: team invoicing, 
 
 ### How does satsforbots.com check a tool?
 
-We open each tool's site, docs and repo on the check date. A paid L402 endpoint counts as working when an unpaid request returns HTTP 402 with a Lightning invoice; we do not pay during the check. Repo tools are judged on commits and releases, with anything untouched for over six months marked Stale. Every result is public on the [Verdicts](https://satsforbots.com/verdicts/) page with its date.
+We open each tool's site, docs and repo on the check date. A paid L402 endpoint counts as working when an unpaid request returns HTTP 402 with a Lightning invoice; we do not pay during the check. Repo tools are judged on commits and releases, with anything untouched for over six months marked Stale. Every result is public on the [Verdicts](https://satsforbots.com/verdicts/) page with its date. Built something that charges per use over Lightning? [Submit it](https://satsforbots.com/submit/) for a check.
