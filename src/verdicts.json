@@ -189,6 +189,10 @@
     "tollbooth-dpyc": [
       "Working",
       "Site (tollbooth-dpyc.com), About page, hosted MCP catalog (mcps.tollbooth-dpyc.com) and sample repo (github.com/lonniev/tollbooth-sample, latest commit Dec 25, 2026) all up. Documents Nostr npub identity, out-of-band Lightning L402 credit-tranche top-ups, and per-tool FastMCP pricing."
+    ],
+    "hats-stuff": [
+      "Working",
+      "Dec 29, 2026: agent docs and live catalog API (GET /api/products returned 200 with sats prices); quote → order → BOLT11 invoice flow documented; no account or API key. Invoice not triggered, since it requires a real order with a delivery address."
     ]
   }
 }

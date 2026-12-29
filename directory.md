@@ -245,6 +245,11 @@ Decentralized bare-metal cloud compute marketplace (containers and VMs) billed p
 
 Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing
 
+[Marketplaces](https://satsforbots.com/category/marketplaces/)
+### [Hats & Stuff](https://satsforbots.com/tool/hats-stuff/)
+
+Shop selling made-to-order embroidered bitcoin hats and clothing, where AI agents can browse the catalog, get a price in sats and order by paying a plain Lightning BOLT11 invoice. No account, API key or L402 required.
+
 ## FAQ
 
 ### What does "metered" or pay-per-use billing mean on an L402 endpoint?

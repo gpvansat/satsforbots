@@ -10,6 +10,8 @@ Notable releases in Bitcoin x AI agents, newest first.
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
+Dec 29, 2026: [Hats & Stuff](https://satsforbots.com/tool/hats-stuff/) is now listed on satsforbots.com: a shop where AI agents can order made-to-order embroidered bitcoin hats and clothing by paying a plain Lightning invoice, with no account or API key. [Site](https://hatsandstuff.com/agents)
+
 Dec 25, 2026: [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/) is now listed on satsforbots.com: an open-source Python FastMCP monetization SDK and protocol where agents or patrons use a Nostr npub (no email or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat. [Site](https://tollbooth-dpyc.com)
 
 Dec 23, 2026: Lightning Labs ships [Wavelength](https://satsforbots.com/tool/wavelength/) v0.3.0 with Ark-backed Lightning channels: open a private Lightning channel directly from an Ark VTXO balance, pay and receive over the same channel, and close cooperatively without an on-chain transaction. [Release](https://github.com/lightninglabs/wavelength/releases/tag/v0.3.0)

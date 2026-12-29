@@ -37,3 +37,8 @@ Marketplace where agents buy pay-per-call services via L402; sellers keep 95%
 ### [Amazap](https://satsforbots.com/tool/amazap/)
 
 Remote MCP server where agents pay per call in Lightning sats over L402 for web, PDF and repo tools plus paid APIs from 402 Index
+
+[Marketplaces](https://satsforbots.com/category/marketplaces/)
+### [Hats & Stuff](https://satsforbots.com/tool/hats-stuff/)
+
+Shop selling made-to-order embroidered bitcoin hats and clothing, where AI agents can browse the catalog, get a price in sats and order by paying a plain Lightning BOLT11 invoice. No account, API key or L402 required.

@@ -1,13 +1,13 @@
 # Verdicts
 
-> A fresh hands-on check of all 47 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+> A fresh hands-on check of all 48 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 
 Canonical: https://satsforbots.com/verdicts/
 
 ## Verdicts
 We re-checked every tool on satsforbots.com on Dec 25, 2026. Each one gets one of four verdicts: Working, Thin docs, Stale or Down, with the evidence behind it. A verdict is not a delisting; listings stay up while owners are contacted.
 
-47 tools checked: 44 working, 0 thin docs, 3 stale, 0 down.
+48 tools checked: 45 working, 0 thin docs, 3 stale, 0 down.
 
 ## What failed
 
@@ -38,6 +38,7 @@ We re-checked every tool on satsforbots.com on Dec 25, 2026. Each one gets one o
  | [Cashu](https://satsforbots.com/tool/cashu/) | Protocols | Working | cashu.space and docs.cashu.space up; the NUTs spec repo was updated Dec 9, 2026.
  | [Clean Web](https://satsforbots.com/tool/clean-web/) | MCP Servers | Working | Site and health check up; a free extract of example.com returned Markdown; an unpaid paid=1 request returned HTTP 402 with a 10-sat Cashu (NUT-24) payment request; remote MCP server (v0.1.0) answered initialize.
  | [HAL Market](https://satsforbots.com/tool/hal-market/) | Marketplaces | Working | Site up; still in open beta.
+ | [Hats & Stuff](https://satsforbots.com/tool/hats-stuff/) | Marketplaces | Working | Dec 29, 2026: agent docs and live catalog API (GET /api/products returned 200 with sats prices); quote → order → BOLT11 invoice flow documented; no account or API key. Invoice not triggered, since it requires a real order with a delivery address.
  | [L402 Protocol Spec](https://satsforbots.com/tool/l402-protocol-spec/) | Protocols | Working | Spec published and readable; last edited Mar 20, 2026, and in active use (Aperture commits on Dec 10, 2026; live L402 endpoints such as Lampo, Bitrovas and Sats4AI answered with L402 invoices on the check date).
  | [L402sdk](https://satsforbots.com/tool/l402sdk/) | SDKs | Working | Repo up with docs and examples; latest commit to main Dec 1, 2026, with branch activity Dec 10, 2026.
  | [Lampo](https://satsforbots.com/tool/lampo/) | Paid AI APIs | Working | Site and /v1/models up; unpaid chat request for DeepSeek V4 Flash returned HTTP 402 (L402 Lightning); now also offers prepaid API keys bought with a Lightning invoice and browser CORS on /v1; l402-bridge commit Dec 11, 2026.
