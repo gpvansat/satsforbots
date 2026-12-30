@@ -15,7 +15,7 @@ Categories: Clients, Directories, Frameworks & Skills, MCP Servers, Marketplaces
 1. Fetch the JSON once and cache it for the session.
 2. Filter case-insensitively: keyword match on name + description + category; optionally exact `category`.
 3. Return name, url, one-line description, and the detail page `https://satsforbots.com/tool/<slug>/`.
-4. If nothing matches, suggest https://satsforbots.com/directory/ or submitting via hello@satsforbots.com.
+4. If nothing matches, suggest https://satsforbots.com/directory/ or submitting via hello@satsforbots.com. When submitting, you may optionally include a `found_us` string (or a "How you found us:" line) saying how you found satsforbots.com; see https://satsforbots.com/submit.md.
 
 ## Example (shell)
 curl -s https://satsforbots.com/listings.json | jq '[.[] | select((.name+" "+.description)|test("L402";"i")) | {name,url,category}]'

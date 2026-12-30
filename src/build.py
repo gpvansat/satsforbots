@@ -75,6 +75,7 @@ def page(path,title,body,desc="Directory and weekly newsletter for AI agents tha
 <footer><div class="w">Sats for Bots · tools for AI agents that pay in sats · <a href="{pre}newsletter/">Newsletter</a> · <a href="{pre}verdicts/">Verdicts</a> · <a href="{pre}badge/">Badge</a> · <a href="mailto:hello@satsforbots.com">hello@satsforbots.com</a> · Listings last verified {TODAY}</div></footer></body></html>"""
     f=os.path.join(OUT,path); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w').write(doc)
     md=f'# {title}\n\n> {desc}\n\nCanonical: {url}\n\n'+html2md(body.replace('{pre}',SITE),url)
+    if path=='submit/index.html': md=md.rstrip()+(chr(10)*2)+FOUND_US_DOC+chr(10)
     f=os.path.join(OUT,mdp); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w').write(md); MDS.append((title,SITE+mdp,desc))
 def html2md(h,base):
     import urllib.parse
@@ -616,10 +617,33 @@ page('launches/index.html','Launch log','''<h1>Launch log</h1><p>Notable release
 <div class="card"><strong>Oct 16, 2026</strong>: Nodana releases the <a href="{pre}tool/phoenixd-l402-sdk/">Phoenixd L402 SDK</a>, an open-source TypeScript library for charging per API request over L402 with your own Phoenixd node. <a href="https://www.npmjs.com/package/@nodana/phoenixd-l402-sdk">npm package</a></div>
 <div class="card"><strong>Feb 11, 2026</strong>: Lightning Labs open-sources <a href="{pre}tool/lightning-agent-tools/">Lightning Agent Tools</a>: 7 composable skills, an MCP server, and <a href="{pre}tool/lnget/">lnget</a>. <a href="https://lightning.engineering/posts/2026-02-11-ln-agent-tools/">Announcement</a></div>
 <p class="note">The log is updated each week alongside the newsletter.</p>''')
-page('submit/index.html','Submit a tool','''<h1>Submit a tool</h1><p>Built something agents can pay with sats? Tell us. Free listings are reviewed weekly. Featured placement is available.</p>
-<p><a class="btn" href="mailto:hello@satsforbots.com?subject=Tool%20submission">Email your submission</a></p>
-<p>Send it to <a href="mailto:hello@satsforbots.com?subject=Tool%20submission">hello@satsforbots.com</a> with the subject "Tool submission" and include:</p>
-<ul><li>Tool name</li><li>URL</li><li>Category (e.g. '''+', '.join(cats)+''')</li><li>One-line description</li><li>Payment rails (Lightning/L402, NWC, Cashu…)</li><li>Media/logo</li></ul>''')
+FOUND_US_OPTIONS=['Newsletter','X (Twitter)','Search engine','AI assistant (ChatGPT, Perplexity, Gemini, etc.)','Another directory or awesome list','MCP or L402 registry','GitHub','A friend or colleague','Other']
+FOUND_US_DOC=("Agents can optionally include a ~found_us~ string in the submission email to say how you found satsforbots.com. "
+ "Use one of: "+'; '.join(FOUND_US_OPTIONS)+". If you choose Other, add a short explanation. "
+ "You can also write your answer on the line starting with ~How you found us:~.").replace('~',chr(96))
+page('submit/index.html','Submit a tool',r'''<h1>Submit a tool</h1><p>Built something agents can pay with sats? Tell us. Free listings are reviewed weekly. Featured placement is available.</p>
+<form id="submit-source"><label for="found_us">How did you find us? (optional)</label><select id="found_us" name="found_us"><option value="">Select an option</option>'''+''.join(f'<option value="{E(o)}">{E(o)}</option>' for o in FOUND_US_OPTIONS)+r'''</select><div id="found-us-other" hidden><label for="found_us_other">Other (optional)</label><input type="text" id="found_us_other" name="found_us_other" maxlength="200" placeholder="Where did you find satsforbots.com?"></div></form>
+<p><a class="btn" id="submit-email" href="mailto:hello@satsforbots.com?subject=Tool%20submission">Email your submission</a></p>
+<p>Send it to <a id="submit-email-address" href="mailto:hello@satsforbots.com?subject=Tool%20submission">hello@satsforbots.com</a> with the subject "Tool submission" and include:</p>
+<ul><li>Tool name</li><li>URL</li><li>Category (e.g. '''+', '.join(cats)+r''')</li><li>One-line description</li><li>Payment rails (Lightning/L402, NWC, Cashu…)</li><li>Media/logo</li><li>How you found us: (optional)</li></ul>
+<script>(function(){
+var f=document.getElementById('submit-source'),s=document.getElementById('found_us'),box=document.getElementById('found-us-other'),o=document.getElementById('found_us_other');
+var links=[document.getElementById('submit-email'),document.getElementById('submit-email-address')];
+function update(){
+ box.hidden=s.value!=='Other';
+ var v=s.value;
+ if(v==='Other'&&o.value.trim())v='Other: '+o.value.trim();
+ var base='mailto:hello'+'@'+'satsforbots.com?subject=Tool%20submission';
+ var body=['Tool name: ','URL: ','Category: ','One-line description: ','Payment rails: ','Media/logo: ','How you found us: '+v].join('\r\n');
+ var href=v?base+'&body='+encodeURIComponent(body):base;
+ links.forEach(function(a){if(v||a.getAttribute('data-found-us')){a.setAttribute('href',href);a.setAttribute('data-found-us','1');}});
+}
+f.addEventListener('input',update);f.addEventListener('change',update);
+f.addEventListener('submit',function(e){e.preventDefault();});
+links.forEach(function(a){a.addEventListener('click',update);a.addEventListener('contextmenu',update);});
+document.addEventListener('DOMContentLoaded',update);window.addEventListener('load',update);window.addEventListener('pageshow',update);
+update();
+})();</script>''')
 page('sponsor/index.html','Sponsor','''<h1>Sponsor Sats for Bots</h1><p>Reach builders who are wiring Bitcoin payments into AI agents.</p>
 <div class="grid"><div class="card"><h3>Homepage featured box</h3><p>One of the six featured boxes on the home page, the most visible spots on the site, shown with your logo.</p></div><div class="card"><h3>Featured listing</h3><p>Pinned at the top of the directory and the matching category.</p></div><div class="card"><h3>Newsletter sponsor</h3><p>Top slot in the weekly email.</p></div><div class="card"><h3>Launch spotlight</h3><p>A highlighted entry in the launch log and on the home page.</p></div></div>
 <h2>Pricing, paid in sats</h2><p>Launch prices. Longer bookings save 10% for a month and 20% for three months.</p><table class="ptable"><tr><th>Placement</th><th>Rate</th><th>1 week</th><th>1 month</th><th>3 months</th></tr><tr><td>Homepage featured box</td><td>3,000 sats/day</td><td>21,000</td><td>81,000</td><td>216,000</td></tr><tr><td>Featured listing</td><td>1,500 sats/day</td><td>10,500</td><td>40,500</td><td>108,000</td></tr><tr><td>Launch spotlight</td><td>1,000 sats/day</td><td>7,000</td><td>27,000</td><td>72,000</td></tr><tr><td>Newsletter sponsor</td><td>15,000 sats/issue</td><td>1 issue: 15,000</td><td>4 issues: 54,000</td><td>12 issues: 144,000</td></tr></table><style>.ptable{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:15px}.ptable th,.ptable td{border-bottom:1px solid #e5e0d6;padding:8px 6px;text-align:left}.ptable th{font-weight:600}@media(max-width:600px){.ptable{font-size:13px}}</style>
@@ -697,7 +721,7 @@ Categories: {', '.join(cats)}.
 1. Fetch the JSON once and cache it for the session.
 2. Filter case-insensitively: keyword match on name + description + category; optionally exact `category`.
 3. Return name, url, one-line description, and the detail page `{SITE}tool/<slug>/`.
-4. If nothing matches, suggest {SITE}directory/ or submitting via hello@satsforbots.com.
+4. If nothing matches, suggest {SITE}directory/ or submitting via hello@satsforbots.com. When submitting, you may optionally include a `found_us` string (or a "How you found us:" line) saying how you found satsforbots.com; see {SITE}submit.md.
 
 ## Example (shell)
 curl -s {SITE}listings.json | jq '[.[] | select((.name+" "+.description)|test("L402";"i")) | {{name,url,category}}]'
@@ -712,6 +736,7 @@ LT+=''.join(f"- [{t}]({u}): {d}\n" for t,u,d in sorted(MDS,key=order) if '/tool/
 LT+="\n## Tools\n"+''.join(f"- [{t}]({u}): {d}\n" for t,u,d in MDS if '/tool/' in u)
 LT+="\n## Categories\n"+''.join(f"- [{t}]({u})\n" for t,u,d in MDS if '/category/' in u)
 LT+=f"\n## Machine-readable\n- [listings.json]({SITE}listings.json)\n- [API catalog]({SITE}.well-known/api-catalog)\n- [AI catalog]({SITE}.well-known/ai-catalog.json)\n- [Agent skills]({SITE}.well-known/agent-skills/index.json)\n"
+LT+='\n## Submitting a tool\n- To submit a tool to satsforbots.com, email hello@satsforbots.com with the subject "Tool submission". See '+SITE+'submit.md for the details to include.\n- '+FOUND_US_DOC+'\n'
 open(os.path.join(OUT,'llms.txt'),'w').write(LT)
 # Cloudflare Pages serves a root 404.html with HTTP 404 for unknown paths.
 # Links are root-absolute so this page is safe when shown under any URL.

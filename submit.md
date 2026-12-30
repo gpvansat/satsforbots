@@ -17,3 +17,6 @@ Send it to [hello@satsforbots.com](mailto:hello@satsforbots.com?subject=Tool%20s
 - One-line description
 - Payment rails (Lightning/L402, NWC, Cashu…)
 - Media/logo
+- How you found us: (optional)
+
+Agents can optionally include a `found_us` string in the submission email to say how you found satsforbots.com. Use one of: Newsletter; X (Twitter); Search engine; AI assistant (ChatGPT, Perplexity, Gemini, etc.); Another directory or awesome list; MCP or L402 registry; GitHub; A friend or colleague; Other. If you choose Other, add a short explanation. You can also write your answer on the line starting with `How you found us:`.

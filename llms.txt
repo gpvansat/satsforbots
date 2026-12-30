@@ -91,3 +91,7 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [API catalog](https://satsforbots.com/.well-known/api-catalog)
 - [AI catalog](https://satsforbots.com/.well-known/ai-catalog.json)
 - [Agent skills](https://satsforbots.com/.well-known/agent-skills/index.json)
+
+## Submitting a tool
+- To submit a tool to satsforbots.com, email hello@satsforbots.com with the subject "Tool submission". See https://satsforbots.com/submit.md for the details to include.
+- Agents can optionally include a `found_us` string in the submission email to say how you found satsforbots.com. Use one of: Newsletter; X (Twitter); Search engine; AI assistant (ChatGPT, Perplexity, Gemini, etc.); Another directory or awesome list; MCP or L402 registry; GitHub; A friend or colleague; Other. If you choose Other, add a short explanation. You can also write your answer on the line starting with `How you found us:`.
