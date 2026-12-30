@@ -8,8 +8,8 @@ in Bitcoin Lightning.
 - No authentication, no payments, no user data, no writes, no cookies, no caller logging.
 - It only reads public satsforbots.com data at request time and returns it.
 
-**This server is not deployed yet.** A `wrangler.toml` is present for local development and for
-`wrangler deploy --dry-run` only.
+**Deployed on 2026-12-30** at https://mcp.satsforbots.com/mcp (Cloudflare Worker version
+`1a30077d-6b4b-4b49-a8bd-54e15736ec96`).
 
 ## Tools
 
@@ -54,7 +54,7 @@ Invalid status returns an error listing the four valid values.
 
 ## Data sources (live public data, no bundled copy)
 
-Fetched at request time with a 1 hour cache (`caches.default`, keyed by source URL):
+Fetched at request time with a 10 second timeout and a 1 hour cache (`caches.default`, keyed by source URL). Responses that fail to parse are not cached:
 
 1. `https://satsforbots.com/listings.json` — the directory listings (name, url, category,
    description, slug, cslug, logo).
@@ -97,5 +97,4 @@ npx wrangler deploy --dry-run   # build only, never a real deploy
 
 ## Registry entry
 
-`server.json` is a **DRAFT**. The namespace `com.satsforbots` must be verified by Gerrit, and the
-remote URL is a placeholder until the Worker is deployed. Do not submit it anywhere.
+`server.json` is a **DRAFT** and contains the live remote URL. The namespace `com.satsforbots` must be verified by Gerrit. Do not submit it anywhere without Gerrit's approval.

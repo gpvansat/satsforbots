@@ -220,6 +220,57 @@ check(
 check("parser: unknown verdict values are skipped", synthetic.rows.size === 1, String(synthetic.rows.size));
 check("parser: category and verdict are extracted", pipeRow.category === "Protocols" && pipeRow.verdict === "Working");
 
+// Fetch timeout and cache validation, using mocked fetch and cache.
+{
+  const { loadDirectory, fetchToolPageMarkdown, LISTINGS_URL, VERDICTS_URL, TOOL_MD_URL } = await import("../src/data.ts");
+  const savedFetch = globalThis.fetch;
+  const savedCaches = Object.getOwnPropertyDescriptor(globalThis, "caches");
+  const store = new Map();
+  let upstream = new Map();
+  let signals = [];
+  Object.defineProperty(globalThis, "caches", {
+    configurable: true,
+    value: {
+      default: {
+        match: async (key) => store.has(key.url) ? new Response(store.get(key.url)) : undefined,
+        put: async (key, response) => { store.set(key.url, await response.text()); },
+        delete: async (key) => store.delete(key.url),
+      },
+    },
+  });
+  globalThis.fetch = async (url, init) => {
+    signals.push(init?.signal);
+    return new Response(upstream.get(url) ?? "not found", { status: upstream.has(url) ? 200 : 404 });
+  };
+  try {
+    const toolUrl = TOOL_MD_URL("cashu");
+    upstream = new Map([[LISTINGS_URL, "<html>error</html>"], [VERDICTS_URL, "<html>error</html>"], [toolUrl, "<html>error</html>"]]);
+    let failed = false;
+    try { await loadDirectory(); } catch { failed = true; }
+    check("fetch: unparseable listings fail and are not cached", failed && !store.has(LISTINGS_URL));
+
+    upstream.set(LISTINGS_URL, listingsText);
+    const degraded = await loadDirectory();
+    check("fetch: unparseable verdicts are not cached", !store.has(VERDICTS_URL) && degraded.tools.every((t) => t.verdict === null));
+    check("fetch: valid listings are cached", store.get(LISTINGS_URL) === listingsText);
+
+    const badPage = await fetchToolPageMarkdown("cashu");
+    check("fetch: unparseable tool page is not cached", badPage === null && !store.has(toolUrl));
+
+    upstream.set(VERDICTS_URL, verdictsText);
+    upstream.set(toolUrl, fixture("tool-cashu.md"));
+    store.set(LISTINGS_URL, "not json");
+    const recovered = await loadDirectory();
+    check("fetch: recovers on the next request after an unparseable response", recovered.tools.length === listings.length && store.get(LISTINGS_URL) === listingsText && store.get(VERDICTS_URL) === verdictsText);
+    check("fetch: valid tool page is cached", (await fetchToolPageMarkdown("cashu")) === fixture("tool-cashu.md") && store.has(toolUrl));
+    check("fetch: outbound requests carry a timeout signal", signals.length > 0 && signals.every((s) => s instanceof AbortSignal));
+  } finally {
+    globalThis.fetch = savedFetch;
+    if (savedCaches) Object.defineProperty(globalThis, "caches", savedCaches);
+    else delete globalThis.caches;
+  }
+}
+
 /* ------------------- Part 2: wrangler dev smoke test ------------------- */
 
 let PORT = Number(process.env.SMOKE_PORT || 0);

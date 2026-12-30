@@ -355,21 +355,31 @@ export function buildToolDetail(
 }
 
 /* ------------------------------------------------------------------ */
-/* Network layer (Workers only; never imported by the unit tests).    */
+/* Network layer (Workers cache and fetch).                          */
 /* ------------------------------------------------------------------ */
 
-async function fetchCachedText(url: string): Promise<string> {
+async function fetchCachedText<T>(url: string, parse: (text: string) => T): Promise<T> {
   const cache = caches.default;
   const key = new Request(url, { method: "GET" });
   const hit = await cache.match(key);
   if (hit) {
-    return await hit.text();
+    const cached = await hit.text();
+    try {
+      return parse(cached);
+    } catch {
+      await cache.delete(key);
+    }
   }
-  const res = await fetch(url, { headers: { accept: "text/markdown, text/plain, application/json, */*" } });
+  const res = await fetch(url, {
+    headers: { accept: "text/markdown, text/plain, application/json, */*" },
+    signal: AbortSignal.timeout(10000),
+  });
   if (!res.ok) {
     throw new Error(`upstream ${res.status} for ${url}`);
   }
   const text = await res.text();
+  // Validate before caching so an unparseable response cannot persist for an hour.
+  const parsed = parse(text);
   const toCache = new Response(text, {
     headers: {
       "content-type": "text/plain; charset=utf-8",
@@ -377,18 +387,23 @@ async function fetchCachedText(url: string): Promise<string> {
     },
   });
   await cache.put(key, toCache);
-  return text;
+  return parsed;
 }
 
 /** Load listings + verdicts. Throws only when listings are unavailable. */
 export async function loadDirectory(): Promise<{ tools: Tool[]; date: string | null }> {
-  const listingsText = await fetchCachedText(LISTINGS_URL);
-  const listings = parseListings(listingsText);
+  const listings = await fetchCachedText(LISTINGS_URL, parseListings);
 
   let rows = new Map<string, VerdictRow>();
   let date: string | null = null;
   try {
-    const parsed = parseVerdictsMarkdown(await fetchCachedText(VERDICTS_URL));
+    const parsed = await fetchCachedText(VERDICTS_URL, (text) => {
+      const verdicts = parseVerdictsMarkdown(text);
+      if (verdicts.rows.size === 0) {
+        throw new Error("verdicts.md contained no usable entries");
+      }
+      return verdicts;
+    });
     rows = parsed.rows;
     date = parsed.date;
   } catch {
@@ -402,7 +417,12 @@ export async function loadDirectory(): Promise<{ tools: Tool[]; date: string | n
 export async function fetchToolPageMarkdown(slug: string): Promise<string | null> {
   try {
     if (!/^[A-Za-z0-9_-]+$/.test(slug)) return null;
-    return await fetchCachedText(TOOL_MD_URL(slug));
+    return await fetchCachedText(TOOL_MD_URL(slug), (text) => {
+      if (parseToolPageDate(text) === null) {
+        throw new Error("tool page markdown contained no verification date");
+      }
+      return text;
+    });
   } catch {
     return null;
   }

@@ -6,5 +6,5 @@
   "version": "0.1.0",
   "websiteUrl": "https://satsforbots.com/",
   "repository": { "url": "https://github.com/gpvansat/satsforbots", "source": "github", "subfolder": "mcp" },
-  "remotes": [ { "type": "streamable-http", "url": "https://REPLACE-AFTER-DEPLOY.invalid/mcp" } ]
+  "remotes": [ { "type": "streamable-http", "url": "https://mcp.satsforbots.com/mcp" } ]
 }

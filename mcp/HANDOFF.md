@@ -1,5 +1,19 @@
 # HANDOFF — satsforbots-directory MCP server
 
+## Current deployment status
+
+**Deployed on 2026-12-30** at https://mcp.satsforbots.com/mcp.
+Worker: `satsforbots-directory`; custom domain: `mcp.satsforbots.com`;
+Cloudflare version: `1a30077d-6b4b-4b49-a8bd-54e15736ec96`.
+
+Before deployment, outbound fetches were given a 10 second timeout, and responses that fail to
+parse are no longer cached. Type checking passed and all 47 tests passed. Live MCP checks confirmed
+the 4 tools, 48 directory entries, the 3 Stale tools, and `get_tool` for `hats-stuff`.
+`server.json` now contains the live URL. The server has not been submitted to any registry or npm.
+
+The sections below record the earlier handoff and its state at that time; this status supersedes
+their statements that the server was not deployed.
+
 ## Branch and commits
 
 - **Branch:** `hermes/mcp-directory-server` (created from `origin/main` at `dc20874`)
@@ -142,7 +156,7 @@ parses the `text/event-stream` `data:` line, and always kills the dev server (ve
 
 ## Unfinished / for Gerrit and Charles
 
-- Deployment (deliberately not done), namespace verification for `com.satsforbots`, and the real
-  remote URL in `server.json`.
+- Namespace verification for `com.satsforbots`, and approval from Gerrit before any registry
+  submission. Deployment and updating the remote URL in `server.json` were completed on 2026-12-30.
 - No bugs were noticed in files outside `mcp/`; nothing outside `mcp/` was modified. Root files were
   read only to build the fixtures.
