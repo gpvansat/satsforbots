@@ -10,3 +10,5 @@
   Link: </listings.json>; rel="service-desc"; type="application/json"
   Link: </llms.txt>; rel="describedby"; type="text/plain"
   Link: </index.md>; rel="alternate"; type="text/markdown"
+/.well-known/mcp-registry-auth
+  Content-Type: text/plain; charset=utf-8

@@ -687,9 +687,13 @@ open(os.path.join(OUT,'_headers'),'w').write("""/
   Link: </listings.json>; rel="service-desc"; type="application/json"
   Link: </llms.txt>; rel="describedby"; type="text/plain"
   Link: </index.md>; rel="alternate"; type="text/markdown"
+/.well-known/mcp-registry-auth
+  Content-Type: text/plain; charset=utf-8
 """)
 open(os.path.join(OUT,'.nojekyll'),'w').write('')
 wk=os.path.join(OUT,'.well-known'); os.makedirs(os.path.join(wk,'agent-skills','find-lightning-agent-tools'),exist_ok=True)
+# MCP Registry domain verification; the corresponding private key is stored in Bitwarden.
+open(os.path.join(wk,'mcp-registry-auth'),'w').write('v=MCPv1; k=ed25519; p=gTSaoyujFyTi4pzAgCH8gi3yurByB6YzcXMmSTNM2t8=')
 open(os.path.join(wk,'api-catalog'),'w').write(json.dumps({"linkset":[{"anchor":SITE+"listings.json","item":[{"href":SITE+"listings.json","type":"application/json","title":"Sats for Bots directory dataset (read-only)"}],"service-desc":[{"href":SITE+"listings.json","type":"application/json"}],"service-doc":[{"href":SITE+"about-data/","type":"text/html"}],"status":[{"href":SITE+"listings.json"}]}]},indent=2))
 # ARD manifest: ai-catalog data model 1.0
 open(os.path.join(wk,'ai-catalog.json'),'w').write(json.dumps({
