@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.satsforbots/directory",
+  "title": "satsforbots.com directory",
+  "description": "Read-only search of the satsforbots.com directory of Lightning tools for AI agents.",
+  "version": "0.1.0",
+  "websiteUrl": "https://satsforbots.com/",
+  "repository": { "url": "https://github.com/gpvansat/satsforbots", "source": "github", "subfolder": "mcp" },
+  "remotes": [ { "type": "streamable-http", "url": "https://REPLACE-AFTER-DEPLOY.invalid/mcp" } ]
+}

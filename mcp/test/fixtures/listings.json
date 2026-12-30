@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Lightning Agent Tools",
+    "url": "https://github.com/lightninglabs/lightning-agent-tools",
+    "category": "Frameworks & Skills",
+    "description": "Lightning Labs' 7 open-source agent skills + MCP server to run a node, pay L402 APIs and host paid endpoints",
+    "slug": "lightning-agent-tools",
+    "cslug": "frameworks-skills",
+    "logo": "logos/lightning-labs.png"
+  },
+  {
+    "name": "L402 Protocol Spec",
+    "url": "https://github.com/lightninglabs/L402",
+    "category": "Protocols",
+    "description": "Specification for HTTP 402 Lightning payment authentication with macaroons",
+    "slug": "l402-protocol-spec",
+    "cslug": "protocols",
+    "logo": "logos/lightning-labs.png"
+  },
+  {
+    "name": "LangChainBitcoin",
+    "url": "https://github.com/lightninglabs/LangChainBitcoin",
+    "category": "Frameworks & Skills",
+    "description": "LangChain tools letting agents hold sats and pay L402 APIs",
+    "slug": "langchainbitcoin",
+    "cslug": "frameworks-skills",
+    "logo": "logos/lightning-labs.png"
+  },
+  {
+    "name": "Alby MCP Server",
+    "url": "https://github.com/getAlby/mcp",
+    "category": "MCP Servers",
+    "description": "MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect",
+    "slug": "alby-mcp-server",
+    "cslug": "mcp-servers",
+    "logo": "logos/alby.png"
+  },
+  {
+    "name": "Cashu",
+    "url": "https://cashu.space",
+    "category": "Protocols",
+    "description": "Chaumian ecash protocol on Bitcoin/Lightning used for private agent micropayments",
+    "slug": "cashu",
+    "cslug": "protocols",
+    "logo": "logos/cashu.png"
+  },
+  {
+    "name": "Sats4AI",
+    "url": "https://sats4ai.com",
+    "category": "Paid AI APIs",
+    "description": "42 paid L402 endpoints (SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video) or a remote MCP server, no account or API key. An empty request returns a 402 at the service's lowest price, so agents can see the cost before sending input.",
+    "slug": "sats4ai",
+    "cslug": "paid-ai-apis",
+    "logo": "logos/sats4ai.png"
+  },
+  {
+    "name": "Lightning Wallet MCP",
+    "url": "https://lightningfaucet.com/ai-agents/",
+    "category": "MCP Servers",
+    "description": "Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets",
+    "slug": "lightning-wallet-mcp",
+    "cslug": "mcp-servers",
+    "logo": "logos/lightning-wallet-mcp.png"
+  }
+]
