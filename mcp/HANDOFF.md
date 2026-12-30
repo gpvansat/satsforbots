@@ -14,8 +14,7 @@
   4. (final) — add HANDOFF.md
 
 Nothing was pushed to `main`; no merge, no force-push, no deploy, no npm publish, no registry
-submission, no posts. Only `mcp/` was touched. Commit identity used (repo-local):
-`Satsforbots (Hermes agent) <satsforbots-hermes@bot.satsforbots.com>`.
+submission, no posts. Only `mcp/` was touched. Commits use the Hermes agent's repo-local bot identity.
 
 ## `git diff --stat origin/main`
 
@@ -133,6 +132,13 @@ parses the `text/event-stream` `data:` line, and always kills the dev server (ve
    secrets or tokens in any committed file.
 8. **`wrangler dev --local`** is still accepted by wrangler 4.177.0 (verified), so the spec's command
    works as written.
+
+## Review fixes
+
+- Removed the bot email address from this document.
+- get_tool now explicitly validates the listing slug before building the tool Markdown URL.
+- The test script picks a free local port by default (override with SMOKE_PORT) and fails
+  immediately if wrangler dev exits. This replaces the fixed default port 8791 mentioned above.
 
 ## Unfinished / for Gerrit and Charles
 

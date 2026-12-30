@@ -401,6 +401,7 @@ export async function loadDirectory(): Promise<{ tools: Tool[]; date: string | n
 /** Tool page markdown for get_tool; null when it cannot be fetched. */
 export async function fetchToolPageMarkdown(slug: string): Promise<string | null> {
   try {
+    if (!/^[A-Za-z0-9_-]+$/.test(slug)) return null;
     return await fetchCachedText(TOOL_MD_URL(slug));
   } catch {
     return null;

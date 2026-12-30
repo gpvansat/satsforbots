@@ -12,6 +12,7 @@
  */
 import { readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
+import { createServer } from "node:net";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -221,7 +222,20 @@ check("parser: category and verdict are extracted", pipeRow.category === "Protoc
 
 /* ------------------- Part 2: wrangler dev smoke test ------------------- */
 
-const PORT = Number(process.env.SMOKE_PORT || 8791);
+let PORT = Number(process.env.SMOKE_PORT || 0);
+let devExited = false;
+
+async function choosePort() {
+  if (PORT) return;
+  PORT = await new Promise((resolve, reject) => {
+    const s = createServer();
+    s.once("error", reject);
+    s.listen(0, "127.0.0.1", () => {
+      const address = s.address();
+      s.close(() => resolve(address.port));
+    });
+  });
+}
 let dev = null;
 let devLog = "";
 
@@ -232,6 +246,8 @@ function startDev() {
     detached: true,
     stdio: ["ignore", "pipe", "pipe"],
   });
+  dev.on("exit", () => { devExited = true; });
+  dev.on("error", (err) => { devExited = true; devLog += String(err); });
   const collect = (chunk) => {
     devLog = (devLog + chunk.toString()).slice(-4000);
   };
@@ -242,6 +258,7 @@ function startDev() {
 async function waitForServer(timeoutMs = 90_000) {
   const started = Date.now();
   while (Date.now() - started < timeoutMs) {
+    if (devExited) throw new Error("wrangler dev exited before becoming ready");
     try {
       const res = await fetch(`http://127.0.0.1:${PORT}/`);
       if (res.ok) {
@@ -288,6 +305,7 @@ function stopDev() {
 }
 
 try {
+  await choosePort();
   startDev();
   const rootNote = await waitForServer();
   check("smoke: GET / returns the plain-text note", rootNote.includes("satsforbots-directory") && rootNote.includes("MCP endpoint: /mcp"));
