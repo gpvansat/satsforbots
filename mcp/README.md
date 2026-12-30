@@ -97,4 +97,7 @@ npx wrangler deploy --dry-run   # build only, never a real deploy
 
 ## Registry entry
 
-`server.json` is a **DRAFT** and contains the live remote URL. The namespace `com.satsforbots` must be verified by Gerrit. Do not submit it anywhere without Gerrit's approval.
+Published on 2026-12-30 to the official MCP Registry as `com.satsforbots/directory`, version
+`0.1.0`. See [the registry entry](https://registry.modelcontextprotocol.io/v0/servers?search=satsforbots).
+Domain ownership is verified by `https://satsforbots.com/.well-known/mcp-registry-auth`, which
+the site build generates.

@@ -1,5 +1,11 @@
 # HANDOFF — satsforbots-directory MCP server
 
+## Registry publication
+
+Published on 2026-12-30 to the official MCP Registry as `com.satsforbots/directory` version
+`0.1.0`, using HTTP domain verification. This supersedes earlier notes below that say
+`server.json` is a draft or that the server has not been submitted to any registry.
+
 ## Current deployment status
 
 **Deployed on 2026-12-30** at https://mcp.satsforbots.com/mcp.
