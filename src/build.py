@@ -13,6 +13,28 @@ VD=json.load(open(os.path.join(ROOT,'verdicts.json'))); VT=VD['tools']
 def fdate(d): return datetime.date.fromisoformat(d).strftime('%b %-d, %Y')
 VCLS={'Working':'ok','Thin docs':'thin','Stale':'stale','Down':'down'}
 def vpill(v): return f'<span class="vd vd-{VCLS[v]}">{E(v)}</span>'
+SCLS={'Working':'working','Thin docs':'amber','Stale':'amber','Down':'down'}
+SL_MD={}
+def vchecked(sl):
+ v=VT[sl]
+ # Optional future per-tool check timestamp is the third element.
+ if len(v)>2 and isinstance(v[2],str) and v[2]: return v[2]
+ if len(v)>2 and isinstance(v[2],dict) and v[2].get('checked'): return v[2]['checked']
+ return VERIFIED.get(sl,VD['checked'])
+def status_light(sl,kind='card'):
+ v=VT[sl][0]; c=vchecked(sl)
+ dt=datetime.datetime.fromisoformat(c.replace('Z','+00:00'))
+ label=f"{v} · checked {dt.strftime('%b %-d')}"
+ title=f"{v} · checked {dt.strftime('%b %-d, %Y')}"
+ out=(f'<span class="sl sl-{kind}" data-checked="{E(c)}" role="img" aria-label="{E(title)}" title="{E(title)}">'
+      f'<span class="dot {SCLS[v]}" aria-hidden="true"></span><span class="sl-t">{E(label)}</span></span>')
+ # Generated Markdown keeps its previous format.
+ if kind=='card': SL_MD[out]=''
+ elif kind=='tool': SL_MD[out]=f'{vpill(v)} <span style="color:#666">checked {fdate(VERIFIED.get(sl,VD["checked"]))}</span>'
+ else: SL_MD[out]=vpill(v)
+ return out
+SLJS=r"""(function(){function u(){var n=new Date(),z=function(x){return(x<10?'0':'')+x},k=function(d){return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};document.querySelectorAll('.sl').forEach(function(s){var c=s.dataset.checked,t=Date.parse(c),a=n-t,d=s.firstElementChild,l=s.lastElementChild,ok=a>=0&&a<864e5;d.classList.toggle('fresh',ok&&d.classList.contains('working'));var today=ok&&(c.length==10?c:k(new Date(t)))==k(n),v=s.title.split(' · ')[0],txt=v+' · '+(today?'checked today':'checked '+s.title.split(' · checked ')[1].split(',')[0]);l.textContent=txt;var al=today?txt:s.title;s.setAttribute('aria-label',al)})}window.slUpdate=u;u();setInterval(u,6e4)})()"""
+assert len(SLJS.encode())<1024
 BADGE_SVG='https://satsforbots.com/badge/listed.svg'
 def badge_snips(sl):
     u=f'{SITE}tool/{sl}/'
@@ -58,7 +80,13 @@ form input,form textarea,form select{width:100%;padding:.6rem;border:1px solid #
 @media (max-width:420px){.tlogo,.flogo{width:40px;height:40px;flex-basis:40px}.tlogo-lg{width:56px;height:56px;flex-basis:56px}.feat .sale{font-size:.68rem;padding:.16rem .5rem;top:6px;right:6px}}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid #e7e3da;padding:.5rem;text-align:left;vertical-align:top}
 .vd{display:inline-block;border-radius:99px;padding:.05rem .6rem;font-size:.82rem;font-weight:700;white-space:nowrap}.vd-ok{background:#e6f4ea;color:#1e6b34}.vd-thin{background:#fff3e3;color:#8a4200}.vd-stale{background:#f1efe9;color:#5c574c}.vd-down{background:#fde8e6;color:#a1271b}
-.snip{margin:.6rem 0}.snip .sh{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.25rem}.snip pre{margin:0;background:#111;color:#f3f3f3;border-radius:8px;padding:.7rem .9rem;overflow-x:auto;font-size:.82rem;white-space:pre-wrap;word-break:break-all}.cp{padding:.25rem .7rem;font-size:.82rem}.badgebox{background:#fff;border:1px solid #e7e3da;border-radius:10px;padding:1rem;margin:1.5rem 0}.badgebox img{display:block;margin:.3rem 0 .6rem}"""
+.snip{margin:.6rem 0}.snip .sh{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.25rem}.snip pre{margin:0;background:#111;color:#f3f3f3;border-radius:8px;padding:.7rem .9rem;overflow-x:auto;font-size:.82rem;white-space:pre-wrap;word-break:break-all}.cp{padding:.25rem .7rem;font-size:.82rem}.badgebox{background:#fff;border:1px solid #e7e3da;border-radius:10px;padding:1rem;margin:1.5rem 0}.sl{display:inline-flex;align-items:center;gap:.45em;font-size:.8rem;vertical-align:middle;line-height:1.4;font-weight:400;color:#666;white-space:nowrap}.card>.sl{display:flex;margin-top:.5rem}.sl-tool{display:flex;margin:.1rem 0 .2rem}
+.sl .dot{display:inline-block;flex:0 0 7px;width:7px;height:7px;border-radius:50%}.dot.working{background:#00856a}.dot.amber{background:#cf8c00}.dot.down{background:#cc4416}
+@keyframes sl-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,133,106,.3)}50%{transform:scale(1.2);box-shadow:0 0 4px 3px rgba(0,133,106,0)}}
+@media (prefers-reduced-motion:no-preference){.dot.working.fresh{animation:sl-pulse 2.4s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){.sl .dot,.sl .dot.working.fresh{animation:none;transform:none;box-shadow:none}}
+.badgebox img{display:block;margin:.3rem 0 .6rem}"""
+SL_RE=re.compile(r'<span class="sl sl-(?:card|tool|verdict)" data-checked="[^"]*" role="img" aria-label="[^"]*" title="[^"]*"><span class="dot [^"]*" aria-hidden="true"></span><span class="sl-t">[^<]*</span></span>')
 CSS_V=hashlib.md5(CSS.encode()).hexdigest()[:8]
 def page(path,title,body,desc="Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.",og="og-image.png"):
     pre='/'  # root-absolute so unknown paths cannot multiply relative links
@@ -73,12 +101,15 @@ def page(path,title,body,desc="Directory and weekly newsletter for AI agents tha
 <meta property="og:image" content="{SITE}{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}{og}"><meta name="twitter:title" content="{E(title)} · Sats for Bots"><meta name="twitter:description" content="{E(desc)}"><link rel="alternate" type="text/markdown" href="/{mdp}"><link rel="api-catalog" href="/.well-known/api-catalog"><link rel="describedby" type="application/json" href="/.well-known/ai-catalog.json"><link rel="service-desc" type="application/json" href="/listings.json"><link rel="describedby" type="text/plain" href="/llms.txt"><link rel="stylesheet" href="{pre}style.css?v={CSS_V}"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="icon" href="{pre}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{pre}apple-touch-icon.png"></head><body>
 <header><div class="w"><a class="logo" href="/"><img src="{pre}logo.svg" alt="" width="32" height="32">Sats for Bots</a>{nav}</div></header><main class="w">{body.replace('{pre}',pre)}</main>
 <footer><div class="w">Sats for Bots · tools for AI agents that pay in sats · <a href="{pre}newsletter/">Newsletter</a> · <a href="{pre}verdicts/">Verdicts</a> · <a href="{pre}badge/">Badge</a> · <a href="mailto:hello@satsforbots.com">hello@satsforbots.com</a> · Listings last verified {TODAY}</div></footer></body></html>"""
+    if 'class="sl' in body: doc=doc.replace('</body>','<script>'+SLJS+'</script></body>')
     f=os.path.join(OUT,path); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w').write(doc)
     md=f'# {title}\n\n> {desc}\n\nCanonical: {url}\n\n'+html2md(body.replace('{pre}',SITE),url)
     if path=='submit/index.html': md=md.rstrip()+(chr(10)*2)+FOUND_US_DOC+chr(10)
     f=os.path.join(OUT,mdp); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w').write(md); MDS.append((title,SITE+mdp,desc))
 def html2md(h,base):
     import urllib.parse
+    # Preserve the existing Markdown format used by the MCP server and other agents.
+    h=SL_RE.sub(lambda m:SL_MD[m.group(0)],h)
     h=re.sub(r'<script.*?</script>','',h,flags=re.S); h=re.sub(r'<button.*?</button>','',h,flags=re.S); h=re.sub(r'<form.*?</form>','',h,flags=re.S); h=re.sub(r'<(select|style).*?</\1>','',h,flags=re.S)
     h=re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>',lambda m:f'[{re.sub("<[^>]+>","",m.group(2))}]({urllib.parse.urljoin(base,m.group(1))})',h,flags=re.S)
     for n in (1,2,3): h=re.sub(rf'<h{n}[^>]*>(.*?)</h{n}>',lambda m,n=n:'\n'+'#'*(n if n>1 else 2)+' '+m.group(1)+'\n',h,flags=re.S)
@@ -108,9 +139,9 @@ def logo_img(x, cls='tlogo', size=48):
     lf=logo_file(x['slug'])
     return f'<img class="{cls}" src="{{pre}}logos/{lf}" alt="" width="{size}" height="{size}">' if lf else ''
 def feat_card(x):
-    return f'<div class="card feat"><a class="sale" href="{{pre}}sponsor/">⚡ Slot for sale</a><div class="fhead">{logo_img(x,"flogo")}</div><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3><div>{E(x["description"])}</div></div>'
+    return f'<div class="card feat"><a class="sale" href="{{pre}}sponsor/">⚡ Slot for sale</a><div class="fhead">{logo_img(x,"flogo")}</div><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3><div>{E(x["description"])}</div>{status_light(x["slug"])}</div>'
 def card(x):
-    return f'<div class="card"><div class="chead">{logo_img(x)}<div><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3></div></div><div>{E(x["description"])}</div></div>'
+    return f'<div class="card"><div class="chead">{logo_img(x)}<div><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a><h3><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></h3></div></div><div>{E(x["description"])}</div>{status_light(x["slug"])}</div>'
 SIGNUP='''<div class="box"><h2 style="margin-top:0">Get the weekly Sats for Bots brief</h2><p>New L402 tools, paid agent APIs and launches. One email a week.</p>
 <form action="https://buttondown.com/api/emails/embed-subscribe/gvansit" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/gvansit','popupwindow')"><input type="email" name="email" id="bd-email" required placeholder="you@example.com" aria-label="Email"><input type="hidden" value="1" name="embed"> <button type="submit">Subscribe</button></form>
 <small>Free. Unsubscribe anytime. Powered by Buttondown.</small></div>'''
@@ -125,7 +156,7 @@ for x in L:
     lf=logo_file(x['slug'])
     x['logo']=('logos/'+lf) if lf else ''
     if lf: shutil.copy(os.path.join(ROOT,'logos',lf),os.path.join(OUT,'logos',lf))
-open(os.path.join(OUT,'listings.json'),'w').write(json.dumps(L))
+open(os.path.join(OUT,'listings.json'),'w').write(json.dumps([dict(x,status=VT[x['slug']][0],checked=vchecked(x['slug'])) for x in L]))
 FEAT_NAMES=('Lightning Agent Tools','barkget','Alby MCP Server','Routstr','402 Index','Aperture')
 _byname={x['name']:x for x in L}
 feat=[_byname[n] for n in FEAT_NAMES]
@@ -145,10 +176,10 @@ page('index.html','Tools for AI agents that pay in Bitcoin',f'''<section class="
 opts=''.join(f'<option>{E(c)}</option>' for c in cats)
 page('directory/index.html','Directory',desc='Search and filter Lightning/L402 tools, wallets, MCP servers and paid APIs for AI agents.',body=f'''<h1>Directory</h1><p class="dirintro">satsforbots.com is a verified directory of tools that let AI agents pay with Bitcoin Lightning, including pay-per-use L402 APIs, MCP servers, SDKs, wallets and seller tools, and each tool page shows its real URL, payment rails and dated hands-on verdict. Use it to find a pay-per-use Lightning API and to check when its payment path was last verified before you build on it.</p><form class="filters" id="sf" toolname="search_tools" tooldescription="Search the Sats for Bots directory of Lightning/L402 tools for AI agents by keyword and optional category." onsubmit="event.preventDefault()"><input id="q" name="query" type="search" placeholder="Search tools…" aria-label="Search" toolparamdescription="Keyword to match against tool name, description and category, e.g. 'L402', 'wallet', 'MCP'.">
 <select id="c" name="category" aria-label="Category" toolparamdescription="Optional exact category name to filter by; empty for all."><option value="">All categories</option>{opts}</select></form>{sponsor_slot('featured')}<p id="n"></p><div class="grid" id="g">{"".join(map(card,L))}</div>
-<script>let D=[];const g=document.getElementById('g'),q=document.getElementById('q'),c=document.getElementById('c'),n=document.getElementById('n');
+<script>const SL={{}};document.querySelectorAll('#g .card').forEach(card=>{{const a=card.querySelector('h3 a'),s=card.querySelector('.sl');if(a&&s)SL[a.getAttribute('href').split('/')[2]]=s.outerHTML}});let D=[];const g=document.getElementById('g'),q=document.getElementById('q'),c=document.getElementById('c'),n=document.getElementById('n');
 const e=s=>s.replace(/[&<>"]/g,m=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[m]);
 function r(){{const t=q.value.toLowerCase(),k=c.value;const f=D.filter(x=>(!k||x.category==k)&&(x.name+' '+x.description+' '+x.category).toLowerCase().includes(t));
-n.textContent=f.length+' tools';g.innerHTML=f.map(x=>`<div class="card"><div class="chead">${{x.logo?`<img class="tlogo" src="/${{e(x.logo)}}" alt="" width="48" height="48">`:''}}<div><a class="tag" href="/category/${{x.cslug}}/">${{e(x.category)}}</a><h3><a href="/tool/${{x.slug}}/">${{e(x.name)}}</a></h3></div></div><div>${{e(x.description)}}</div></div>`).join('')}}
+n.textContent=f.length+' tools';g.innerHTML=f.map(x=>`<div class="card"><div class="chead">${{x.logo?`<img class="tlogo" src="/${{e(x.logo)}}" alt="" width="48" height="48">`:''}}<div><a class="tag" href="/category/${{x.cslug}}/">${{e(x.category)}}</a><h3><a href="/tool/${{x.slug}}/">${{e(x.name)}}</a></h3></div></div><div>${{e(x.description)}}</div>${{SL[x.slug]||''}}</div>`).join('')}};if(window.slUpdate)window.slUpdate()
 fetch('/listings.json').then(r=>r.json()).then(d=>{{D=d;const p=new URLSearchParams(location.search);if(p.get('c'))c.value=p.get('c');r()}});q.oninput=r;c.onchange=r;
 if(document.modelContext&&document.modelContext.registerTool){{document.modelContext.registerTool({{name:'search_tools',description:'Search the Sats for Bots directory of Lightning/L402 tools for AI agents.',inputSchema:{{type:'object',properties:{{query:{{type:'string',description:'Keyword'}},category:{{type:'string',description:'Optional category'}}}}}},async execute({{query='',category=''}}){{const d=D.length?D:await (await fetch('/listings.json')).json();const t=query.toLowerCase();return {{content:[{{type:'text',text:JSON.stringify(d.filter(x=>(!category||x.category==category)&&(x.name+' '+x.description+' '+x.category).toLowerCase().includes(t)).map(x=>({{name:x.name,url:x.url,category:x.category,description:x.description,page:'https://satsforbots.com/tool/'+x.slug+'/'}})))}}]}}}}}})}}</script><h2>FAQ</h2>
 <h3>What does "metered" or pay-per-use billing mean on an L402 endpoint?</h3>
@@ -166,7 +197,7 @@ for x in L:
     rel=[y for y in L if y['category']==x['category'] and y is not x]
     page(f'tool/{x["slug"]}/index.html',x['name'],f'''<p><a href="{{pre}}directory/">← Directory</a></p><div class="toolhead">{logo_img(x,"tlogo-lg",72)}<div><h1>{E(x["name"])}</h1><p><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a></p></div></div>
 <p style="font-size:1.15rem">{E(x["description"])}</p>{('<p class="note"><strong>Note:</strong> '+E(NOTES[x["slug"]])+((' <a href="'+E(NOTE_LINKS[x["slug"]])+'" rel="noopener" target="_blank">'+NOTE_LINK_LABEL.get(x["slug"],'Docs')+' ↗</a>') if x["slug"] in NOTE_LINKS else '')+'</p>') if x["slug"] in NOTES else ""}<p><a class="btn" href="{E(x["url"])}" rel="noopener" target="_blank">Visit {E(x["name"])} ↗</a></p>
-<table><tr><th>Website</th><td><a href="{E(x["url"])}">{E(x["url"])}</a>{"".join(f'<br><a href="{E(u)}">{E(u)}</a>' for u in EXTRA_URLS.get(x["slug"],[]))}</td></tr><tr><th>Category</th><td>{E(x["category"])}</td></tr><tr><th>Last verified</th><td>{VERIFIED.get(x["slug"],TODAY)}</td></tr><tr><th>Verdict</th><td>{vpill(VT[x["slug"]][0])} <span style="color:#666">checked {fdate(VERIFIED.get(x["slug"],VD["checked"]))}</span><br>{E(VT[x["slug"]][1])} <a href="{{pre}}verdicts/">All verdicts</a></td></tr></table>
+<table><tr><th>Website</th><td><a href="{E(x["url"])}">{E(x["url"])}</a>{"".join(f'<br><a href="{E(u)}">{E(u)}</a>' for u in EXTRA_URLS.get(x["slug"],[]))}</td></tr><tr><th>Category</th><td>{E(x["category"])}</td></tr><tr><th>Last verified</th><td>{VERIFIED.get(x["slug"],TODAY)}</td></tr><tr><th>Verdict</th><td>{status_light(x["slug"],"tool")}<br>{E(VT[x["slug"]][1])} <a href="{{pre}}verdicts/">All verdicts</a></td></tr></table>
 <div class="badgebox"><h2 style="margin-top:0;font-size:1.15rem">Add the badge to your README</h2><p>Built {E(x["name"])}? Show that it is listed on satsforbots.com. The badge links back to this page. <a href="{{pre}}badge/">About the badge</a></p><img src="{{pre}}badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28">{snip_block(x["slug"])}</div>{CPJS}
 {"<h2>Related</h2><div class='grid'>"+"".join(map(card,rel))+"</div>" if rel else ""}''',x['description'],og=f'og/{x["slug"]}.png')
     import og as _og; os.makedirs(os.path.join(OUT,'og'),exist_ok=True); _og.make(x['name'],x['category'],x['description'],os.path.join(OUT,'og',x['slug']+'.png'),os.path.join(ROOT,x['logo']) if x.get('logo') else None)
@@ -659,9 +690,9 @@ page('badge/index.html','Listed on Sats for Bots badge',desc='A README badge for
 <p>Not listed yet? <a href="{{pre}}submit/">Submit your tool</a>.</p>{CPJS}''')
 _order={'Down':0,'Stale':1,'Thin docs':2,'Working':3}
 _cnt={k:sum(1 for v in VT.values() if v[0]==k) for k in ('Working','Thin docs','Stale','Down')}
-_rows=''.join(f'<tr><td><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></td><td>{E(x["category"])}</td><td>{vpill(VT[x["slug"]][0])}</td><td>{E(VT[x["slug"]][1])}</td></tr>' for x in sorted(L,key=lambda x:(_order[VT[x["slug"]][0]],x["name"].lower())))
+_rows=''.join(f'<tr><td><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></td><td>{E(x["category"])}</td><td>{status_light(x["slug"],"verdict")}</td><td>{E(VT[x["slug"]][1])}</td></tr>' for x in sorted(L,key=lambda x:(_order[VT[x["slug"]][0]],x["name"].lower())))
 _failed=[x for x in L if VT[x['slug']][0]!='Working']
-_flist=''.join(f'<li><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a>: {vpill(VT[x["slug"]][0])} {E(VT[x["slug"]][1])}</li>' for x in sorted(_failed,key=lambda x:(_order[VT[x["slug"]][0]],x["name"].lower())))
+_flist=''.join(f'<li><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a>: {status_light(x["slug"],"verdict")} {E(VT[x["slug"]][1])}</li>' for x in sorted(_failed,key=lambda x:(_order[VT[x["slug"]][0]],x["name"].lower())))
 page('verdicts/index.html','Verdicts',desc=f'A fresh hands-on check of all {len(L)} Lightning tools on satsforbots.com: what works, what is stale and what is down.',body=f'''<h1>Verdicts</h1><p>We re-checked every tool on satsforbots.com on {fdate(VD["checked"])}. Each one gets one of four verdicts: <strong>Working</strong>, <strong>Thin docs</strong>, <strong>Stale</strong> or <strong>Down</strong>, with the evidence behind it. A verdict is not a delisting; listings stay up while owners are contacted.</p>
 <p><strong>{len(L)} tools checked:</strong> {_cnt["Working"]} working, {_cnt["Thin docs"]} thin docs, {_cnt["Stale"]} stale, {_cnt["Down"]} down.</p>
 <h2 id="what-failed">What failed</h2>{('<ul>'+_flist+'</ul>') if _failed else '<p>Nothing failed this check.</p>'}
