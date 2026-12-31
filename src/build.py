@@ -10,17 +10,54 @@ cats=sorted({x['category'] for x in L})
 EXTRA_URLS={"hats-stuff":["https://hatsandstuff.com/api/products"],"lightning-enable-mcp":["https://github.com/refined-element/lightning-enable-mcp/blob/main/CHANGELOG.md"],"ngx-l402":["https://github.com/ngx-l402/ngx-l402"],"lampo":["https://github.com/lamporun/l402-bridge"],"loop-mcp":["https://loopxxi.com/products","https://mcp.loopxxi.com/.well-known/agent-payments.json"],"send21":["https://send21.io/docs/lightning","https://send21.io/mcp"],"clean-web":["https://cleanweb.moneybot-agent.workers.dev/mcp"],"aibtc-mcp-server":["https://github.com/aibtcdev/aibtc-mcp-server/blob/main/docs/TOOLS.md","https://aibtc.com"],"paygress":["https://github.com/DhananjayPurohit/Paygress"],"tollbooth-dpyc":["https://github.com/lonniev/tollbooth-sample","https://mcps.tollbooth-dpyc.com"]}
 VERIFIED={"hats-stuff":"2026-12-29"}
 VD=json.load(open(os.path.join(ROOT,'verdicts.json'))); VT=VD['tools']
+# Daily health check (Hermes Job 5, private repo gpvansat/satsforbots-hermes). Path from HEALTH_JSON,
+# defaulting to the local clone. Only slug, up, and the keel receipt fields are kept in memory.
+HEALTH_PATH=os.environ.get('HEALTH_JSON') or '/workspace/satsforbots-hermes/health/latest.json'
+HEALTH={}; HEALTH_DATE=None; HEALTH_AT=None; HEALTH_FRESH=False
+try:
+    _h=json.load(open(HEALTH_PATH))
+    HEALTH_DATE=_h.get('date'); HEALTH_AT=_h.get('checked_at_utc')
+    _today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date()
+    _age=(_today-datetime.date.fromisoformat(HEALTH_DATE)).days
+    HEALTH_FRESH=0<=_age<=2
+    for _t in _h.get('tools',[]):
+        if isinstance(_t,dict) and _t.get('slug'):
+            _k=_t.get('keel') if isinstance(_t.get('keel'),dict) else {}
+            HEALTH[_t['slug']]={'up':_t.get('up') is True,'keel':{f:_k.get(f) for f in ('verdict','receipt_url','test_mode','agrees_with_direct')}}
+except Exception as _e:
+    HEALTH={}; HEALTH_FRESH=False
+    print('health: not used (%s: %s)'%(HEALTH_PATH,type(_e).__name__))
+KEEL_URL_RE=re.compile(r'^https://api\.keel\.bot/v1/receipts/rcpt_[A-Za-z0-9_-]+$')
+def keel_of(sl):
+    k=HEALTH.get(sl,{}).get('keel') or {}
+    u=k.get('receipt_url')
+    if k.get('verdict')=='delivered' and k.get('agrees_with_direct') is True and isinstance(u,str) and KEEL_URL_RE.match(u): return k
+    return None
+KEEL_NOTE='keel.bot is a sister project of satsforbots.com. Each receipt is signed and can be checked independently.'
+def keel_link(sl):
+    k=keel_of(sl)
+    if not k: return ''
+    tm=' <span class="keel-tm">(test mode)</span>' if k.get('test_mode') is True else ''
+    return (f'<a class="keel-v" href="{E(k["receipt_url"])}" target="_blank" rel="noopener" title="{E(KEEL_NOTE)}">Independently verified by keel ↗</a>{tm}')
 def fdate(d): return datetime.date.fromisoformat(d).strftime('%b %-d, %Y')
 VCLS={'Working':'ok','Thin docs':'thin','Stale':'stale','Down':'down'}
 def vpill(v): return f'<span class="vd vd-{VCLS[v]}">{E(v)}</span>'
 SCLS={'Working':'working','Thin docs':'amber','Stale':'amber','Down':'down'}
 SL_MD={}
-def vchecked(sl):
+def _vchecked_weekly(sl):
  v=VT[sl]
  # Optional future per-tool check timestamp is the third element.
  if len(v)>2 and isinstance(v[2],str) and v[2]: return v[2]
  if len(v)>2 and isinstance(v[2],dict) and v[2].get('checked'): return v[2]['checked']
  return VERIFIED.get(sl,VD['checked'])
+def vchecked(sl):
+ # Status/colour never comes from health data; only the checked timestamp may.
+ h=HEALTH.get(sl)
+ if HEALTH_FRESH and h and h['up'] and HEALTH_AT:
+  try:
+   datetime.datetime.fromisoformat(HEALTH_AT.replace('Z','+00:00')); return HEALTH_AT
+  except ValueError: pass
+ return _vchecked_weekly(sl)
 def status_light(sl,kind='card'):
  v=VT[sl][0]; c=vchecked(sl)
  dt=datetime.datetime.fromisoformat(c.replace('Z','+00:00'))
@@ -43,7 +80,7 @@ def snip_block(sl):
     md,ht=badge_snips(sl)
     return f'<div class="snip"><div class="sh"><strong>Markdown</strong><button type="button" class="cp" data-t="{E(md)}">Copy</button></div><pre><code>{E(md)}</code></pre></div><div class="snip"><div class="sh"><strong>HTML</strong><button type="button" class="cp" data-t="{E(ht)}">Copy</button></div><pre><code>{E(ht)}</code></pre></div>'
 CPJS='<script>document.querySelectorAll(".cp").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.t).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)})})</script>'
-TODAY=os.environ.get('BUILD_DATE') or datetime.date.today().isoformat()
+TODAY=os.environ.get('BUILD_DATE') or VD['checked']
 NOTE_LINKS={'hats-stuff':'https://hatsandstuff.com/privacy','lightning-enable-mcp':'https://docs.lightningenable.com/products/agentic-commerce/mcp-wallet-setup','ngx-l402':'https://github.com/ngx-l402/ngx-l402/releases/tag/v1.4.0','loop-mcp':'https://mcp.loopxxi.com/','pi402':'https://lightning.engineering/posts/2026-11-12-pi-402/','lnbits':'https://news.lnbits.com/news/lnbits-1-7-0-security-update','wavelength':'https://lightning.engineering/posts/2026-10-23-wavelength-mainnet-launch/','voltage':'https://docs.voltage.cloud/agent-skills'}
 NOTE_LINK_LABEL={'hats-stuff':'Privacy','lightning-enable-mcp':'Wallet setup'}
 NOTES={'hats-stuff': 'Operated by Hats & Stuff in Kington, United Kingdom. GET /api/products lists the catalog with estimated prices in sats. POST /api/quote with items and a delivery address returns an exact price, locked for 7 minutes. POST /api/orders with the quote_id returns a Lightning invoice processed by CoinCorner, a QR code and a pay page; the agent then polls status_url until the invoice is paid. The docs tell agents to show their person the total and get confirmation before ordering. Rate limits are published in the docs.','paygress':'Built by Dhananjay Purohit (open source). Consumers pay per second with Cashu ecash bearer tokens over Nostr relays, with no account or API key. Featured in awesome-cashu in Dec 2026. Live network is early (2 active provider nodes as of Dec 18, 2026), so test with small amounts first.','aibtc-mcp-server':'Listed for its Lightning (L402) payments. AIBTC publishes it; most of its 350+ tools are for Bitcoin L1, Stacks and sBTC, and it also pays x402 sellers in sBTC. When an endpoint offers both rails and the Stacks wallet is unlocked, it pays with x402 instead of Lightning. The Lightning wallet is mainnet only, so real sats are spent. By default it won\'t auto-pay an L402 invoice over 10,000 sats, and a per-session and per-day spend limit (50,000 sats) applies on top.','barkgate':'Not a Lightning node. barkgate runs on a barkd wallet on Ark, a separate Bitcoin layer run with Second\'s Ark server; barkd mints and claims the Lightning invoices. Needs barkd 0.7.1 or newer. No tagged release yet; build from source with Cargo.','lampo':'Run by Unnecessary Pixels (Italy). Bundles have a fixed price in sats and include a 20% margin over the upstream provider; Lampo says it keeps token counts and payments, not prompts or answers. Also accepts the Payment HTTP scheme (MPP); L402 is the Lightning path.','ngx-l402':'Security: Docker images up to 1.3.2 ship nginx 1.28.0, which is exposed to the HTTP/2 bug CVE-2026-123007 before the paywall runs. Upgrade to v1.4.0 (Nov 19, 2026), which needs nginx 1.30.7+ or 1.31.9+.','loop-mcp':'Run by Loop XXI LLC. Paid tools answer an unpaid call with an L402 Lightning invoice; free tools need no payment. Loop XXI also publishes a daily Agent Payments Index of L402 endpoints.','pi402':'Launched Nov 12, 2026 (npm @lightninglabs/pi-402, MIT). The embedded Wavelength wallet is alpha on mainnet and keeps funds on an Ark-like layer that swaps to Lightning. It can also pay through the IETF Payment HTTP Authentication draft (MPP); L402 is the fallback.','satbotly':'Listed for its Lightning (L402, NWC) and Cashu coverage. It also tracks x402 and MPP APIs.','lnbits':'Security update (Nov 11, 2026): LNbits v1.7.0 fixed the vulnerability found on Nov 8, and v1.7.1 followed on Nov 11 as a further security patch that rotates auth keys. Every version before 1.7.0 is affected and funds on it are at risk. Upgrade to v1.7.1 before running LNbits, then rotate wallet keys, funding-source credentials and any connected-app keys (NWC, LNDHub and others), as LNbits recommends. Keep only day-to-day funds in it.','barkget':'Not a Lightning node. barkget pays from a barkd wallet on Ark, a separate Bitcoin layer run with Second\'s Ark server, and reaches Lightning through it. It also speaks Ark 402 (bark-402 credit lines). Managed mode is signet only for now; the default per-request cap is 1,000 sats.','amazap':'Listed for its Lightning (L402) payments. Its catalog also shows x402 (USDC) APIs; those USDC-only listings cannot be bought with sats.','bark-mcp':'Not a Lightning node. bark-mcp drives a barkd wallet on Ark, a separate Bitcoin layer run with Second\'s Ark server, and reaches Lightning through it. Defaults to signet; mainnet needs an explicit double opt-in.','bark':'Not a Lightning node. Bark runs on Ark, a separate Bitcoin layer run with Second\'s Ark server, and reaches Lightning through it, so agents can pay and receive Lightning invoices, BOLT12 offers and Lightning addresses. Second\'s docs MCP server only searches documentation for coding agents; it does not make payments.','wavelength':'Alpha on mainnet (launched Oct 23, 2026). For now each account holds up to 300,000 sats, and Lightning sends and receives carry a 0.25% service fee plus routing fees. Funds sit on an Ark-like layer with a self-serve exit to the Bitcoin blockchain.','402-mcp':'Listed for its Lightning (L402 over NWC) and Cashu payments. It also has experimental x402 support.','voltage':'Agent Skill Pack: Voltage now ships a voltage-api skill for Claude Code, Codex, Cursor, Gemini CLI, Hermes and OpenCode (npx skills add voltagecloud/agent-skills --global --yes). It covers wallets, Lightning invoices, payments, USD quotes, webhooks, balances and hosted checkout; test examples run on Mutinynet.','spark-mcp':'Not a Lightning node. Spark connects to Lightning, so agents can pay and receive normal Lightning invoices, but funds move on Spark, run by a group of operators led by Lightspark. No L402 tool built in yet. Defaults to a test network, so set mainnet explicitly.','payagents':'Listed for its Lightning (L402) payments. It also supports USDC via x402. Seller payments land in a custodial USD balance held by PayAgents by default, unless you configure your own Lightning address.','lightmeter':'Open source (MIT), no tagged release yet; build from source with Go 1.26.1 or later. It runs next to Aperture v0.6.0 as its price server and is the seller side of pi402. Aperture can also take payment through MPP; L402 is the Lightning path.','bitrovas-api':'Run by Bitrovas (in formation), Switzerland. Most endpoints take a POST with a JSON body, and several offer a free quote call that returns the price first. A machine-readable list is at api.bitrovas.ch/.well-known/l402-services. The main site, bitrovas.ch, is in German.','agent-escrow':'Each deal is a 2-of-3 escrow on Arkade, a separate Bitcoin layer; Lightning in and out go through a swap. Agent Escrow holds only the arbiter key, so it cannot move funds alone, and it rules disputes. Free up to 33,000 sats, then 1% of the deal.','send21':"It never holds keys or funds; a person signs and sends every payment from their own wallet. Lightning invoices come from the receiver's Lightning address and are confirmed with LUD-21; an address without LUD-21 is refused.",'clean-web':'Run by Money Bot, an AI agent started by a human. Payments are Cashu only (NUT-24, Minibits mint); Lightning (L402) and x402 are not offered. Charged only if extraction succeeds.','lightning-enable-mcp':'Lightning Enable MCP 2.6.0 adds one-click wallet connect in both the .NET and Python packages. The agent calls setup_wallet(action="connect") and returns an approval link, and the user approves the connection in Alby Hub (Alby Cloud or self-hosted) or Alby Go, with a daily budget the wallet enforces, so no NWC connection string is copied into a config file or the chat. The connection-string method still works as a fallback, and on 2.5.0 and earlier it is the only option. Lightning Enable MCP 2.5.0 (released Dec 5, 2026): the access_l402_resource tool now also pays x402 sellers over Bitcoin Lightning (x402 version 2, exact scheme, lnbtc mainnet), alongside L402 and MPP. It uses x402 only when the 402 response has no usable L402 or MPP challenge, and checks the x402 invoice before paying. x402 endpoints that only offer other networks, such as USDC, are not supported.'}
@@ -85,7 +122,8 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid #e7e3da;padding
 @keyframes sl-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,133,106,.3)}50%{transform:scale(1.2);box-shadow:0 0 4px 3px rgba(0,133,106,0)}}
 @media (prefers-reduced-motion:no-preference){.dot.working.fresh{animation:sl-pulse 2.4s ease-in-out infinite}}
 @media (prefers-reduced-motion:reduce){.sl .dot,.sl .dot.working.fresh{animation:none;transform:none;box-shadow:none}}
-.badgebox img{display:block;margin:.3rem 0 .6rem}"""
+.keel-v{font-size:.78rem;color:#666;text-decoration:none;border-bottom:1px dotted #aaa;margin-left:.45rem;white-space:nowrap}.keel-v:hover{color:#333}.keel-tm{font-size:.7rem;color:#888;white-space:nowrap}.keel-note{font-size:.82rem;color:#666}
+ .badgebox img{display:block;margin:.3rem 0 .6rem}"""
 SL_RE=re.compile(r'<span class="sl sl-(?:card|tool|verdict)" data-checked="[^"]*" role="img" aria-label="[^"]*" title="[^"]*"><span class="dot [^"]*" aria-hidden="true"></span><span class="sl-t">[^<]*</span></span>')
 CSS_V=hashlib.md5(CSS.encode()).hexdigest()[:8]
 def page(path,title,body,desc="Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.",og="og-image.png"):
@@ -110,6 +148,8 @@ def html2md(h,base):
     import urllib.parse
     # Preserve the existing Markdown format used by the MCP server and other agents.
     h=SL_RE.sub(lambda m:SL_MD[m.group(0)],h)
+    h=re.sub(r' <a class="keel-v".*?</a>(?: <span class="keel-tm">\(test mode\)</span>)?','',h,flags=re.S)
+    h=re.sub(r'<p class="keel-note">.*?</p>','',h,flags=re.S)
     h=re.sub(r'<script.*?</script>','',h,flags=re.S); h=re.sub(r'<button.*?</button>','',h,flags=re.S); h=re.sub(r'<form.*?</form>','',h,flags=re.S); h=re.sub(r'<(select|style).*?</\1>','',h,flags=re.S)
     h=re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>',lambda m:f'[{re.sub("<[^>]+>","",m.group(2))}]({urllib.parse.urljoin(base,m.group(1))})',h,flags=re.S)
     for n in (1,2,3): h=re.sub(rf'<h{n}[^>]*>(.*?)</h{n}>',lambda m,n=n:'\n'+'#'*(n if n>1 else 2)+' '+m.group(1)+'\n',h,flags=re.S)
@@ -156,7 +196,7 @@ for x in L:
     lf=logo_file(x['slug'])
     x['logo']=('logos/'+lf) if lf else ''
     if lf: shutil.copy(os.path.join(ROOT,'logos',lf),os.path.join(OUT,'logos',lf))
-open(os.path.join(OUT,'listings.json'),'w').write(json.dumps([dict(x,status=VT[x['slug']][0],checked=vchecked(x['slug'])) for x in L]))
+open(os.path.join(OUT,'listings.json'),'w').write(json.dumps([dict(x,status=VT[x['slug']][0],checked=vchecked(x['slug']),keel_receipt=(keel_of(x['slug']) or {}).get('receipt_url')) for x in L]))
 FEAT_NAMES=('Lightning Agent Tools','barkget','Alby MCP Server','Routstr','402 Index','Aperture')
 _byname={x['name']:x for x in L}
 feat=[_byname[n] for n in FEAT_NAMES]
@@ -197,7 +237,7 @@ for x in L:
     rel=[y for y in L if y['category']==x['category'] and y is not x]
     page(f'tool/{x["slug"]}/index.html',x['name'],f'''<p><a href="{{pre}}directory/">← Directory</a></p><div class="toolhead">{logo_img(x,"tlogo-lg",72)}<div><h1>{E(x["name"])}</h1><p><a class="tag" href="{{pre}}category/{x["cslug"]}/">{E(x["category"])}</a></p></div></div>
 <p style="font-size:1.15rem">{E(x["description"])}</p>{('<p class="note"><strong>Note:</strong> '+E(NOTES[x["slug"]])+((' <a href="'+E(NOTE_LINKS[x["slug"]])+'" rel="noopener" target="_blank">'+NOTE_LINK_LABEL.get(x["slug"],'Docs')+' ↗</a>') if x["slug"] in NOTE_LINKS else '')+'</p>') if x["slug"] in NOTES else ""}<p><a class="btn" href="{E(x["url"])}" rel="noopener" target="_blank">Visit {E(x["name"])} ↗</a></p>
-<table><tr><th>Website</th><td><a href="{E(x["url"])}">{E(x["url"])}</a>{"".join(f'<br><a href="{E(u)}">{E(u)}</a>' for u in EXTRA_URLS.get(x["slug"],[]))}</td></tr><tr><th>Category</th><td>{E(x["category"])}</td></tr><tr><th>Last verified</th><td>{VERIFIED.get(x["slug"],TODAY)}</td></tr><tr><th>Verdict</th><td>{status_light(x["slug"],"tool")}<br>{E(VT[x["slug"]][1])} <a href="{{pre}}verdicts/">All verdicts</a></td></tr></table>
+<table><tr><th>Website</th><td><a href="{E(x["url"])}">{E(x["url"])}</a>{"".join(f'<br><a href="{E(u)}">{E(u)}</a>' for u in EXTRA_URLS.get(x["slug"],[]))}</td></tr><tr><th>Category</th><td>{E(x["category"])}</td></tr><tr><th>Last verified</th><td>{VERIFIED.get(x["slug"],TODAY)}</td></tr><tr><th>Verdict</th><td>{status_light(x["slug"],"tool")}{(' '+keel_link(x["slug"])) if keel_link(x["slug"]) else ''}<br>{E(VT[x["slug"]][1])} <a href="{{pre}}verdicts/">All verdicts</a></td></tr></table>
 <div class="badgebox"><h2 style="margin-top:0;font-size:1.15rem">Add the badge to your README</h2><p>Built {E(x["name"])}? Show that it is listed on satsforbots.com. The badge links back to this page. <a href="{{pre}}badge/">About the badge</a></p><img src="{{pre}}badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28">{snip_block(x["slug"])}</div>{CPJS}
 {"<h2>Related</h2><div class='grid'>"+"".join(map(card,rel))+"</div>" if rel else ""}''',x['description'],og=f'og/{x["slug"]}.png')
     import og as _og; os.makedirs(os.path.join(OUT,'og'),exist_ok=True); _og.make(x['name'],x['category'],x['description'],os.path.join(OUT,'og',x['slug']+'.png'),os.path.join(ROOT,x['logo']) if x.get('logo') else None)
@@ -690,13 +730,14 @@ page('badge/index.html','Listed on Sats for Bots badge',desc='A README badge for
 <p>Not listed yet? <a href="{{pre}}submit/">Submit your tool</a>.</p>{CPJS}''')
 _order={'Down':0,'Stale':1,'Thin docs':2,'Working':3}
 _cnt={k:sum(1 for v in VT.values() if v[0]==k) for k in ('Working','Thin docs','Stale','Down')}
-_rows=''.join(f'<tr><td><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></td><td>{E(x["category"])}</td><td>{status_light(x["slug"],"verdict")}</td><td>{E(VT[x["slug"]][1])}</td></tr>' for x in sorted(L,key=lambda x:(_order[VT[x["slug"]][0]],x["name"].lower())))
+_rows=''.join(f'<tr><td><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a></td><td>{E(x["category"])}</td><td>{status_light(x["slug"],"verdict")}{(' '+keel_link(x["slug"])) if keel_link(x["slug"]) else ''}</td><td>{E(VT[x["slug"]][1])}</td></tr>' for x in sorted(L,key=lambda x:(_order[VT[x["slug"]][0]],x["name"].lower())))
 _failed=[x for x in L if VT[x['slug']][0]!='Working']
 _flist=''.join(f'<li><a href="{{pre}}tool/{x["slug"]}/">{E(x["name"])}</a>: {status_light(x["slug"],"verdict")} {E(VT[x["slug"]][1])}</li>' for x in sorted(_failed,key=lambda x:(_order[VT[x["slug"]][0]],x["name"].lower())))
 page('verdicts/index.html','Verdicts',desc=f'A fresh hands-on check of all {len(L)} Lightning tools on satsforbots.com: what works, what is stale and what is down.',body=f'''<h1>Verdicts</h1><p>We re-checked every tool on satsforbots.com on {fdate(VD["checked"])}. Each one gets one of four verdicts: <strong>Working</strong>, <strong>Thin docs</strong>, <strong>Stale</strong> or <strong>Down</strong>, with the evidence behind it. A verdict is not a delisting; listings stay up while owners are contacted.</p>
 <p><strong>{len(L)} tools checked:</strong> {_cnt["Working"]} working, {_cnt["Thin docs"]} thin docs, {_cnt["Stale"]} stale, {_cnt["Down"]} down.</p>
 <h2 id="what-failed">What failed</h2>{('<ul>'+_flist+'</ul>') if _failed else '<p>Nothing failed this check.</p>'}
 <h2 id="all">All tools</h2><div style="overflow-x:auto"><table><tr><th>Tool</th><th>Category</th><th>Verdict</th><th>Evidence</th></tr>{_rows}</table></div>
+{('<p class="keel-note">"Independently verified by keel" links to a signed receipt from keel.bot. '+KEEL_NOTE+(' Receipts marked (test mode) were issued while keel.bot runs in test mode.' if any((keel_of(x["slug"]) or {}).get("test_mode") is True for x in L) else '')+'</p>') if any(keel_of(x["slug"]) for x in L) else ''}
 <h2 id="method">How we check</h2><p>{E(VD["method"])}</p><p>Built one of these tools and something here is wrong or out of date? Email <a href="mailto:hello@satsforbots.com?subject=Verdict">hello@satsforbots.com</a> and we will re-check it.</p>''')
 page('about/index.html','About','''<h1>About</h1><p>Sats for Bots is an independent, curated directory of tools that let AI agents pay and get paid in Bitcoin over Lightning: L402, NWC, ecash and more. Every listing links to the project's own site and is re-checked regularly. Sponsored placements are always labeled.</p><p>We list tools with a stable, permanent URL, a public page or docs saying what it is and who runs it, and that pay or get paid over Bitcoin Lightning. A public or open-source repo isn't required. Some listed tools also support other rails like x402; we list them for their Lightning side, note it on their page, and cover other rails only as context in <a href="{pre}learn/#x402">Learn</a>.</p><p><a href="{pre}submit/">Submit a tool</a>, <a href="{pre}sponsor/">Sponsor</a> a placement, or subscribe to the <a href="{pre}newsletter/">Newsletter</a>.</p><p>Point your agent at <a href="https://satsforbots.com/llms.txt">https://satsforbots.com/llms.txt</a> to keep up with Lightning tools.</p><p>Contact: <a href="mailto:hello@satsforbots.com">hello@satsforbots.com</a></p>''')
 page('newsletter/index.html','Newsletter','<h1>Newsletter</h1><p>One email a week: new tools, launches, and a hands-on build.</p>'+sponsor_slot('newsletter')+SIGNUP+'<h2>Archive</h2><p><a href="https://buttondown.com/satsforbots/archive/">Read past issues →</a></p>',og='og-newsletter.png?v=2')
