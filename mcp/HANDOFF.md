@@ -166,3 +166,97 @@ parses the `text/event-stream` `data:` line, and always kills the dev server (ve
   submission. Deployment and updating the remote URL in `server.json` were completed on 2026-12-30.
 - No bugs were noticed in files outside `mcp/`; nothing outside `mcp/` was modified. Root files were
   read only to build the fixtures.
+
+---
+
+# Job 2 (2027-01-01): mcp-usage-logging
+
+Spec: `hermes-jobs/mcp-usage-logging.md` (approved by Gerrit 2026-12-30). Branch
+`hermes/mcp-usage-logging` from `origin/main` at `0056c2e`. Last code commit:
+`3823c2b` (docs); this HANDOFF section is the commit after it — the pushed tip SHA
+is reported in the job report, not here.
+
+## What was built
+
+Anonymous usage logging for the directory MCP server, per spec:
+
+1. `wrangler.toml`: `[[analytics_engine_datasets]]` binding `USAGE` → dataset
+   `satsforbots_mcp_usage`. No account id needed (dry-run confirms the binding).
+2. `src/usage.ts` (new): pure, testable helpers —
+   - `normalizeArg`: lowercase, trim, collapse internal whitespace, cut to 64 chars;
+   - `mainArgFor`: `query` (search_tools, falling back to the `category` filter),
+     `slug` (get_tool), `status` (list_by_status), "" (list_categories);
+   - `recordUsage(env, point)`: writes one data point — `indexes: [tool]`,
+     `blobs: [tool, normalizedArg, outcome, clientName<=40|unknown, clientVersion<=20|""]`,
+     `doubles: [resultCount, latencyMs]` — fire-and-forget, swallowing missing
+     bindings, sync throws and rejected promises. Never awaits on the request path.
+3. `src/index.ts`: every tool handler now times itself and calls `recordUsage` on
+   every exit path (`ok`, `empty` = zero results / unknown slug, `error`), including
+   unexpected throws (logged, then rethrown unchanged). Client name/version come from
+   `server.server.getClientVersion()` (SDK 2.6.0; see deviation 2). A module-level
+   `latestEnv` set in `fetch` carries the env to the handlers because the SDK factory
+   does not receive it (deviation 1). Privacy: no IP, CF-Connecting-IP, user-agent,
+   headers, cookies, geolocation, session ids or request bodies are recorded anywhere.
+4. `scripts/usage-report.ts` (new, run with `npx tsx`): queries the Analytics Engine
+   SQL API (`POST .../accounts/$CLOUDFLARE_ACCOUNT_ID/analytics_engine/sql`, bearer
+   `$CLOUDFLARE_API_TOKEN`, both env-only, never printed) and prints calls per tool
+   per day, top 25 search queries, top 25 `empty`-outcome searches (scouting list),
+   top get_tool slugs and clients by name for `--days N` (default 7). All counts use
+   `SUM(_sample_interval)` weighting.
+5. `test/run-tests.mjs`: 17 new unit tests (normalizer, main-arg selection, exact
+   data-point shape, truncation limits, missing/throwing/async-rejecting binding
+   resilience, results unaffected).
+6. `README.md`: new "Privacy" section (exactly what is logged / never logged, how to
+   run the report); the stale "no caller logging" bullet corrected to point at it.
+
+## Checks (all pass, run 2027-01-01)
+
+| Check | Result |
+|---|---|
+| `npm ci` | rc=0 (npm 12 install-scripts warning for workerd/esbuild postinstall — harmless, binaries ship in-package; same as job 1) |
+| `npx tsc --noEmit` | rc=0 |
+| `npm test` | **64 passed, 0 failed** (43 pre-existing + 17 new usage tests + 4 wrangler-dev smoke checks; dev server stopped cleanly) |
+| `npx wrangler deploy --dry-run` | rc=0 — Total Upload 1320.40 KiB / gzip 231.41 KiB; bindings list shows `env.USAGE (satsforbots_mcp_usage) — Analytics Engine Dataset` |
+| report script guards | `npx tsx scripts/usage-report.ts` without credentials → clear error, exit 1; `--days abc` → clear error. No network call made. |
+
+## Deviations and interpretations
+
+1. **env delivery.** `createMcpHandler`'s factory receives only `{ era, authInfo,
+   requestInfo }` — verified in the installed `@modelcontextprotocol/server` 2.6.0
+   types — and the `agents` 0.38.1 wrapper drops `env` entirely. Bindings therefore
+   cannot travel through the factory; `index.ts` keeps the latest env in a
+   module-level variable set at the top of `fetch`. This is safe because bindings are
+   identical for every request within a Worker isolate, and it adds no await to the
+   request path. Explained in a code comment.
+2. **clientInfo source.** `getClientVersion()` is marked deprecated in SDK 2.6.0 but
+   documented as still functional under `createMcpHandler` (backfilled per request
+   from the validated envelope on 2026-era traffic; initialize-scoped on 2025-era).
+   Used with a try/catch; when unavailable the client is recorded as `unknown`/""
+   exactly as the spec allows ("if available"). In stateless per-request serving, a
+   `tools/call` that arrives without an `initialize` in the same batch will log
+   `unknown` — best-effort by design.
+3. **search_tools main argument.** Spec wording ("`query` for search_tools, …
+   `category` filter if given, else empty") interpreted as: `query` when present,
+   otherwise the normalized `category` filter, otherwise "".
+4. **list_categories result count** = number of categories returned (the tool has no
+   argument of its own).
+5. **Clients-by-name report** capped at top 50 rows (spec lists no cap).
+6. **usage-report.ts not live-tested** against real Analytics Engine data: this
+   machine holds no Cloudflare credentials and the job rules forbid requesting live
+   secrets. The SQL shapes were verified against Cloudflare's published docs (POST
+   raw-SQL body, `FORMAT JSON` → `{data, meta, rows}`, `formatDateTime`,
+   `timestamp`/`_sample_interval` columns, `NOW() - INTERVAL 'n' DAY`), and the
+   script's guards were tested offline. First real run should be done by Charles
+   after deploy, once data points exist.
+7. **tsx not added to devDependencies** — the spec says "run with `npx tsx`", so npx
+   fetches it on demand; `package.json`/lockfile are untouched (pinned-version
+   discipline from job 1 preserved).
+8. Ran the dry-run once with `--outdir dist` while checking bindings; removed the
+   generated `dist/` afterwards (gitignored anyway). The final reported dry-run used
+   the plain spec command.
+
+## Unfinished / notes
+
+- Nothing unfinished. Not deployed (forbidden); Charles reviews, merges and deploys
+  after Gerrit's yes. The `USAGE` binding starts writing only after redeploy.
+- No bugs noticed in files outside `mcp/`; nothing outside `mcp/` was modified.
