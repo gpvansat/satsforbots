@@ -131,7 +131,7 @@ def page(path,title,body,desc="Directory and weekly newsletter for AI agents tha
     url=SITE+path.replace('index.html','')
     PAGES.append(url)
     mdp=('index' if path=='index.html' else path[:-len('/index.html')])+'.md'
-    nav_left=''.join(f'<a href="{pre}{h}">{t}</a>' for h,t in [('directory/','Directory'),('learn/','Learn'),('launches/','Launch log'),('about/','About')])
+    nav_left=''.join(f'<a href="{pre}{h}">{t}</a>' for h,t in [('directory/','Directory'),('verdicts/','Verdicts'),('learn/','Learn'),('launches/','Launch log'),('about/','About')])
     nav=f'<nav class="nav-left">{nav_left}</nav><nav class="nav-right"><a class="nav-btn" href="{pre}newsletter/">Newsletter</a><a class="nav-btn nav-submit" href="{pre}submit/">Submit</a><a class="nav-btn" href="{pre}sponsor/">Sponsor</a></nav>'
     doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} · Sats for Bots</title><meta name="description" content="{E(desc)}">
@@ -820,7 +820,7 @@ LT+='\n## Submitting a tool\n- To submit a tool to satsforbots.com, email hello@
 open(os.path.join(OUT,'llms.txt'),'w').write(LT)
 # Cloudflare Pages serves a root 404.html with HTTP 404 for unknown paths.
 # Links are root-absolute so this page is safe when shown under any URL.
-_404_nav_left=''.join(f'<a href="/{h}">{t}</a>' for h,t in [('directory/','Directory'),('learn/','Learn'),('launches/','Launch log'),('about/','About')])
+_404_nav_left=''.join(f'<a href="/{h}">{t}</a>' for h,t in [('directory/','Directory'),('verdicts/','Verdicts'),('learn/','Learn'),('launches/','Launch log'),('about/','About')])
 _404_nav=f'<nav class="nav-left">{_404_nav_left}</nav><nav class="nav-right"><a class="nav-btn" href="/newsletter/">Newsletter</a><a class="nav-btn nav-submit" href="/submit/">Submit</a><a class="nav-btn" href="/sponsor/">Sponsor</a></nav>'
 open(os.path.join(OUT,'404.html'),'w').write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found · Sats for Bots</title><meta name="description" content="This page wasn't found on satsforbots.com.">
