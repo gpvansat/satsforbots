@@ -37,8 +37,8 @@ KEEL_NOTE='keel.bot is a sister project of satsforbots.com. Each receipt is sign
 def keel_link(sl):
     k=keel_of(sl)
     if not k: return ''
-    tm=' <span class="keel-tm">(test mode)</span>' if k.get('test_mode') is True else ''
-    return (f'<a class="keel-v" href="{E(k["receipt_url"])}" target="_blank" rel="noopener" title="{E(KEEL_NOTE)}">Independently verified by keel ↗</a>{tm}')
+    tm=''
+    return (f'<a class="keel-v" href="{E(k["receipt_url"])}" target="_blank" rel="noopener" title="{E(KEEL_NOTE)}">Verified by Keel</a>{tm}')
 def fdate(d): return datetime.date.fromisoformat(d).strftime('%b %-d, %Y')
 VCLS={'Working':'ok','Thin docs':'thin','Stale':'stale','Down':'down'}
 def vpill(v): return f'<span class="vd vd-{VCLS[v]}">{E(v)}</span>'
@@ -741,7 +741,7 @@ page('verdicts/index.html','Verdicts',desc=f'A fresh hands-on check of all {len(
 <p><strong>{len(L)} tools checked:</strong> {_cnt["Working"]} working, {_cnt["Thin docs"]} thin docs, {_cnt["Stale"]} stale, {_cnt["Down"]} down.</p>
 <h2 id="what-failed">What failed</h2>{('<ul>'+_flist+'</ul>') if _failed else '<p>Nothing failed this check.</p>'}
 <h2 id="all">All tools</h2><div style="overflow-x:auto"><table><tr><th>Tool</th><th>Category</th><th>Verdict</th><th>Evidence</th></tr>{_rows}</table></div>
-{('<p class="keel-note">"Independently verified by keel" links to a signed receipt from keel.bot. '+KEEL_NOTE+(' Receipts marked (test mode) were issued while keel.bot runs in test mode.' if any((keel_of(x["slug"]) or {}).get("test_mode") is True for x in L) else '')+'</p>') if any(keel_of(x["slug"]) for x in L) else ''}
+{('<p class="keel-note">"Verified by Keel" links to a signed receipt from keel.bot. '+KEEL_NOTE+'</p>') if any(keel_of(x["slug"]) for x in L) else ''}
 <h2 id="method">How we check</h2><p>{E(VD["method"])}</p><p>Built one of these tools and something here is wrong or out of date? Email <a href="mailto:hello@satsforbots.com?subject=Verdict">hello@satsforbots.com</a> and we will re-check it.</p>''')
 page('about/index.html','About','''<h1>About</h1><p>Sats for Bots is an independent, curated directory of tools that let AI agents pay and get paid in Bitcoin over Lightning: L402, NWC, ecash and more. Every listing links to the project's own site and is re-checked regularly. Sponsored placements are always labeled.</p><p>We list tools with a stable, permanent URL, a public page or docs saying what it is and who runs it, and that pay or get paid over Bitcoin Lightning. A public or open-source repo isn't required. Some listed tools also support other rails like x402; we list them for their Lightning side, note it on their page, and cover other rails only as context in <a href="{pre}learn/#x402">Learn</a>.</p><p><a href="{pre}submit/">Submit a tool</a>, <a href="{pre}sponsor/">Sponsor</a> a placement, or subscribe to the <a href="{pre}newsletter/">Newsletter</a>.</p><p>Point your agent at <a href="https://satsforbots.com/llms.txt">https://satsforbots.com/llms.txt</a> to keep up with Lightning tools.</p><p>Contact: <a href="mailto:hello@satsforbots.com">hello@satsforbots.com</a></p>''')
 page('newsletter/index.html','Newsletter','<h1>Newsletter</h1><p>One email a week: new tools, launches, and a hands-on build.</p>'+sponsor_slot('newsletter')+SIGNUP+'<h2>Archive</h2><p><a href="https://buttondown.com/satsforbots/archive/">Read past issues →</a></p>',og='og-newsletter.png?v=2')
