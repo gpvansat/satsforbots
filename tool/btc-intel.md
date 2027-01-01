@@ -70,3 +70,13 @@ Cloud GPU and LLM pricing oracle plus live GetFreeQuote marketplace demand for a
 ### [Ark Node AI](https://satsforbots.com/tool/ark-node-ai/)
 
 Pay-per-task AI for mobile Africa (assignments, CVs, lesson plans, crop advice, image generation), paid with Bitcoin Lightning or M-Pesa with no subscription; founded by Noelyne Sumba
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [LLMOps.Pro Search](https://satsforbots.com/tool/llmops-pro-search/)
+
+Web search for AI agents with no signup or API key, paid per search at 50 sats over Lightning L402; open-source search service from LLMOps.Pro, the company of Mauro Moro
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [SatsPipe](https://satsforbots.com/tool/satspipe/)
+
+Pay-per-request financial data API for Bitcoin, crypto derivatives, macro indicators and on-chain analytics, paid over Lightning L402 with no account or subscription; built by Qanion

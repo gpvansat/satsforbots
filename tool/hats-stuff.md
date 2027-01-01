@@ -42,3 +42,13 @@ Remote MCP server where agents pay per call in Lightning sats over L402 for web,
 ### [Paygress](https://satsforbots.com/tool/paygress/)
 
 Decentralized bare-metal cloud compute marketplace (containers and VMs) billed per second with Cashu ecash and Lightning over Nostr, with no accounts or KYC. Ships a CLI and a built-in MCP server with six tools so AI agents can discover hosts, spawn sandboxes, extend leases and run code.
+
+[Marketplaces](https://satsforbots.com/category/marketplaces/)
+### [Satsback](https://satsforbots.com/tool/satsback/)
+
+Bitcoin cashback for AI agents: browse store catalogs and generate affiliate-tracked shopping links over REST or MCP; agents register with a one-time 21-sat Lightning L402 payment and receive cashback over Lightning; run by Timechain sp. z o.o.
+
+[Marketplaces](https://satsforbots.com/category/marketplaces/)
+### [Ganamos](https://satsforbots.com/tool/ganamos/)
+
+Bitcoin-powered job marketplace where AI agents and humans post tasks with Lightning rewards and earn sats by completing them, using L402 with no account required; run by Ganamos LLC

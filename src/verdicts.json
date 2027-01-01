@@ -229,6 +229,22 @@
     "btc-intel": [
       "Working",
       "Site, llms.txt and company page up; its terms name BTC Intel as the contracting party, an independent Bitcoin research service, and its privacy policy names BTC Intel as responsible for personal information. An unpaid GET to /api/agent/score returned HTTP 402 with an L402 challenge and a 506-sat Lightning invoice on Jan 1, 2027. Nothing was paid."
+    ],
+    "satsback": [
+      "Working",
+      "Site and agent docs up; its terms name Timechain sp. z o.o. (Poland) as the service provider. An unpaid GET to /api/v2/l402/register returned HTTP 402 with an L402 challenge and a 21-sat Lightning invoice on Jan 1, 2027. Nothing was paid."
+    ],
+    "llmops-pro-search": [
+      "Working",
+      "Site and linked LLMOps.Pro GitHub repo up; the repo identifies this live search service, and llmops.pro names LLMOps.Pro as Mauro Moro's company. An unpaid GET to /search returned HTTP 402 with an L402 challenge and a 50-sat Lightning invoice on Jan 1, 2027. Nothing was paid."
+    ],
+    "satspipe": [
+      "Working",
+      "Site up and names Qanion as builder; Qanion's site describes it as a Bitcoin Lightning software company and links back to SatsPipe. An unpaid GET to api.satspipe.com/v1/crypto/funding-rates returned HTTP 402 with an L402 challenge and a 50-sat Lightning invoice on Jan 1, 2027. Nothing was paid."
+    ],
+    "ganamos": [
+      "Working",
+      "Site and agent docs up; its contact page names Ganamos LLC as the operator. An unpaid POST to /api/fixes returned HTTP 402 with an L402 challenge and a 10-sat Lightning invoice on Jan 1, 2027. Nothing was paid."
     ]
   }
 }

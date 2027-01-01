@@ -1,13 +1,13 @@
 # Verdicts
 
-> A fresh hands-on check of all 57 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+> A fresh hands-on check of all 61 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 
 Canonical: https://satsforbots.com/verdicts/
 
 ## Verdicts
 We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of four verdicts: Working, Thin docs, Stale or Down, with the evidence behind it. A verdict is not a delisting; listings stay up while owners are contacted.
 
-57 tools checked: 54 working, 0 thin docs, 3 stale, 0 down.
+61 tools checked: 58 working, 0 thin docs, 3 stale, 0 down.
 
 ## What failed
 
@@ -41,6 +41,7 @@ We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of
  | [BTC Intel](https://satsforbots.com/tool/btc-intel/) | Paid AI APIs | Working | Site, llms.txt and company page up; its terms name BTC Intel as the contracting party, an independent Bitcoin research service, and its privacy policy names BTC Intel as responsible for personal information. An unpaid GET to /api/agent/score returned HTTP 402 with an L402 challenge and a 506-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
  | [Cashu](https://satsforbots.com/tool/cashu/) | Protocols | Working | cashu.space up; the Cashu NUTs specification repo README is available, last updated Dec 23, 2026.
  | [Clean Web](https://satsforbots.com/tool/clean-web/) | MCP Servers | Working | Listed page up and readable. The page documents 10 free pages per IP per day, 10 sats per page via Cashu after that, and Lightning invoices; its health endpoint returned 200.
+ | [Ganamos](https://satsforbots.com/tool/ganamos/) | Marketplaces | Working | Site and agent docs up; its contact page names Ganamos LLC as the operator. An unpaid POST to /api/fixes returned HTTP 402 with an L402 challenge and a 10-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
  | [HAL Market](https://satsforbots.com/tool/hal-market/) | Marketplaces | Working | Listed page up and readable.
  | [Hats & Stuff](https://satsforbots.com/tool/hats-stuff/) | Marketplaces | Working | Listed page up and readable. Public catalog API returned 200 and the agent docs describe ordering with a Lightning invoice. No order or invoice was created.
  | [L402 Protocol Spec](https://satsforbots.com/tool/l402-protocol-spec/) | Protocols | Working | L402 specification is published and readable. Latest commit Mar 20, 2026; implementations remain active (Aperture repo and README up, latest Aperture commit Dec 18, 2026).
@@ -50,6 +51,7 @@ We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of
  | [Lightmeter](https://satsforbots.com/tool/lightmeter/) | Seller Tools | Working | Repo and README up; no releases listed; latest default-branch commit Dec 18, 2026.
  | [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/) | MCP Servers | Working | Listed page up; refined-element/lightning-enable-mcp README available; no releases listed; latest default-branch commit Dec 24, 2026.
  | [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/) | MCP Servers | Working | Listed page up; lightningfaucet/lightning-wallet-mcp README available; latest release v1.6.1 on Sep 11, 2026; latest default-branch commit Dec 31, 2026; npm lightning-wallet-mcp 1.16.5 published Dec 28, 2026.
+ | [LLMOps.Pro Search](https://satsforbots.com/tool/llmops-pro-search/) | Paid AI APIs | Working | Site and linked LLMOps.Pro GitHub repo up; the repo identifies this live search service, and llmops.pro names LLMOps.Pro as Mauro Moro's company. An unpaid GET to /search returned HTTP 402 with an L402 challenge and a 50-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
  | [LNbits](https://satsforbots.com/tool/lnbits/) | Wallets & Nodes | Working | Listed page up; lnbits/lnbits README available; latest release v1.7.1 on Nov 11, 2026; latest default-branch commit Dec 23, 2026.
  | [Loop MCP](https://satsforbots.com/tool/loop-mcp/) | MCP Servers | Working | Listed page up and readable. Loop XXI products page also up. Historical: on Dec 18, 2026, a test wallet paid a 10-sat L402 btc_price invoice and the retry returned BTC prices; that payment was not repeated today.
  | [mcp-open-access](https://satsforbots.com/tool/mcp-open-access/) | SDKs | Working | Public GitHub repo and README up; published on crates.io as version 0.6.0 by alexandre-k. Documents optional Lightning payments via BTCPay Server or phoenixd. Latest commit Dec 26, 2026. Self-hosted; no payment was tested.
@@ -64,6 +66,8 @@ We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of
  | [SatBotly](https://satsforbots.com/tool/satbotly/) | Directories | Working | Listed page up and readable.
  | [Satring](https://satsforbots.com/tool/satring/) | Directories | Working | Listed page up; clankwright/satring README available; no releases listed; latest default-branch commit Dec 31, 2026.
  | [Sats4AI](https://satsforbots.com/tool/sats4ai/) | Paid AI APIs | Working | Listed page up and readable.
+ | [Satsback](https://satsforbots.com/tool/satsback/) | Marketplaces | Working | Site and agent docs up; its terms name Timechain sp. z o.o. (Poland) as the service provider. An unpaid GET to /api/v2/l402/register returned HTTP 402 with an L402 challenge and a 21-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
+ | [SatsPipe](https://satsforbots.com/tool/satspipe/) | Paid AI APIs | Working | Site up and names Qanion as builder; Qanion's site describes it as a Bitcoin Lightning software company and links back to SatsPipe. An unpaid GET to api.satspipe.com/v1/crypto/funding-rates returned HTTP 402 with an L402 challenge and a 50-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
  | [SaturnZap](https://satsforbots.com/tool/saturnzap/) | Wallets & Nodes | Working | Repo and README up; latest release v1.4.1 on Sep 25, 2026; latest default-branch commit Sep 25, 2026.
  | [send21](https://satsforbots.com/tool/send21/) | Payment APIs | Working | Listed page up and readable.
  | [Spark MCP](https://satsforbots.com/tool/spark-mcp/) | MCP Servers | Working | Repo and README up; latest default-branch commit Dec 15, 2026; npm @buildonspark/spark-mcp 0.2.7 published Dec 23, 2026.

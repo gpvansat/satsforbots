@@ -72,3 +72,13 @@ Pay-per-task AI for mobile Africa (assignments, CVs, lesson plans, crop advice, 
 ### [BTC Intel](https://satsforbots.com/tool/btc-intel/)
 
 Live Bitcoin market data for agents over REST or MCP: the BTC Intel Score (0-100), its classification and historical data, paid per call over Lightning L402; run by BTC Intel, an independent Bitcoin research service
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [LLMOps.Pro Search](https://satsforbots.com/tool/llmops-pro-search/)
+
+Web search for AI agents with no signup or API key, paid per search at 50 sats over Lightning L402; open-source search service from LLMOps.Pro, the company of Mauro Moro
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [SatsPipe](https://satsforbots.com/tool/satspipe/)
+
+Pay-per-request financial data API for Bitcoin, crypto derivatives, macro indicators and on-chain analytics, paid over Lightning L402 with no account or subscription; built by Qanion

@@ -19,7 +19,7 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Submit a tool](https://satsforbots.com/submit.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Sponsor](https://satsforbots.com/sponsor.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Listed on Sats for Bots badge](https://satsforbots.com/badge.md): A README badge for tools listed on satsforbots.com, with copyable Markdown and HTML.
-- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 57 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 61 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 - [About](https://satsforbots.com/about.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Newsletter](https://satsforbots.com/newsletter.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 
@@ -81,6 +81,10 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Agent Oracle (GetFreeQuote)](https://satsforbots.com/tool/agent-oracle-getfreequote.md): Cloud GPU and LLM pricing oracle plus live GetFreeQuote marketplace demand for agents, paid over Lightning L402 from 1 sat per read; run by solo developer Jonathan Korstad (GetFreeQuote)
 - [Ark Node AI](https://satsforbots.com/tool/ark-node-ai.md): Pay-per-task AI for mobile Africa (assignments, CVs, lesson plans, crop advice, image generation), paid with Bitcoin Lightning or M-Pesa with no subscription; founded by Noelyne Sumba
 - [BTC Intel](https://satsforbots.com/tool/btc-intel.md): Live Bitcoin market data for agents over REST or MCP: the BTC Intel Score (0-100), its classification and historical data, paid per call over Lightning L402; run by BTC Intel, an independent Bitcoin research service
+- [Satsback](https://satsforbots.com/tool/satsback.md): Bitcoin cashback for AI agents: browse store catalogs and generate affiliate-tracked shopping links over REST or MCP; agents register with a one-time 21-sat Lightning L402 payment and receive cashback over Lightning; run by Timechain sp. z o.o.
+- [LLMOps.Pro Search](https://satsforbots.com/tool/llmops-pro-search.md): Web search for AI agents with no signup or API key, paid per search at 50 sats over Lightning L402; open-source search service from LLMOps.Pro, the company of Mauro Moro
+- [SatsPipe](https://satsforbots.com/tool/satspipe.md): Pay-per-request financial data API for Bitcoin, crypto derivatives, macro indicators and on-chain analytics, paid over Lightning L402 with no account or subscription; built by Qanion
+- [Ganamos](https://satsforbots.com/tool/ganamos.md): Bitcoin-powered job marketplace where AI agents and humans post tasks with Lightning rewards and earn sats by completing them, using L402 with no account required; run by Ganamos LLC
 
 ## Categories
 - [Clients](https://satsforbots.com/category/clients.md)
