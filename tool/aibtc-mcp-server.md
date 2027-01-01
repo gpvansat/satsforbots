@@ -68,3 +68,8 @@ Loop XXI LLC offers 18 remote MCP tools for agents: 10 free and 8 paid, includin
 ### [Clean Web](https://satsforbots.com/tool/clean-web/)
 
 Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Trefolio Tax Tools](https://satsforbots.com/tool/trefolio-tax-tools/)
+
+Pay-per-call tax tools for agents over MCP or REST: Portuguese, Spanish, Dutch and German capital-gains and crypto tax calculations, paid in sats via L402 with no signup or API key; free examples before paying. From trefolio (founder Marcos C. Suarez)

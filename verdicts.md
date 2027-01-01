@@ -1,13 +1,13 @@
 # Verdicts
 
-> A fresh hands-on check of all 50 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+> A fresh hands-on check of all 56 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 
 Canonical: https://satsforbots.com/verdicts/
 
 ## Verdicts
 We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of four verdicts: Working, Thin docs, Stale or Down, with the evidence behind it. A verdict is not a delisting; listings stay up while owners are contacted.
 
-50 tools checked: 47 working, 0 thin docs, 3 stale, 0 down.
+56 tools checked: 53 working, 0 thin docs, 3 stale, 0 down.
 
 ## What failed
 
@@ -23,12 +23,15 @@ We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of
  | [402 Index](https://satsforbots.com/tool/402-index/) | Directories | Working | Listed page up; ryanthegentry/402index README available; latest release v0.9.0 on May 22, 2026; latest default-branch commit Jan 1, 2027.
  | [402-mcp](https://satsforbots.com/tool/402-mcp/) | MCP Servers | Working | Repo and README up; latest release v4.6.0 on Dec 13, 2026; latest default-branch commit Jan 1, 2027.
  | [Agent Escrow](https://satsforbots.com/tool/agent-escrow/) | Payment APIs | Working | Listed page up; yuvlero/mark README available; latest release v0.9.5 on Dec 27, 2026; latest default-branch commit Dec 27, 2026; npm @yuvlero/mark 0.9.5 published Dec 27, 2026.
+ | [Agent Oracle (GetFreeQuote)](https://satsforbots.com/tool/agent-oracle-getfreequote/) | Paid AI APIs | Working | llms.txt and OpenAPI up; GetFreeQuote terms name Jonathan Korstad as operator. An unpaid GET to /v1/cheapest/compute_gpu_a100_1x returned HTTP 402 with an L402 challenge and a Lightning invoice (1-sat single-read tier listed) on Jan 1, 2027. Nothing was paid.
  | [agent-bitcoin](https://satsforbots.com/tool/agent-bitcoin/) | SDKs | Working | Repo and README up; latest release v27.1.3 on Nov 22, 2026; latest default-branch commit Dec 22, 2026.
  | [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/) | MCP Servers | Working | Repo and README up; latest release mcp-server-v2.1.0 on Dec 21, 2026; latest default-branch commit Dec 30, 2026.
+ | [AIProx](https://satsforbots.com/tool/aiprox/) | Paid AI APIs | Working | Site and docs up; footer names LPX Digital Group LLC. An unpaid POST to /v1/search returned HTTP 402 with an L402 challenge and a 35-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
  | [Alby JS SDK](https://satsforbots.com/tool/alby-js-sdk/) | SDKs | Working | Repo and README up; latest release v9.0.0 on Oct 27, 2026; latest default-branch commit Oct 27, 2026; npm @getalby/sdk 9.0.0 published Oct 27, 2026.
  | [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/) | MCP Servers | Working | Repo and README up; latest release v1.1.2 on Oct 2, 2026; latest default-branch commit Oct 21, 2026; npm @getalby/mcp 1.1.2 published Oct 2, 2026.
  | [Amazap](https://satsforbots.com/tool/amazap/) | Marketplaces | Working | Listed page up and readable.
  | [Aperture](https://satsforbots.com/tool/aperture/) | Seller Tools | Working | Repo and README up; latest release v0.6.4 on Dec 3, 2026; latest default-branch commit Dec 18, 2026.
+ | [Ark Node AI](https://satsforbots.com/tool/ark-node-ai/) | Paid AI APIs | Working | Site up; founder page names Noelyne Sumba. An unpaid POST to /api/v1/image_gen returned HTTP 402 with an L402 challenge and a 180-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
  | [Bark](https://satsforbots.com/tool/bark/) | Wallets & Nodes | Working | GitLab project and README up; latest release bark-0.9.3 on Dec 17, 2026; latest default-branch commit Dec 22, 2026.
  | [bark-mcp](https://satsforbots.com/tool/bark-mcp/) | MCP Servers | Working | GitLab project and README up; no releases listed; latest default-branch commit Dec 20, 2026.
  | [barkgate](https://satsforbots.com/tool/barkgate/) | Seller Tools | Working | GitLab project and README up; no releases listed; latest default-branch commit Nov 17, 2026. Self-hosted, so there is no public endpoint to test.
@@ -40,6 +43,7 @@ We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of
  | [HAL Market](https://satsforbots.com/tool/hal-market/) | Marketplaces | Working | Listed page up and readable.
  | [Hats & Stuff](https://satsforbots.com/tool/hats-stuff/) | Marketplaces | Working | Listed page up and readable. Public catalog API returned 200 and the agent docs describe ordering with a Lightning invoice. No order or invoice was created.
  | [L402 Protocol Spec](https://satsforbots.com/tool/l402-protocol-spec/) | Protocols | Working | L402 specification is published and readable. Latest commit Mar 20, 2026; implementations remain active (Aperture repo and README up, latest Aperture commit Dec 18, 2026).
+ | [l402-kit](https://satsforbots.com/tool/l402-kit/) | Seller Tools | Working | Site and llms.txt up; public GitHub repo ShinyDapps/l402-kit. Its own VERITY endpoint (/api/verity/alpha) returned HTTP 402 with an L402 challenge and a Lightning invoice to an unpaid POST on Jan 1, 2027. Nothing was paid.
  | [L402sdk](https://satsforbots.com/tool/l402sdk/) | SDKs | Working | Repo and README up; no releases listed; latest default-branch commit Dec 1, 2026.
  | [Lampo](https://satsforbots.com/tool/lampo/) | Paid AI APIs | Working | Listed page up; lamporun/l402-bridge README available; no releases listed; latest default-branch commit Dec 11, 2026.
  | [Lightmeter](https://satsforbots.com/tool/lightmeter/) | Seller Tools | Working | Repo and README up; no releases listed; latest default-branch commit Dec 18, 2026.
@@ -64,6 +68,8 @@ We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of
  | [Spark MCP](https://satsforbots.com/tool/spark-mcp/) | MCP Servers | Working | Repo and README up; latest default-branch commit Dec 15, 2026; npm @buildonspark/spark-mcp 0.2.7 published Dec 23, 2026.
  | [Strike API](https://satsforbots.com/tool/strike-api/) | Payment APIs | Working | Listed page up and readable.
  | [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/) | Seller Tools | Working | Listed page up; lonniev/tollbooth-sample README available; latest release v0.5.4 on Nov 26, 2026; latest default-branch commit Dec 30, 2026.
+ | [Trefolio Tax Tools](https://satsforbots.com/tool/trefolio-tax-tools/) | MCP Servers | Working | llms.txt up and lists MCP and REST endpoints; trefolio.com/about names founder Marcos C. Suarez. An unpaid POST to /v1/de_capital_gains returned HTTP 402 with an L402 challenge and a 200-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
+ | [Verdict 402](https://satsforbots.com/tool/verdict-402/) | Paid AI APIs | Working | Listed page up; names Kechlab (a Dar Day product) with a legal notice page. An unpaid POST to /v1/canary-check returned HTTP 402 with an L402 challenge and a 10-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
  | [Voltage](https://satsforbots.com/tool/voltage/) | Wallets & Nodes | Working | Listed page up; voltagecloud/agent-skills README available; no releases listed; latest default-branch commit Dec 22, 2026.
  | [Wavelength](https://satsforbots.com/tool/wavelength/) | Wallets & Nodes | Working | Repo and README up; latest release v0.3.0 on Dec 23, 2026; latest default-branch commit Dec 26, 2026.
  | [Wayvend](https://satsforbots.com/tool/wayvend/) | Seller Tools | Working | Public GitHub repo and README up; WordPress.org plugin page up (version 1.0.2, by PayAgents). Documents Lightning L402 checkout and Lightning address settlement. Latest commit Dec 26, 2026. No checkout was performed.

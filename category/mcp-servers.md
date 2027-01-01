@@ -5,7 +5,7 @@
 Canonical: https://satsforbots.com/category/mcp-servers/
 
 ## MCP Servers
-9 tools. [All tools](https://satsforbots.com/directory/)
+10 tools. [All tools](https://satsforbots.com/directory/)
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
@@ -53,3 +53,8 @@ Remote MCP server and HTTP API that turns a public URL into clean Markdown, with
 ### [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/)
 
 Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wallet (Spark SDK) that pays L402 invoices automatically, with per-invoice and daily spend caps; most of its other tools are for Bitcoin L1 and Stacks
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Trefolio Tax Tools](https://satsforbots.com/tool/trefolio-tax-tools/)
+
+Pay-per-call tax tools for agents over MCP or REST: Portuguese, Spanish, Dutch and German capital-gains and crypto tax calculations, paid in sats via L402 with no signup or API key; free examples before paying. From trefolio (founder Marcos C. Suarez)

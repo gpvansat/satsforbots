@@ -260,6 +260,36 @@ PayAgents' free WooCommerce plugin that lets AI agents discover store products a
 
 Open-source Rust middleware by alexandre-k that lets any agent use an MCP server, with optional free daily limits followed by Lightning payments through the operator's own BTCPay Server or phoenixd
 
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Verdict 402](https://satsforbots.com/tool/verdict-402/)
+
+Action firewall for AI agents by Kechlab: before an agent pays, sends, deletes, clicks or replies, it asks for an allow, review or block verdict, paid per call over Lightning L402 (also x402)
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [l402-kit](https://satsforbots.com/tool/l402-kit/)
+
+MIT open-source middleware by ShinyDapps that charges for any API in sats over Lightning L402 in a few lines, with TypeScript, Python, Go and Rust packages
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [AIProx](https://satsforbots.com/tool/aiprox/)
+
+Send one task, get one answer: AIProx splits it into up to 4 steps run by its own specialist bots and returns a summarized answer with a receipt, paid per call over Lightning L402. By LPX Digital Group LLC
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Trefolio Tax Tools](https://satsforbots.com/tool/trefolio-tax-tools/)
+
+Pay-per-call tax tools for agents over MCP or REST: Portuguese, Spanish, Dutch and German capital-gains and crypto tax calculations, paid in sats via L402 with no signup or API key; free examples before paying. From trefolio (founder Marcos C. Suarez)
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Agent Oracle (GetFreeQuote)](https://satsforbots.com/tool/agent-oracle-getfreequote/)
+
+Cloud GPU and LLM pricing oracle plus live GetFreeQuote marketplace demand for agents, paid over Lightning L402 from 1 sat per read; run by solo developer Jonathan Korstad (GetFreeQuote)
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Ark Node AI](https://satsforbots.com/tool/ark-node-ai/)
+
+Pay-per-task AI for mobile Africa (assignments, CVs, lesson plans, crop advice, image generation), paid with Bitcoin Lightning or M-Pesa with no subscription; founded by Noelyne Sumba
+
 ## FAQ
 
 ### What does "metered" or pay-per-use billing mean on an L402 endpoint?

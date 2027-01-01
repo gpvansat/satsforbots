@@ -61,3 +61,8 @@ Open-source Python FastMCP monetization SDK and protocol: agents or patrons iden
 ### [Wayvend](https://satsforbots.com/tool/wayvend/)
 
 PayAgents' free WooCommerce plugin that lets AI agents discover store products and check out over Lightning L402, with direct BOLT11 invoices to the merchant's Lightning address as one settlement option; also supports x402
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [l402-kit](https://satsforbots.com/tool/l402-kit/)
+
+MIT open-source middleware by ShinyDapps that charges for any API in sats over Lightning L402 in a few lines, with TypeScript, Python, Go and Rust packages

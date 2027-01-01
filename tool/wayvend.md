@@ -62,3 +62,8 @@ Second's open-source 402 payment gateway on a Bark (barkd) wallet, like Aperture
 ### [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/)
 
 Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [l402-kit](https://satsforbots.com/tool/l402-kit/)
+
+MIT open-source middleware by ShinyDapps that charges for any API in sats over Lightning L402 in a few lines, with TypeScript, Python, Go and Rust packages

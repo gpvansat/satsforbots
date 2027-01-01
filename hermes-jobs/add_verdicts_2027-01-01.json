@@ -1,0 +1,26 @@
+{
+ "verdict-402": [
+  "Working",
+  "Listed page up; names Kechlab (a Dar Day product) with a legal notice page. An unpaid POST to /v1/canary-check returned HTTP 402 with an L402 challenge and a 10-sat Lightning invoice on Jan 1, 2027. Nothing was paid."
+ ],
+ "l402-kit": [
+  "Working",
+  "Site and llms.txt up; public GitHub repo ShinyDapps/l402-kit. Its own VERITY endpoint (/api/verity/alpha) returned HTTP 402 with an L402 challenge and a Lightning invoice to an unpaid POST on Jan 1, 2027. Nothing was paid."
+ ],
+ "aiprox": [
+  "Working",
+  "Site and docs up; footer names LPX Digital Group LLC. An unpaid POST to /v1/search returned HTTP 402 with an L402 challenge and a 35-sat Lightning invoice on Jan 1, 2027. Nothing was paid."
+ ],
+ "trefolio-tax-tools": [
+  "Working",
+  "llms.txt up and lists MCP and REST endpoints; trefolio.com/about names founder Marcos C. Suarez. An unpaid POST to /v1/de_capital_gains returned HTTP 402 with an L402 challenge and a 200-sat Lightning invoice on Jan 1, 2027. Nothing was paid."
+ ],
+ "agent-oracle-getfreequote": [
+  "Working",
+  "llms.txt and OpenAPI up; GetFreeQuote terms name Jonathan Korstad as operator. An unpaid GET to /v1/cheapest/compute_gpu_a100_1x returned HTTP 402 with an L402 challenge and a Lightning invoice (1-sat single-read tier listed) on Jan 1, 2027. Nothing was paid."
+ ],
+ "ark-node-ai": [
+  "Working",
+  "Site up; founder page names Noelyne Sumba. An unpaid POST to /api/v1/image_gen returned HTTP 402 with an L402 challenge and a 180-sat Lightning invoice on Jan 1, 2027. Nothing was paid."
+ ]
+}

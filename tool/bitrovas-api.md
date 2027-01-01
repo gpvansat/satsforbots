@@ -46,3 +46,23 @@ PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or 
 ### [Lampo](https://satsforbots.com/tool/lampo/)
 
 pi402 seller of Kimi, GLM, DeepSeek and Nemotron models through one OpenAI-compatible API, paid in token bundles over L402 with no account or API key; its open-source l402-bridge lets OpenAI-compatible tools pay from any NWC wallet
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Verdict 402](https://satsforbots.com/tool/verdict-402/)
+
+Action firewall for AI agents by Kechlab: before an agent pays, sends, deletes, clicks or replies, it asks for an allow, review or block verdict, paid per call over Lightning L402 (also x402)
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [AIProx](https://satsforbots.com/tool/aiprox/)
+
+Send one task, get one answer: AIProx splits it into up to 4 steps run by its own specialist bots and returns a summarized answer with a receipt, paid per call over Lightning L402. By LPX Digital Group LLC
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Agent Oracle (GetFreeQuote)](https://satsforbots.com/tool/agent-oracle-getfreequote/)
+
+Cloud GPU and LLM pricing oracle plus live GetFreeQuote marketplace demand for agents, paid over Lightning L402 from 1 sat per read; run by solo developer Jonathan Korstad (GetFreeQuote)
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Ark Node AI](https://satsforbots.com/tool/ark-node-ai/)
+
+Pay-per-task AI for mobile Africa (assignments, CVs, lesson plans, crop advice, image generation), paid with Bitcoin Lightning or M-Pesa with no subscription; founded by Noelyne Sumba

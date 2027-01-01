@@ -1,0 +1,67 @@
+# Verdict 402
+
+> Action firewall for AI agents by Kechlab: before an agent pays, sends, deletes, clicks or replies, it asks for an allow, review or block verdict, paid per call over Lightning L402 (also x402)
+
+Canonical: https://satsforbots.com/tool/verdict-402/
+
+[← Directory](https://satsforbots.com/directory/)
+
+## Verdict 402
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+
+Action firewall for AI agents by Kechlab: before an agent pays, sends, deletes, clicks or replies, it asks for an allow, review or block verdict, paid per call over Lightning L402 (also x402)
+[Visit Verdict 402 ↗](https://verdict.kechlab.com)
+
+ | Website | [https://verdict.kechlab.com](https://verdict.kechlab.com)
+ | Category | Paid AI APIs
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up; names Kechlab (a Dar Day product) with a legal notice page. An unpaid POST to /v1/canary-check returned HTTP 402 with an L402 challenge and a 10-sat Lightning invoice on Jan 1, 2027. Nothing was paid. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built Verdict 402? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/verdict-402/)
+HTML
+<a href="https://satsforbots.com/tool/verdict-402/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
+
+## Related
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Routstr](https://satsforbots.com/tool/routstr/)
+
+Decentralized AI inference router: access top AI models with Bitcoin Lightning payments, permissionless and private
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [PPQ.ai](https://satsforbots.com/tool/ppq-ai/)
+
+PayPerQ: pay-per-prompt access to hundreds of AI models with no subscription or registration; featured as a Bitcoin Lightning app
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Sats4AI](https://satsforbots.com/tool/sats4ai/)
+
+42 paid L402 endpoints (SMS, AI phone calls, fax, translation, text-to-speech, OCR, image and video) or a remote MCP server, no account or API key. An empty request returns a 402 at the service's lowest price, so agents can see the cost before sending input.
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Bitrovas API](https://satsforbots.com/tool/bitrovas-api/)
+
+Pay-per-request utility APIs for agents over L402, no account: pre-sign PSBT check, address-poisoning check, document to Markdown, JSON and data-format checks, OpenTimestamps and Swiss QR-bill checks, most calls 10 to 100 sats
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Lampo](https://satsforbots.com/tool/lampo/)
+
+pi402 seller of Kimi, GLM, DeepSeek and Nemotron models through one OpenAI-compatible API, paid in token bundles over L402 with no account or API key; its open-source l402-bridge lets OpenAI-compatible tools pay from any NWC wallet
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [AIProx](https://satsforbots.com/tool/aiprox/)
+
+Send one task, get one answer: AIProx splits it into up to 4 steps run by its own specialist bots and returns a summarized answer with a receipt, paid per call over Lightning L402. By LPX Digital Group LLC
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Agent Oracle (GetFreeQuote)](https://satsforbots.com/tool/agent-oracle-getfreequote/)
+
+Cloud GPU and LLM pricing oracle plus live GetFreeQuote marketplace demand for agents, paid over Lightning L402 from 1 sat per read; run by solo developer Jonathan Korstad (GetFreeQuote)
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Ark Node AI](https://satsforbots.com/tool/ark-node-ai/)
+
+Pay-per-task AI for mobile Africa (assignments, CVs, lesson plans, crop advice, image generation), paid with Bitcoin Lightning or M-Pesa with no subscription; founded by Noelyne Sumba

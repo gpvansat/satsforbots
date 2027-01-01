@@ -1,0 +1,72 @@
+# Trefolio Tax Tools
+
+> Pay-per-call tax tools for agents over MCP or REST: Portuguese, Spanish, Dutch and German capital-gains and crypto tax calculations, paid in sats via L402 with no signup or API key; free examples before paying. From trefolio (founder Marcos C. Suarez)
+
+Canonical: https://satsforbots.com/tool/trefolio-tax-tools/
+
+[← Directory](https://satsforbots.com/directory/)
+
+## Trefolio Tax Tools
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+
+Pay-per-call tax tools for agents over MCP or REST: Portuguese, Spanish, Dutch and German capital-gains and crypto tax calculations, paid in sats via L402 with no signup or API key; free examples before paying. From trefolio (founder Marcos C. Suarez)
+[Visit Trefolio Tax Tools ↗](https://mcp.trefolio.com)
+
+ | Website | [https://mcp.trefolio.com](https://mcp.trefolio.com)
+ | Category | MCP Servers
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+llms.txt up and lists MCP and REST endpoints; trefolio.com/about names founder Marcos C. Suarez. An unpaid POST to /v1/de_capital_gains returned HTTP 402 with an L402 challenge and a 200-sat Lightning invoice on Jan 1, 2027. Nothing was paid. [All verdicts](https://satsforbots.com/verdicts/)
+
+## Add the badge to your README
+Built Trefolio Tax Tools? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
+Markdown
+[![Listed on Sats for Bots](https://satsforbots.com/badge/listed.svg)](https://satsforbots.com/tool/trefolio-tax-tools/)
+HTML
+<a href="https://satsforbots.com/tool/trefolio-tax-tools/"><img src="https://satsforbots.com/badge/listed.svg" alt="Listed on Sats for Bots" width="196" height="28"></a>
+
+## Related
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Alby MCP Server](https://satsforbots.com/tool/alby-mcp-server/)
+
+MCP server connecting an agent to a Lightning wallet via Nostr Wallet Connect
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Lightning Enable MCP](https://satsforbots.com/tool/lightning-enable-mcp/)
+
+Open-source MCP server that lets agents pay invoices and L402 APIs via NWC, LND or Strike, with budgets, plus a skill that turns any API URL and Lightning Address into a paid L402 endpoint. Since version 2.5.0, its access_l402_resource tool also pays x402 sellers (v2, exact scheme, lnbtc) over Bitcoin Lightning, alongside L402 and MPP. Since version 2.6.0, it can also connect to an Alby wallet in one click, with no NWC string to copy
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Lightning Wallet MCP](https://satsforbots.com/tool/lightning-wallet-mcp/)
+
+Custodial agent wallet by Lightning Faucet with MCP server and CLI: pays L402 APIs, invoices and Lightning addresses, with budgets
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Spark MCP](https://satsforbots.com/tool/spark-mcp/)
+
+Official MCP server for Spark wallets: agents create and pay Lightning invoices. Spark is a separate Bitcoin layer that connects to Lightning; keys stay local, but transfers rely on Spark operators
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [bark-mcp](https://satsforbots.com/tool/bark-mcp/)
+
+Second's MCP server that gives agents a Bark (barkd) wallet: pay Lightning invoices and L402 APIs, create invoices and check balances, with spend caps, network gating and confirmation guardrails
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [402-mcp](https://satsforbots.com/tool/402-mcp/)
+
+MCP server that finds paid APIs announced on Nostr and pays L402 and Cashu-gated endpoints over NWC within spend limits you set
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Loop MCP](https://satsforbots.com/tool/loop-mcp/)
+
+Loop XXI LLC offers 18 remote MCP tools for agents: 10 free and 8 paid, including Bitcoin fee estimates, cash runway calculations and text summaries. Paid calls cost 10 to 25 sats each over Lightning (L402).
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [Clean Web](https://satsforbots.com/tool/clean-web/)
+
+Remote MCP server and HTTP API that turns a public URL into clean Markdown, with robots.txt proof, a content hash and a did-this-page-change check. No key needed; 50 free pages per IP per UTC day, then 10 sats per page via Cashu (NUT-24), charged only on success.
+
+[MCP Servers](https://satsforbots.com/category/mcp-servers/)
+### [AIBTC MCP Server](https://satsforbots.com/tool/aibtc-mcp-server/)
+
+Open-source MCP server from AIBTC with an embedded, self-custodial Lightning wallet (Spark SDK) that pays L402 invoices automatically, with per-invoice and daily spend caps; most of its other tools are for Bitcoin L1 and Stacks

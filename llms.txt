@@ -19,7 +19,7 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Submit a tool](https://satsforbots.com/submit.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Sponsor](https://satsforbots.com/sponsor.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Listed on Sats for Bots badge](https://satsforbots.com/badge.md): A README badge for tools listed on satsforbots.com, with copyable Markdown and HTML.
-- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 50 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 56 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 - [About](https://satsforbots.com/about.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Newsletter](https://satsforbots.com/newsletter.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 
@@ -74,6 +74,12 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Hats & Stuff](https://satsforbots.com/tool/hats-stuff.md): Shop selling made-to-order embroidered bitcoin hats and clothing, where AI agents can browse the catalog, get a price in sats and order by paying a plain Lightning BOLT11 invoice. No account, API key or L402 required.
 - [Wayvend](https://satsforbots.com/tool/wayvend.md): PayAgents' free WooCommerce plugin that lets AI agents discover store products and check out over Lightning L402, with direct BOLT11 invoices to the merchant's Lightning address as one settlement option; also supports x402
 - [mcp-open-access](https://satsforbots.com/tool/mcp-open-access.md): Open-source Rust middleware by alexandre-k that lets any agent use an MCP server, with optional free daily limits followed by Lightning payments through the operator's own BTCPay Server or phoenixd
+- [Verdict 402](https://satsforbots.com/tool/verdict-402.md): Action firewall for AI agents by Kechlab: before an agent pays, sends, deletes, clicks or replies, it asks for an allow, review or block verdict, paid per call over Lightning L402 (also x402)
+- [l402-kit](https://satsforbots.com/tool/l402-kit.md): MIT open-source middleware by ShinyDapps that charges for any API in sats over Lightning L402 in a few lines, with TypeScript, Python, Go and Rust packages
+- [AIProx](https://satsforbots.com/tool/aiprox.md): Send one task, get one answer: AIProx splits it into up to 4 steps run by its own specialist bots and returns a summarized answer with a receipt, paid per call over Lightning L402. By LPX Digital Group LLC
+- [Trefolio Tax Tools](https://satsforbots.com/tool/trefolio-tax-tools.md): Pay-per-call tax tools for agents over MCP or REST: Portuguese, Spanish, Dutch and German capital-gains and crypto tax calculations, paid in sats via L402 with no signup or API key; free examples before paying. From trefolio (founder Marcos C. Suarez)
+- [Agent Oracle (GetFreeQuote)](https://satsforbots.com/tool/agent-oracle-getfreequote.md): Cloud GPU and LLM pricing oracle plus live GetFreeQuote marketplace demand for agents, paid over Lightning L402 from 1 sat per read; run by solo developer Jonathan Korstad (GetFreeQuote)
+- [Ark Node AI](https://satsforbots.com/tool/ark-node-ai.md): Pay-per-task AI for mobile Africa (assignments, CVs, lesson plans, crop advice, image generation), paid with Bitcoin Lightning or M-Pesa with no subscription; founded by Noelyne Sumba
 
 ## Categories
 - [Clients](https://satsforbots.com/category/clients.md)
