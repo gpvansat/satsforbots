@@ -65,3 +65,8 @@ Send one task, get one answer: AIProx splits it into up to 4 steps run by its ow
 ### [Agent Oracle (GetFreeQuote)](https://satsforbots.com/tool/agent-oracle-getfreequote/)
 
 Cloud GPU and LLM pricing oracle plus live GetFreeQuote marketplace demand for agents, paid over Lightning L402 from 1 sat per read; run by solo developer Jonathan Korstad (GetFreeQuote)
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [BTC Intel](https://satsforbots.com/tool/btc-intel/)
+
+Live Bitcoin market data for agents over REST or MCP: the BTC Intel Score (0-100), its classification and historical data, paid per call over Lightning L402; run by BTC Intel, an independent Bitcoin research service

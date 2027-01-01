@@ -65,3 +65,8 @@ Cloud GPU and LLM pricing oracle plus live GetFreeQuote marketplace demand for a
 ### [Ark Node AI](https://satsforbots.com/tool/ark-node-ai/)
 
 Pay-per-task AI for mobile Africa (assignments, CVs, lesson plans, crop advice, image generation), paid with Bitcoin Lightning or M-Pesa with no subscription; founded by Noelyne Sumba
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [BTC Intel](https://satsforbots.com/tool/btc-intel/)
+
+Live Bitcoin market data for agents over REST or MCP: the BTC Intel Score (0-100), its classification and historical data, paid per call over Lightning L402; run by BTC Intel, an independent Bitcoin research service

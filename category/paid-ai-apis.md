@@ -5,7 +5,7 @@
 Canonical: https://satsforbots.com/category/paid-ai-apis/
 
 ## Paid AI APIs
-9 tools. [All tools](https://satsforbots.com/directory/)
+10 tools. [All tools](https://satsforbots.com/directory/)
 Comparing these for an agent? Read [Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)](https://satsforbots.com/learn/best-lightning-ai-apis/).
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
@@ -54,3 +54,8 @@ Cloud GPU and LLM pricing oracle plus live GetFreeQuote marketplace demand for a
 ### [Ark Node AI](https://satsforbots.com/tool/ark-node-ai/)
 
 Pay-per-task AI for mobile Africa (assignments, CVs, lesson plans, crop advice, image generation), paid with Bitcoin Lightning or M-Pesa with no subscription; founded by Noelyne Sumba
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [BTC Intel](https://satsforbots.com/tool/btc-intel/)
+
+Live Bitcoin market data for agents over REST or MCP: the BTC Intel Score (0-100), its classification and historical data, paid per call over Lightning L402; run by BTC Intel, an independent Bitcoin research service

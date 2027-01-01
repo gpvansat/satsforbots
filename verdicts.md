@@ -1,13 +1,13 @@
 # Verdicts
 
-> A fresh hands-on check of all 56 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+> A fresh hands-on check of all 57 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 
 Canonical: https://satsforbots.com/verdicts/
 
 ## Verdicts
 We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of four verdicts: Working, Thin docs, Stale or Down, with the evidence behind it. A verdict is not a delisting; listings stay up while owners are contacted.
 
-56 tools checked: 53 working, 0 thin docs, 3 stale, 0 down.
+57 tools checked: 54 working, 0 thin docs, 3 stale, 0 down.
 
 ## What failed
 
@@ -38,6 +38,7 @@ We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of
  | [barkget](https://satsforbots.com/tool/barkget/) | Clients | Working | GitLab project and README up; no releases listed; latest default-branch commit Nov 9, 2026.
  | [Bitrovas API](https://satsforbots.com/tool/bitrovas-api/) | Paid AI APIs | Working | Listed page up and readable.
  | [Breez SDK](https://satsforbots.com/tool/breez-sdk/) | SDKs | Working | Listed page up; breez/spark-sdk README available; latest release 0.32.0 on Dec 16, 2026; latest default-branch commit Jan 1, 2027.
+ | [BTC Intel](https://satsforbots.com/tool/btc-intel/) | Paid AI APIs | Working | Site, llms.txt and company page up; its terms name BTC Intel as the contracting party, an independent Bitcoin research service, and its privacy policy names BTC Intel as responsible for personal information. An unpaid GET to /api/agent/score returned HTTP 402 with an L402 challenge and a 506-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
  | [Cashu](https://satsforbots.com/tool/cashu/) | Protocols | Working | cashu.space up; the Cashu NUTs specification repo README is available, last updated Dec 23, 2026.
  | [Clean Web](https://satsforbots.com/tool/clean-web/) | MCP Servers | Working | Listed page up and readable. The page documents 10 free pages per IP per day, 10 sats per page via Cashu after that, and Lightning invoices; its health endpoint returned 200.
  | [HAL Market](https://satsforbots.com/tool/hal-market/) | Marketplaces | Working | Listed page up and readable.

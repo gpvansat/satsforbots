@@ -41,7 +41,7 @@ Index of paid L402/x402 API endpoints with health checks and MCP search
 L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
 
 ## Categories
-[Clients (3)](https://satsforbots.com/category/clients/) [Directories (3)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (10)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (4)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (9)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (3)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (5)](https://satsforbots.com/category/sdks/) [Seller Tools (9)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
+[Clients (3)](https://satsforbots.com/category/clients/) [Directories (3)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (10)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (4)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (10)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (3)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (5)](https://satsforbots.com/category/sdks/) [Seller Tools (9)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
 
 ## Guides
 
