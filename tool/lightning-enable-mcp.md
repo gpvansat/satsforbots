@@ -16,9 +16,9 @@ Note: Lightning Enable MCP 2.6.0 adds one-click wallet connect in both the .NET 
  | Website | [https://docs.lightningenable.com](https://docs.lightningenable.com)
 [https://github.com/refined-element/lightning-enable-mcp/blob/main/CHANGELOG.md](https://github.com/refined-element/lightning-enable-mcp/blob/main/CHANGELOG.md)
  | Category | MCP Servers
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Docs up; MCP 2.6.0 (Dec 16, 2026) adds one-click wallet connect via Alby Hub or Alby Go; latest commit Dec 24, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up; refined-element/lightning-enable-mcp README available; no releases listed; latest default-branch commit Dec 24, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Lightning Enable MCP? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

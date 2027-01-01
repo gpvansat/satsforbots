@@ -41,7 +41,7 @@ Index of paid L402/x402 API endpoints with health checks and MCP search
 L402 reverse proxy that gates any API behind Lightning payments, now with metered (pay-per-token) pricing and Wavelength-backed invoices
 
 ## Categories
-[Clients (3)](https://satsforbots.com/category/clients/) [Directories (3)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (9)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (4)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (5)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (3)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (4)](https://satsforbots.com/category/sdks/) [Seller Tools (7)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
+[Clients (3)](https://satsforbots.com/category/clients/) [Directories (3)](https://satsforbots.com/category/directories/) [Frameworks & Skills (2)](https://satsforbots.com/category/frameworks-skills/) [MCP Servers (9)](https://satsforbots.com/category/mcp-servers/) [Marketplaces (4)](https://satsforbots.com/category/marketplaces/) [Paid AI APIs (5)](https://satsforbots.com/category/paid-ai-apis/) [Payment APIs (3)](https://satsforbots.com/category/payment-apis/) [Protocols (3)](https://satsforbots.com/category/protocols/) [SDKs (5)](https://satsforbots.com/category/sdks/) [Seller Tools (8)](https://satsforbots.com/category/seller-tools/) [Wallets & Nodes (5)](https://satsforbots.com/category/wallets-nodes/)
 
 ## Guides
 
@@ -51,7 +51,7 @@ L402 reverse proxy that gates any API behind Lightning payments, now with metere
 - [Agent frameworks & chatbot integrations for Bitcoin Lightning](https://satsforbots.com/learn/lightning-agent-frameworks/): L402sdk, agent-bitcoin, Breez SDK, NWC connectors, and handling invoices, preimages and spend caps in chatbots.
 
 ## New this week
-[Hats & Stuff](https://satsforbots.com/tool/hats-stuff/), a shop where AI agents can order made-to-order embroidered bitcoin hats and clothing by paying a plain Lightning invoice, with no account or API key. [See the launch log →](https://satsforbots.com/launches/)
+[Wayvend](https://satsforbots.com/tool/wayvend/), PayAgents' WooCommerce plugin that lets AI agents buy from a store over Lightning L402. [mcp-open-access](https://satsforbots.com/tool/mcp-open-access/), Rust middleware that adds optional Lightning payments to MCP servers. [Hats & Stuff](https://satsforbots.com/tool/hats-stuff/), a shop where AI agents can order made-to-order embroidered bitcoin hats and clothing by paying a plain Lightning invoice, with no account or API key. [See the launch log →](https://satsforbots.com/launches/)
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)

@@ -16,9 +16,9 @@ Note: Run by Unnecessary Pixels (Italy). Bundles have a fixed price in sats and 
  | Website | [https://lampo.run](https://lampo.run)
 [https://github.com/lamporun/l402-bridge](https://github.com/lamporun/l402-bridge)
  | Category | Paid AI APIs
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Site and /v1/models up; unpaid chat request for DeepSeek V4 Flash returned HTTP 402 (L402 Lightning); now also offers prepaid API keys bought with a Lightning invoice and browser CORS on /v1; l402-bridge commit Dec 11, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up; lamporun/l402-bridge README available; no releases listed; latest default-branch commit Dec 11, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Lampo? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

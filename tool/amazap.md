@@ -15,9 +15,9 @@ Note: Listed for its Lightning (L402) payments. Its catalog also shows x402 (USD
 
  | Website | [https://amazap.com](https://amazap.com)
  | Category | Marketplaces
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Site up; the remote MCP server (v0.5.23) answered initialize, and an unpaid call to a paid API returned HTTP 402 with a 43-sat L402 Lightning invoice. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up and readable. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Amazap? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

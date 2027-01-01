@@ -16,9 +16,9 @@ Note: Operated by Hats & Stuff in Kington, United Kingdom. GET /api/products lis
  | Website | [https://hatsandstuff.com/agents](https://hatsandstuff.com/agents)
 [https://hatsandstuff.com/api/products](https://hatsandstuff.com/api/products)
  | Category | Marketplaces
- | Last verified | 2026-12-29
- | Verdict | Working checked Dec 29, 2026
-Dec 29, 2026: agent docs and live catalog API (GET /api/products returned 200 with sats prices); quote → order → BOLT11 invoice flow documented; no account or API key. Invoice not triggered, since it requires a real order with a delivery address. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up and readable. Public catalog API returned 200 and the agent docs describe ordering with a Lightning invoice. No order or invoice was created. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Hats & Stuff? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

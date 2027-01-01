@@ -14,9 +14,9 @@ Open protocol for apps and agents to control a remote Lightning wallet with scop
 
  | Website | [https://nwc.dev](https://nwc.dev)
  | Category | Protocols
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-nwc.dev and docs.nwc.dev up; the NIPs repo that holds the NWC spec (NIP-47) was updated Dec 2, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+nwc.dev up; the NIPs repo that holds the NWC spec (NIP-47) was last updated Dec 27, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Nostr Wallet Connect (NWC)? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

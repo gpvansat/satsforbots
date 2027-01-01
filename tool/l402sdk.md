@@ -14,9 +14,9 @@ Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and 
 
  | Website | [https://github.com/lightninglabs/L402sdk](https://github.com/lightninglabs/L402sdk)
  | Category | SDKs
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Repo up with docs and examples; latest commit to main Dec 1, 2026, with branch activity Dec 10, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Repo and README up; no releases listed; latest default-branch commit Dec 1, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built L402sdk? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
@@ -40,3 +40,8 @@ Self-custodial Lightning SDK for embedding payments in apps and agents
 ### [agent-bitcoin](https://satsforbots.com/tool/agent-bitcoin/)
 
 Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your own LND, with an L402 client and Nostr coordination
+
+[SDKs](https://satsforbots.com/category/sdks/)
+### [mcp-open-access](https://satsforbots.com/tool/mcp-open-access/)
+
+Open-source Rust middleware by alexandre-k that lets any agent use an MCP server, with optional free daily limits followed by Lightning payments through the operator's own BTCPay Server or phoenixd

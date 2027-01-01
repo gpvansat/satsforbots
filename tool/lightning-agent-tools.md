@@ -14,9 +14,9 @@ Lightning Labs' 7 open-source agent skills + MCP server to run a node, pay L402 
 
  | Website | [https://github.com/lightninglabs/lightning-agent-tools](https://github.com/lightninglabs/lightning-agent-tools)
  | Category | Frameworks & Skills
- | Last verified | 2026-12-25
- | Verdict | Stale checked Dec 25, 2026
-Repo and README up, but the latest commit is still May 29, 2026 (more than six months ago) and the latest release is v0.2.5 (Feb 11, 2026). Still usable; check for updates before relying on it. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Stale checked Jan 1, 2027
+Repo and README up; latest release v0.2.5 on Feb 11, 2026; latest default-branch commit May 29, 2026. No commits or releases in more than six months; check for updates before relying on it. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Lightning Agent Tools? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

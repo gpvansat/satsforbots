@@ -14,9 +14,9 @@ Index of paid L402/x402 API endpoints with health checks and MCP search
 
  | Website | [https://402index.io](https://402index.io)
  | Category | Directories
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Site and llms.txt up; indexing 1,403 L402 endpoints alongside x402 and MPP, and its free public API (/api/v1/services) answered live queries on the check date. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up; ryanthegentry/402index README available; latest release v0.9.0 on May 22, 2026; latest default-branch commit Jan 1, 2027. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built 402 Index? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

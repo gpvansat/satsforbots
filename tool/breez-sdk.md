@@ -14,9 +14,9 @@ Self-custodial Lightning SDK for embedding payments in apps and agents
 
  | Website | [https://breez.technology/sdk/](https://breez.technology/sdk/)
  | Category | SDKs
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Site and docs up; breez/spark-sdk release 0.32.0 (Dec 16 / Dec 21 update), latest commit Dec 24, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up; breez/spark-sdk README available; latest release 0.32.0 on Dec 16, 2026; latest default-branch commit Jan 1, 2027. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Breez SDK? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
@@ -40,3 +40,8 @@ Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and 
 ### [agent-bitcoin](https://satsforbots.com/tool/agent-bitcoin/)
 
 Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your own LND, with an L402 client and Nostr coordination
+
+[SDKs](https://satsforbots.com/category/sdks/)
+### [mcp-open-access](https://satsforbots.com/tool/mcp-open-access/)
+
+Open-source Rust middleware by alexandre-k that lets any agent use an MCP server, with optional free daily limits followed by Lightning payments through the operator's own BTCPay Server or phoenixd

@@ -14,9 +14,9 @@ Curated directory of L402/x402 paid APIs for AI agents
 
  | Website | [https://satring.com](https://satring.com)
  | Category | Directories
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Site and docs up; its search API returned live service listings. Listing pages, analytics and repeat searches ask for an L402 payment (100 to 500 sats). [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up; clankwright/satring README available; no releases listed; latest default-branch commit Dec 31, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Satring? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

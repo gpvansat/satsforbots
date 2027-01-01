@@ -15,9 +15,9 @@ Note: Run by Bitrovas (in formation), Switzerland. Most endpoints take a POST wi
 
  | Website | [https://api.bitrovas.ch/docs](https://api.bitrovas.ch/docs)
  | Category | Paid AI APIs
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Docs and service list up; an unpaid poisoncheck request returned HTTP 402 with a 21-sat L402 Lightning invoice. New UTXO planner service registered Dec 9, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up and readable. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Bitrovas API? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

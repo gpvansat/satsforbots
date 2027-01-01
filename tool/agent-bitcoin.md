@@ -14,9 +14,9 @@ Python SDK for agent-to-agent and agent-to-merchant Lightning payments over your
 
  | Website | [https://github.com/gpu7/agent-bitcoin](https://github.com/gpu7/agent-bitcoin)
  | Category | SDKs
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Repo up with a full README; release v27.1.3 on Nov 22, 2026, latest commit Dec 8, 2026. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Repo and README up; latest release v27.1.3 on Nov 22, 2026; latest default-branch commit Dec 22, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built agent-bitcoin? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
@@ -40,3 +40,8 @@ Self-custodial Lightning SDK for embedding payments in apps and agents
 ### [L402sdk](https://satsforbots.com/tool/l402sdk/)
 
 Lightning Labs' Rust L402 client SDK with TypeScript, Python, Vercel AI SDK and LangChain bindings and spend budgets
+
+[SDKs](https://satsforbots.com/category/sdks/)
+### [mcp-open-access](https://satsforbots.com/tool/mcp-open-access/)
+
+Open-source Rust middleware by alexandre-k that lets any agent use an MCP server, with optional free daily limits followed by Lightning payments through the operator's own BTCPay Server or phoenixd

@@ -10,6 +10,14 @@ Notable releases in Bitcoin x AI agents, newest first.
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
 [Sponsor this slot with sats →](https://satsforbots.com/sponsor/)
+Jan 1, 2027: [Wayvend](https://satsforbots.com/tool/wayvend/) is now listed on satsforbots.com: PayAgents' free WooCommerce plugin that lets AI agents discover products and check out over Lightning L402. [Repo](https://github.com/WPPlugins/wayvend-for-woocommerce)
+
+Jan 1, 2027: [mcp-open-access](https://satsforbots.com/tool/mcp-open-access/) is now listed on satsforbots.com: open-source Rust middleware by alexandre-k that adds optional Lightning payments to MCP servers through BTCPay Server or phoenixd. [Repo](https://github.com/alexandre-k/mcp-open-access)
+
+Dec 31, 2026: satsforbots.com now shows verification receipts from keel.bot, a sister project, on tool listings.
+
+Dec 30, 2026: satsforbots.com launched a free, read-only [MCP server](https://github.com/gpvansat/satsforbots/tree/main/mcp) for searching the directory and reading tool verdicts, published to the official MCP Registry as com.satsforbots/directory.
+
 Dec 29, 2026: [Hats & Stuff](https://satsforbots.com/tool/hats-stuff/) is now listed on satsforbots.com: a shop where AI agents can order made-to-order embroidered bitcoin hats and clothing by paying a plain Lightning invoice, with no account or API key. [Site](https://hatsandstuff.com/agents)
 
 Dec 25, 2026: [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/) is now listed on satsforbots.com: an open-source Python FastMCP monetization SDK and protocol where agents or patrons use a Nostr npub (no email or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat. [Site](https://tollbooth-dpyc.com)

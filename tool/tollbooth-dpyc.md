@@ -16,9 +16,9 @@ Open-source Python FastMCP monetization SDK and protocol: agents or patrons iden
 [https://github.com/lonniev/tollbooth-sample](https://github.com/lonniev/tollbooth-sample)
 [https://mcps.tollbooth-dpyc.com](https://mcps.tollbooth-dpyc.com)
  | Category | Seller Tools
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Site (tollbooth-dpyc.com), About page, hosted MCP catalog (mcps.tollbooth-dpyc.com) and sample repo (github.com/lonniev/tollbooth-sample, latest commit Dec 25, 2026) all up. Documents Nostr npub identity, out-of-band Lightning L402 credit-tranche top-ups, and per-tool FastMCP pricing. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up; lonniev/tollbooth-sample README available; latest release v0.5.4 on Nov 26, 2026; latest default-branch commit Dec 30, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Tollbooth DPYC? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
@@ -57,3 +57,8 @@ Open-source nginx module that puts an L402 Lightning paywall in front of any HTT
 ### [barkgate](https://satsforbots.com/tool/barkgate/)
 
 Second's open-source 402 payment gateway on a Bark (barkd) wallet, like Aperture without a Lightning node: unpaid requests get an Aperture-compatible L402 Lightning invoice or an Ark 402 offer, and each payment opens a credit line that requests draw down
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Wayvend](https://satsforbots.com/tool/wayvend/)
+
+PayAgents' free WooCommerce plugin that lets AI agents discover store products and check out over Lightning L402, with direct BOLT11 invoices to the merchant's Lightning address as one settlement option; also supports x402

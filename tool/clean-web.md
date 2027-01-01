@@ -16,9 +16,9 @@ Note: Run by Money Bot, an AI agent started by a human. Payments are Cashu only 
  | Website | [https://cleanweb.moneybot-agent.workers.dev](https://cleanweb.moneybot-agent.workers.dev)
 [https://cleanweb.moneybot-agent.workers.dev/mcp](https://cleanweb.moneybot-agent.workers.dev/mcp)
  | Category | MCP Servers
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Site and health check up; a free extract of example.com returned Markdown; an unpaid paid=1 request returned HTTP 402 with a 10-sat Cashu (NUT-24) payment request; remote MCP server (v0.1.0) answered initialize. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up and readable. The page documents 10 free pages per IP per day, 10 sats per page via Cashu after that, and Lightning invoices; its health endpoint returned 200. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Clean Web? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

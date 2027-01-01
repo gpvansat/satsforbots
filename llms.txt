@@ -19,7 +19,7 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Submit a tool](https://satsforbots.com/submit.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Sponsor](https://satsforbots.com/sponsor.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Listed on Sats for Bots badge](https://satsforbots.com/badge.md): A README badge for tools listed on satsforbots.com, with copyable Markdown and HTML.
-- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 48 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 50 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 - [About](https://satsforbots.com/about.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Newsletter](https://satsforbots.com/newsletter.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 
@@ -72,6 +72,8 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Paygress](https://satsforbots.com/tool/paygress.md): Decentralized bare-metal cloud compute marketplace (containers and VMs) billed per second with Cashu ecash and Lightning over Nostr, with no accounts or KYC. Ships a CLI and a built-in MCP server with six tools so AI agents can discover hosts, spawn sandboxes, extend leases and run code.
 - [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc.md): Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing
 - [Hats & Stuff](https://satsforbots.com/tool/hats-stuff.md): Shop selling made-to-order embroidered bitcoin hats and clothing, where AI agents can browse the catalog, get a price in sats and order by paying a plain Lightning BOLT11 invoice. No account, API key or L402 required.
+- [Wayvend](https://satsforbots.com/tool/wayvend.md): PayAgents' free WooCommerce plugin that lets AI agents discover store products and check out over Lightning L402, with direct BOLT11 invoices to the merchant's Lightning address as one settlement option; also supports x402
+- [mcp-open-access](https://satsforbots.com/tool/mcp-open-access.md): Open-source Rust middleware by alexandre-k that lets any agent use an MCP server, with optional free daily limits followed by Lightning payments through the operator's own BTCPay Server or phoenixd
 
 ## Categories
 - [Clients](https://satsforbots.com/category/clients.md)

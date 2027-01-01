@@ -14,9 +14,9 @@ API for sending and receiving Bitcoin/Lightning payments
 
  | Website | [https://docs.strike.me](https://docs.strike.me)
  | Category | Payment APIs
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Docs up; the API answers unauthenticated calls with a 401 (unspecified identity), as expected without a key. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up and readable. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built Strike API? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

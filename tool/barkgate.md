@@ -15,9 +15,9 @@ Note: Not a Lightning node. barkgate runs on a barkd wallet on Ark, a separate B
 
  | Website | [https://gitlab.com/ark-bitcoin/labs/barkgate](https://gitlab.com/ark-bitcoin/labs/barkgate)
  | Category | Seller Tools
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Repo up with a full README; latest commit Nov 17, 2026. Self-hosted, so there is no public endpoint to test. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+GitLab project and README up; no releases listed; latest default-branch commit Nov 17, 2026. Self-hosted, so there is no public endpoint to test. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built barkgate? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
@@ -56,3 +56,8 @@ Open-source nginx module that puts an L402 Lightning paywall in front of any HTT
 ### [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/)
 
 Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Wayvend](https://satsforbots.com/tool/wayvend/)
+
+PayAgents' free WooCommerce plugin that lets AI agents discover store products and check out over Lightning L402, with direct BOLT11 invoices to the merchant's Lightning address as one settlement option; also supports x402

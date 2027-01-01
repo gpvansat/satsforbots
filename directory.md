@@ -250,6 +250,16 @@ Open-source Python FastMCP monetization SDK and protocol: agents or patrons iden
 
 Shop selling made-to-order embroidered bitcoin hats and clothing, where AI agents can browse the catalog, get a price in sats and order by paying a plain Lightning BOLT11 invoice. No account, API key or L402 required.
 
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Wayvend](https://satsforbots.com/tool/wayvend/)
+
+PayAgents' free WooCommerce plugin that lets AI agents discover store products and check out over Lightning L402, with direct BOLT11 invoices to the merchant's Lightning address as one settlement option; also supports x402
+
+[SDKs](https://satsforbots.com/category/sdks/)
+### [mcp-open-access](https://satsforbots.com/tool/mcp-open-access/)
+
+Open-source Rust middleware by alexandre-k that lets any agent use an MCP server, with optional free daily limits followed by Lightning payments through the operator's own BTCPay Server or phoenixd
+
 ## FAQ
 
 ### What does "metered" or pay-per-use billing mean on an L402 endpoint?
@@ -258,7 +268,7 @@ It means the price is charged per request or per consumption unit in sats, negot
 
 ### How do the dated verdicts work?
 
-Each tool carries the date and evidence of our last hands-on check (latest full pass: Dec 25, 2026, on the [Verdicts](https://satsforbots.com/verdicts/) page). We open the tool's site, docs and repo on the check date; a paid L402 endpoint counts as Working when an unpaid request returns HTTP 402 with a Lightning invoice — we never pay during a check. Repository tools are judged on commits and releases, and anything without activity for over six months is marked Stale. Allowed statuses: Working, Thin docs, Stale, Down.
+Each tool carries the date and evidence of our last hands-on check (latest full pass: Jan 1, 2027, on the [Verdicts](https://satsforbots.com/verdicts/) page). We open the tool's site, docs and repo on the check date; a paid L402 endpoint counts as Working when an unpaid request returns HTTP 402 with a Lightning invoice — we never pay during a check. Repository tools are judged on commits and releases, and anything without activity for over six months is marked Stale. Allowed statuses: Working, Thin docs, Stale, Down.
 
 ### What's the difference between Lightning, NWC and Cashu — which do I need?
 

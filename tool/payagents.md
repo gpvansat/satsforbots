@@ -15,9 +15,9 @@ Note: Listed for its Lightning (L402) payments. It also supports USDC via x402. 
 
  | Website | [https://payagents.io](https://payagents.io)
  | Category | Seller Tools
- | Last verified | 2026-12-25
- | Verdict | Working checked Dec 25, 2026
-Site up; npm payagents-mcp 0.1.2 published Aug 22, 2026. Free in beta. [All verdicts](https://satsforbots.com/verdicts/)
+ | Last verified | 2027-01-01
+ | Verdict | Working checked Jan 1, 2027
+Listed page up and readable; npm payagents-mcp 0.1.2 published Aug 22, 2026. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built PayAgents? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)
@@ -56,3 +56,8 @@ Second's open-source 402 payment gateway on a Bark (barkd) wallet, like Aperture
 ### [Tollbooth DPYC](https://satsforbots.com/tool/tollbooth-dpyc/)
 
 Open-source Python FastMCP monetization SDK and protocol: agents or patrons identify with a Nostr npub (no account or KYC), pre-fund credit tranches via out-of-band Lightning L402 invoices, and spend call-by-call down to 1 sat with dynamic per-tool pricing
+
+[Seller Tools](https://satsforbots.com/category/seller-tools/)
+### [Wayvend](https://satsforbots.com/tool/wayvend/)
+
+PayAgents' free WooCommerce plugin that lets AI agents discover store products and check out over Lightning L402, with direct BOLT11 invoices to the merchant's Lightning address as one settlement option; also supports x402
