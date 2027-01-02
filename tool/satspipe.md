@@ -80,3 +80,8 @@ Live Bitcoin market data for agents over REST or MCP: the BTC Intel Score (0-100
 ### [LLMOps.Pro Search](https://satsforbots.com/tool/llmops-pro-search/)
 
 Web search for AI agents with no signup or API key, paid per search at 50 sats over Lightning L402; open-source search service from LLMOps.Pro, the company of Mauro Moro
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [keel.bot](https://satsforbots.com/tool/keel-bot/)
+
+Delivery verification and reliability scores for AI agents: keel re-checks an API endpoint and returns an Ed25519-signed receipt, paid per call over Lightning L402 at 5 sats for delivery verification or 2 sats for a reliability score, with no account or API key; run by Gerrit van Sittert

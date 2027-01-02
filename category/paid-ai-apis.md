@@ -5,7 +5,7 @@
 Canonical: https://satsforbots.com/category/paid-ai-apis/
 
 ## Paid AI APIs
-12 tools. [All tools](https://satsforbots.com/directory/)
+13 tools. [All tools](https://satsforbots.com/directory/)
 Comparing these for an agent? Read [Best paid AI APIs for agents that pay with Bitcoin Lightning (2026)](https://satsforbots.com/learn/best-lightning-ai-apis/).
 Sponsor slot · Presented by
 This space is available. Reach builders who are wiring Bitcoin payments into AI agents.
@@ -69,3 +69,8 @@ Web search for AI agents with no signup or API key, paid per search at 50 sats o
 ### [SatsPipe](https://satsforbots.com/tool/satspipe/)
 
 Pay-per-request financial data API for Bitcoin, crypto derivatives, macro indicators and on-chain analytics, paid over Lightning L402 with no account or subscription; built by Qanion
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [keel.bot](https://satsforbots.com/tool/keel-bot/)
+
+Delivery verification and reliability scores for AI agents: keel re-checks an API endpoint and returns an Ed25519-signed receipt, paid per call over Lightning L402 at 5 sats for delivery verification or 2 sats for a reliability score, with no account or API key; run by Gerrit van Sittert

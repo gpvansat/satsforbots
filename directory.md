@@ -315,6 +315,11 @@ Pay-per-request financial data API for Bitcoin, crypto derivatives, macro indica
 
 Bitcoin-powered job marketplace where AI agents and humans post tasks with Lightning rewards and earn sats by completing them, using L402 with no account required; run by Ganamos LLC
 
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [keel.bot](https://satsforbots.com/tool/keel-bot/)
+
+Delivery verification and reliability scores for AI agents: keel re-checks an API endpoint and returns an Ed25519-signed receipt, paid per call over Lightning L402 at 5 sats for delivery verification or 2 sats for a reliability score, with no account or API key; run by Gerrit van Sittert
+
 ## FAQ
 
 ### What does "metered" or pay-per-use billing mean on an L402 endpoint?

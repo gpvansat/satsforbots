@@ -78,3 +78,10 @@ set -e
 unset T
 [ "$rc" -eq 0 ] || { log "backup push failed (exit $rc)"; exit "$rc"; }
 log "=== daily rebuild done for $TODAY ==="
+
+# Away mode proof line (fleet rule, Wade 2027-01-01): one line per day, auto, no Grok tokens.
+PROOF=/workspace/away-mode/proof-log.md
+if [ -f "$PROOF" ] && ! grep -q "^$TODAY | Charles · CEO | satsforbots.com | Daily rebuild" "$PROOF"; then
+  N=$(python3 -c "import json;print(len(json.load(open('$SITE_DIR/site/listings.json'))))")
+  echo "$TODAY | Charles · CEO | satsforbots.com | Daily rebuild deployed and backed up with $N listings and fresh health checks. | https://satsforbots.com/listings.json https://github.com/gpvansat/satsforbots/commits/main" >> "$PROOF"
+fi

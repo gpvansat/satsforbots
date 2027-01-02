@@ -1,13 +1,13 @@
 # Verdicts
 
-> A fresh hands-on check of all 61 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+> A fresh hands-on check of all 62 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 
 Canonical: https://satsforbots.com/verdicts/
 
 ## Verdicts
 We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of four verdicts: Working, Thin docs, Stale or Down, with the evidence behind it. A verdict is not a delisting; listings stay up while owners are contacted.
 
-61 tools checked: 58 working, 0 thin docs, 3 stale, 0 down.
+62 tools checked: 59 working, 0 thin docs, 3 stale, 0 down.
 
 ## What failed
 
@@ -44,6 +44,7 @@ We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of
  | [Ganamos](https://satsforbots.com/tool/ganamos/) | Marketplaces | Working | Site and agent docs up; its contact page names Ganamos LLC as the operator. An unpaid POST to /api/fixes returned HTTP 402 with an L402 challenge and a 10-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
  | [HAL Market](https://satsforbots.com/tool/hal-market/) | Marketplaces | Working | Listed page up and readable.
  | [Hats & Stuff](https://satsforbots.com/tool/hats-stuff/) | Marketplaces | Working | Listed page up and readable. Public catalog API returned 200 and the agent docs describe ordering with a Lightning invoice. No order or invoice was created.
+ | [keel.bot](https://satsforbots.com/tool/keel-bot/) | Paid AI APIs | Working | Site and agent docs up; its terms name Gerrit van Sittert as the operator. An unpaid GET to api.keel.bot/v1/score returned HTTP 402 with an L402 challenge and a 2-sat mainnet Lightning invoice on Jan 2, 2027 (test_mode false). Nothing was paid.
  | [L402 Protocol Spec](https://satsforbots.com/tool/l402-protocol-spec/) | Protocols | Working | L402 specification is published and readable. Latest commit Mar 20, 2026; implementations remain active (Aperture repo and README up, latest Aperture commit Dec 18, 2026).
  | [l402-kit](https://satsforbots.com/tool/l402-kit/) | Seller Tools | Working | Site and llms.txt up; public GitHub repo ShinyDapps/l402-kit. Its own VERITY endpoint (/api/verity/alpha) returned HTTP 402 with an L402 challenge and a Lightning invoice to an unpaid POST on Jan 1, 2027. Nothing was paid.
  | [L402sdk](https://satsforbots.com/tool/l402sdk/) | SDKs | Working | Repo and README up; no releases listed; latest default-branch commit Dec 1, 2026.
