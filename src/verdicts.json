@@ -249,6 +249,10 @@
     "keel-bot": [
       "Working",
       "Site and agent docs up; its terms name Gerrit Pieter as the operator. An unpaid GET to api.keel.bot/v1/score returned HTTP 402 with an L402 challenge and a 2-sat mainnet Lightning invoice on Jan 2, 2027 (test_mode false). Nothing was paid."
+    ],
+    "glyphcall": [
+      "Working",
+      "Site and agent docs up; its about page names SpellzCode, a small software business in Sweden, as the seller, and its contact page names SpellzCode as the operator. An unpaid GET to glyphcall.com/weather?city=London&l402=1 returned HTTP 402 with an L402 challenge and a 5-sat mainnet Lightning invoice on Jan 2, 2027. Its MCP server at glyphcall.com/mcp responded to initialize and listed 15 tools. Nothing was paid."
     ]
   }
 }

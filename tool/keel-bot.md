@@ -86,3 +86,8 @@ Web search for AI agents with no signup or API key, paid per search at 50 sats o
 ### [SatsPipe](https://satsforbots.com/tool/satspipe/)
 
 Pay-per-request financial data API for Bitcoin, crypto derivatives, macro indicators and on-chain analytics, paid over Lightning L402 with no account or subscription; built by Qanion
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Glyphcall](https://satsforbots.com/tool/glyphcall/)
+
+Pay-per-call data tools for AI agents over REST or MCP (weather, stocks, SEC filings, company and VAT checks, sanctions screening, web and PDF conversion), paid per call over Lightning L402 (5 sats for a weather call, using ?l402=1), with no account or API key; run by SpellzCode, a small software business in Sweden

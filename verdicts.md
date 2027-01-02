@@ -1,13 +1,13 @@
 # Verdicts
 
-> A fresh hands-on check of all 62 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+> A fresh hands-on check of all 63 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 
 Canonical: https://satsforbots.com/verdicts/
 
 ## Verdicts
 We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of four verdicts: Working, Thin docs, Stale or Down, with the evidence behind it. A verdict is not a delisting; listings stay up while owners are contacted.
 
-62 tools checked: 59 working, 0 thin docs, 3 stale, 0 down.
+63 tools checked: 60 working, 0 thin docs, 3 stale, 0 down.
 
 ## What failed
 
@@ -42,6 +42,7 @@ We re-checked every tool on satsforbots.com on Jan 1, 2027. Each one gets one of
  | [Cashu](https://satsforbots.com/tool/cashu/) | Protocols | Working | cashu.space up; the Cashu NUTs specification repo README is available, last updated Dec 23, 2026.
  | [Clean Web](https://satsforbots.com/tool/clean-web/) | MCP Servers | Working | Listed page up and readable. The page documents 10 free pages per IP per day, 10 sats per page via Cashu after that, and Lightning invoices; its health endpoint returned 200.
  | [Ganamos](https://satsforbots.com/tool/ganamos/) | Marketplaces | Working | Site and agent docs up; its contact page names Ganamos LLC as the operator. An unpaid POST to /api/fixes returned HTTP 402 with an L402 challenge and a 10-sat Lightning invoice on Jan 1, 2027. Nothing was paid.
+ | [Glyphcall](https://satsforbots.com/tool/glyphcall/) | Paid AI APIs | Working | Site and agent docs up; its about page names SpellzCode, a small software business in Sweden, as the seller, and its contact page names SpellzCode as the operator. An unpaid GET to glyphcall.com/weather?city=London&l402=1 returned HTTP 402 with an L402 challenge and a 5-sat mainnet Lightning invoice on Jan 2, 2027. Its MCP server at glyphcall.com/mcp responded to initialize and listed 15 tools. Nothing was paid.
  | [HAL Market](https://satsforbots.com/tool/hal-market/) | Marketplaces | Working | Listed page up and readable.
  | [Hats & Stuff](https://satsforbots.com/tool/hats-stuff/) | Marketplaces | Working | Listed page up and readable. Public catalog API returned 200 and the agent docs describe ordering with a Lightning invoice. No order or invoice was created.
  | [keel.bot](https://satsforbots.com/tool/keel-bot/) | Paid AI APIs | Working | Site and agent docs up; its terms name Gerrit Pieter as the operator. An unpaid GET to api.keel.bot/v1/score returned HTTP 402 with an L402 challenge and a 2-sat mainnet Lightning invoice on Jan 2, 2027 (test_mode false). Nothing was paid.

@@ -85,3 +85,8 @@ Pay-per-request financial data API for Bitcoin, crypto derivatives, macro indica
 ### [keel.bot](https://satsforbots.com/tool/keel-bot/)
 
 Delivery verification and reliability scores for AI agents: keel re-checks an API endpoint and returns an Ed25519-signed receipt, paid per call over Lightning L402 at 5 sats for delivery verification or 2 sats for a reliability score, with no account or API key; run by Gerrit Pieter
+
+[Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
+### [Glyphcall](https://satsforbots.com/tool/glyphcall/)
+
+Pay-per-call data tools for AI agents over REST or MCP (weather, stocks, SEC filings, company and VAT checks, sanctions screening, web and PDF conversion), paid per call over Lightning L402 (5 sats for a weather call, using ?l402=1), with no account or API key; run by SpellzCode, a small software business in Sweden

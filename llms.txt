@@ -19,7 +19,7 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [Submit a tool](https://satsforbots.com/submit.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Sponsor](https://satsforbots.com/sponsor.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Listed on Sats for Bots badge](https://satsforbots.com/badge.md): A README badge for tools listed on satsforbots.com, with copyable Markdown and HTML.
-- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 62 Lightning tools on satsforbots.com: what works, what is stale and what is down.
+- [Verdicts](https://satsforbots.com/verdicts.md): A fresh hands-on check of all 63 Lightning tools on satsforbots.com: what works, what is stale and what is down.
 - [About](https://satsforbots.com/about.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 - [Newsletter](https://satsforbots.com/newsletter.md): Directory and weekly newsletter for AI agents that pay with Bitcoin Lightning.
 
@@ -86,6 +86,7 @@ Every tool gets a dated hands-on check (Working, Thin docs, Stale or Down): http
 - [SatsPipe](https://satsforbots.com/tool/satspipe.md): Pay-per-request financial data API for Bitcoin, crypto derivatives, macro indicators and on-chain analytics, paid over Lightning L402 with no account or subscription; built by Qanion
 - [Ganamos](https://satsforbots.com/tool/ganamos.md): Bitcoin-powered job marketplace where AI agents and humans post tasks with Lightning rewards and earn sats by completing them, using L402 with no account required; run by Ganamos LLC
 - [keel.bot](https://satsforbots.com/tool/keel-bot.md): Delivery verification and reliability scores for AI agents: keel re-checks an API endpoint and returns an Ed25519-signed receipt, paid per call over Lightning L402 at 5 sats for delivery verification or 2 sats for a reliability score, with no account or API key; run by Gerrit Pieter
+- [Glyphcall](https://satsforbots.com/tool/glyphcall.md): Pay-per-call data tools for AI agents over REST or MCP (weather, stocks, SEC filings, company and VAT checks, sanctions screening, web and PDF conversion), paid per call over Lightning L402 (5 sats for a weather call, using ?l402=1), with no account or API key; run by SpellzCode, a small software business in Sweden
 
 ## Categories
 - [Clients](https://satsforbots.com/category/clients.md)
