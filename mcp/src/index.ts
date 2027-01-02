@@ -18,6 +18,7 @@ import {
   searchTools,
   unknownSlugMessage,
 } from "./data";
+import { mainArgFor, recordUsage, type UsageOutcome } from "./usage";
 
 const SERVER_NAME = "satsforbots-directory";
 const SERVER_VERSION = "0.1.0";
@@ -59,6 +60,37 @@ function createServer() {
     },
   );
 
+  /** Anonymous usage logging helpers — see src/usage.ts for the privacy rules. */
+  function clientInfo(): { name: string; version: string } {
+    try {
+      // Backfilled per request by the SDK from the validated envelope (2026 era)
+      // or the initialize handshake (2025 era); undefined until/unless available.
+      const info = server.server.getClientVersion();
+      return { name: info?.name ?? "", version: info?.version ?? "" };
+    } catch {
+      return { name: "", version: "" };
+    }
+  }
+
+  function logUsage(
+    tool: string,
+    args: { query?: unknown; slug?: unknown; status?: unknown; category?: unknown } | undefined,
+    outcome: UsageOutcome,
+    resultCount: number,
+    startedAt: number,
+  ): void {
+    const info = clientInfo();
+    recordUsage(latestEnv, {
+      tool,
+      arg: mainArgFor(tool, args),
+      outcome,
+      clientName: info.name,
+      clientVersion: info.version,
+      resultCount,
+      latencyMs: Date.now() - startedAt,
+    });
+  }
+
   server.registerTool(
     "search_tools",
     {
@@ -89,18 +121,38 @@ function createServer() {
       }),
       annotations: READ_ONLY_ANNOTATIONS,
     },
-    async ({ query, category, rail, limit }) => {
-      let directory;
+    async (args) => {
+      const startedAt = Date.now();
       try {
-        directory = await loadDirectory();
-      } catch {
-        return errorResult(DATA_UNAVAILABLE);
+        let directory;
+        try {
+          directory = await loadDirectory();
+        } catch {
+          logUsage("search_tools", args, "error", 0, startedAt);
+          return errorResult(DATA_UNAVAILABLE);
+        }
+        const result = searchTools(directory.tools, {
+          query: args.query,
+          category: args.category,
+          rail: args.rail,
+          limit: args.limit,
+        });
+        if ("error" in result) {
+          logUsage("search_tools", args, "error", 0, startedAt);
+          return errorResult(result.error);
+        }
+        logUsage(
+          "search_tools",
+          args,
+          result.count === 0 ? "empty" : "ok",
+          result.count,
+          startedAt,
+        );
+        return jsonResult(result as unknown as Record<string, unknown>);
+      } catch (err) {
+        logUsage("search_tools", args, "error", 0, startedAt);
+        throw err;
       }
-      const result = searchTools(directory.tools, { query, category, rail, limit });
-      if ("error" in result) {
-        return errorResult(result.error);
-      }
-      return jsonResult(result as unknown as Record<string, unknown>);
     },
   );
 
@@ -113,21 +165,33 @@ function createServer() {
       }),
       annotations: READ_ONLY_ANNOTATIONS,
     },
-    async ({ slug }) => {
-      let directory;
+    async (args) => {
+      const startedAt = Date.now();
       try {
-        directory = await loadDirectory();
-      } catch {
-        return errorResult(DATA_UNAVAILABLE);
+        let directory;
+        try {
+          directory = await loadDirectory();
+        } catch {
+          logUsage("get_tool", args, "error", 0, startedAt);
+          return errorResult(DATA_UNAVAILABLE);
+        }
+        const tool = findTool(directory.tools, args.slug);
+        if (!tool) {
+          logUsage("get_tool", args, "empty", 0, startedAt);
+          return errorResult(unknownSlugMessage(args.slug.trim()));
+        }
+        const toolPageMarkdown = await fetchToolPageMarkdown(tool.slug);
+        logUsage("get_tool", args, "ok", 1, startedAt);
+        return jsonResult(
+          buildToolDetail(tool, toolPageMarkdown, directory.date) as unknown as Record<
+            string,
+            unknown
+          >,
+        );
+      } catch (err) {
+        logUsage("get_tool", args, "error", 0, startedAt);
+        throw err;
       }
-      const tool = findTool(directory.tools, slug);
-      if (!tool) {
-        return errorResult(unknownSlugMessage(slug.trim()));
-      }
-      const toolPageMarkdown = await fetchToolPageMarkdown(tool.slug);
-      return jsonResult(
-        buildToolDetail(tool, toolPageMarkdown, directory.date) as unknown as Record<string, unknown>,
-      );
     },
   );
 
@@ -138,14 +202,29 @@ function createServer() {
       inputSchema: z.object({}),
       annotations: READ_ONLY_ANNOTATIONS,
     },
-    async () => {
-      let directory;
+    async (args) => {
+      const startedAt = Date.now();
       try {
-        directory = await loadDirectory();
-      } catch {
-        return errorResult(DATA_UNAVAILABLE);
+        let directory;
+        try {
+          directory = await loadDirectory();
+        } catch {
+          logUsage("list_categories", args, "error", 0, startedAt);
+          return errorResult(DATA_UNAVAILABLE);
+        }
+        const result = listCategories(directory.tools);
+        logUsage(
+          "list_categories",
+          args,
+          result.categories.length === 0 ? "empty" : "ok",
+          result.categories.length,
+          startedAt,
+        );
+        return jsonResult(result as unknown as Record<string, unknown>);
+      } catch (err) {
+        logUsage("list_categories", args, "error", 0, startedAt);
+        throw err;
       }
-      return jsonResult(listCategories(directory.tools) as unknown as Record<string, unknown>);
     },
   );
 
@@ -158,18 +237,33 @@ function createServer() {
       }),
       annotations: READ_ONLY_ANNOTATIONS,
     },
-    async ({ status }) => {
-      let directory;
+    async (args) => {
+      const startedAt = Date.now();
       try {
-        directory = await loadDirectory();
-      } catch {
-        return errorResult(DATA_UNAVAILABLE);
+        let directory;
+        try {
+          directory = await loadDirectory();
+        } catch {
+          logUsage("list_by_status", args, "error", 0, startedAt);
+          return errorResult(DATA_UNAVAILABLE);
+        }
+        const result = listByStatus(directory.tools, args.status);
+        if ("error" in result) {
+          logUsage("list_by_status", args, "error", 0, startedAt);
+          return errorResult(result.error);
+        }
+        logUsage(
+          "list_by_status",
+          args,
+          result.count === 0 ? "empty" : "ok",
+          result.count,
+          startedAt,
+        );
+        return jsonResult(result as unknown as Record<string, unknown>);
+      } catch (err) {
+        logUsage("list_by_status", args, "error", 0, startedAt);
+        throw err;
       }
-      const result = listByStatus(directory.tools, status);
-      if ("error" in result) {
-        return errorResult(result.error);
-      }
-      return jsonResult(result as unknown as Record<string, unknown>);
     },
   );
 
@@ -184,8 +278,18 @@ interface Env {
   [key: string]: unknown;
 }
 
+/**
+ * Latest worker env, used only for the anonymous USAGE binding. The SDK builds
+ * server instances through a factory that receives { era, authInfo, requestInfo }
+ * — not env — so bindings cannot travel through the factory. Bindings are
+ * identical for every request within a Worker isolate, so holding the latest env
+ * here is safe; tool handlers read it when recording usage (see src/usage.ts).
+ */
+let latestEnv: unknown;
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    latestEnv = env;
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/") {
       return new Response(ROOT_NOTE, {

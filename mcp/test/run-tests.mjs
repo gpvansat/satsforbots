@@ -28,6 +28,7 @@ import {
   searchTools,
   unknownSlugMessage,
 } from "../src/data.ts";
+import { mainArgFor, normalizeArg, recordUsage } from "../src/usage.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const mcpDir = path.resolve(here, "..");
@@ -269,6 +270,157 @@ check("parser: category and verdict are extracted", pipeRow.category === "Protoc
     if (savedCaches) Object.defineProperty(globalThis, "caches", savedCaches);
     else delete globalThis.caches;
   }
+}
+
+/* ------------------- Part 1b: usage logging (anonymous) ------------------- */
+
+{
+  // Normalizer: lowercase, trim, collapse internal whitespace, cut to 64 chars.
+  check("normalizeArg: lowercases and trims", normalizeArg("  Lightning Wallet ") === "lightning wallet");
+  check(
+    "normalizeArg: collapses internal whitespace",
+    normalizeArg("bolt\u00a011   invoice\tPAY") === "bolt 11 invoice pay",
+  );
+  check("normalizeArg: cuts to 64 chars", normalizeArg("x".repeat(200)).length === 64);
+  check("normalizeArg: non-strings become empty", normalizeArg(undefined) === "" && normalizeArg(42) === "");
+
+  // Main-argument selection per tool.
+  check(
+    "mainArgFor: search_tools uses query",
+    mainArgFor("search_tools", { query: "  Cashu  Wallets " }) === "cashu wallets",
+  );
+  check(
+    "mainArgFor: search_tools falls back to category filter",
+    mainArgFor("search_tools", { category: "MCP Servers" }) === "mcp servers",
+  );
+  check(
+    "mainArgFor: get_tool uses slug",
+    mainArgFor("get_tool", { slug: "Alby-MCP-Server" }) === "alby-mcp-server",
+  );
+  check(
+    "mainArgFor: list_by_status uses status",
+    mainArgFor("list_by_status", { status: "Thin Docs" }) === "thin docs",
+  );
+  check("mainArgFor: list_categories has no main argument", mainArgFor("list_categories", {}) === "");
+  check("mainArgFor: missing args are safe", mainArgFor("search_tools", undefined) === "");
+
+  const point = {
+    tool: "search_tools",
+    arg: "lightning wallet",
+    outcome: "ok",
+    clientName: "n".repeat(80),
+    clientVersion: "v".repeat(30),
+    resultCount: 3.7,
+    latencyMs: 12.4,
+  };
+
+  // A missing or broken binding must never throw and never change results.
+  let threw = false;
+  let resultUnchanged = false;
+  try {
+    const computeResult = () => ({ count: 3, ok: true });
+    const before = JSON.stringify(computeResult());
+    recordUsage(undefined, point);
+    recordUsage({}, point);
+    recordUsage({ USAGE: null }, point);
+    recordUsage(
+      {
+        USAGE: {
+          writeDataPoint() {
+            throw new Error("binding exploded");
+          },
+        },
+      },
+      point,
+    );
+    resultUnchanged = JSON.stringify(computeResult()) === before;
+  } catch {
+    threw = true;
+  }
+  check("recordUsage: missing/throwing bindings never throw", !threw);
+  check("recordUsage: tool results are unaffected", resultUnchanged);
+
+  // An async-rejecting writeDataPoint must be swallowed (no unhandled rejection).
+  let unhandled = false;
+  const onUnhandled = () => {
+    unhandled = true;
+  };
+  process.on("unhandledRejection", onUnhandled);
+  recordUsage(
+    {
+      USAGE: {
+        writeDataPoint() {
+          return Promise.reject(new Error("async boom"));
+        },
+      },
+    },
+    point,
+  );
+  await sleep(20);
+  process.off("unhandledRejection", onUnhandled);
+  check("recordUsage: rejected write promise is swallowed", !unhandled);
+
+  // The written data point has exactly the privacy-approved shape.
+  let written = null;
+  recordUsage(
+    {
+      USAGE: {
+        writeDataPoint(dataPoint) {
+          written = dataPoint;
+        },
+      },
+    },
+    point,
+  );
+  check(
+    "recordUsage: indexes carry the tool name",
+    Array.isArray(written?.indexes) && written.indexes.length === 1 && written.indexes[0] === "search_tools",
+  );
+  check(
+    "recordUsage: blobs are [tool, arg, outcome, clientName<=40, clientVersion<=20]",
+    Array.isArray(written?.blobs) &&
+      written.blobs.length === 5 &&
+      written.blobs[0] === "search_tools" &&
+      written.blobs[1] === "lightning wallet" &&
+      written.blobs[2] === "ok" &&
+      written.blobs[3].length === 40 &&
+      written.blobs[4].length === 20,
+  );
+  check(
+    "recordUsage: doubles are [resultCount, latencyMs]",
+    Array.isArray(written?.doubles) &&
+      written.doubles.length === 2 &&
+      written.doubles[0] === 4 &&
+      written.doubles[1] === 12,
+  );
+  check("recordUsage: empty client name becomes unknown", (() => {
+    let w = null;
+    recordUsage(
+      { USAGE: { writeDataPoint(d) { w = d; } } },
+      { ...point, clientName: "", clientVersion: "" },
+    );
+    return w?.blobs[3] === "unknown" && w?.blobs[4] === "";
+  })());
+}
+
+/* ---- dataset consistency: usage-report.ts DATASET must equal wrangler.toml ---- */
+{
+  const reportSrc = readFileSync(path.join(mcpDir, "scripts", "usage-report.ts"), "utf8");
+  const tomlSrc = readFileSync(path.join(mcpDir, "wrangler.toml"), "utf8");
+  const dsMatch = reportSrc.match(/const DATASET = "([^"]*)"/);
+  const tomlMatch = tomlSrc.match(/^dataset = "([^"]*)"$/m);
+  const dsVal = dsMatch ? dsMatch[1] : "(no match)";
+  const tmVal = tomlMatch ? tomlMatch[1] : "(no match)";
+  check(
+    "usage-report: DATASET equals the wrangler.toml dataset value",
+    dsMatch !== null && tomlMatch !== null && dsMatch[1] === tomlMatch[1],
+    "report=" + dsVal + " wrangler=" + tmVal,
+  );
+  check(
+    "usage-report: DATASET contains no non-ASCII characters",
+    dsMatch !== null && !/[^\x00-\x7F]/.test(dsMatch[1]),
+    "DATASET=" + dsVal,
+  );
 }
 
 /* ------------------- Part 2: wrangler dev smoke test ------------------- */

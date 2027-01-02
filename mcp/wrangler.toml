@@ -3,3 +3,10 @@ main = "src/index.ts"
 compatibility_date = "2026-12-17"
 compatibility_flags = ["nodejs_compat"]
 routes = [{ pattern = "mcp.satsforbots.com", custom_domain = true }]
+
+# Anonymous usage logging (see src/usage.ts and README "Privacy"). Never deploy
+# without Gerrit's + Charles's review; this binding only starts writing data
+# once the Worker is redeployed by Charles.
+[[analytics_engine_datasets]]
+binding = "USAGE"
+dataset = "satsforbots_mcp_usage"
