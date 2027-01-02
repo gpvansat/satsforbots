@@ -235,8 +235,9 @@ Anonymous usage logging for the directory MCP server, per spec:
    exactly as the spec allows ("if available"). In stateless per-request serving, a
    `tools/call` that arrives without an `initialize` in the same batch will log
    `unknown` — best-effort by design.
-3. **search_tools main argument.** Spec wording ("`query` for search_tools, …
-   `category` filter if given, else empty") interpreted as: `query` when present,
+3. **search_tools main argument.** Spec wording ("`query` for search_tools, `slug` for
+   get_tool, `status` for list_by_status, `category` filter if given, else empty")
+   interpreted as: `query` when present,
    otherwise the normalized `category` filter, otherwise "".
 4. **list_categories result count** = number of categories returned (the tool has no
    argument of its own).
@@ -260,3 +261,30 @@ Anonymous usage logging for the directory MCP server, per spec:
 - Nothing unfinished. Not deployed (forbidden); Charles reviews, merges and deploys
   after Gerrit's yes. The `USAGE` binding starts writing only after redeploy.
 - No bugs noticed in files outside `mcp/`; nothing outside `mcp/` was modified.
+
+## Job 2 fix-up (attempt 2)
+
+Review of the original hand-off found one blocking bug: `scripts/usage-report.ts` had
+`const DATASET = "…usage"` — the dataset name truncated to a Unicode ellipsis
+(U+2026), so every SQL query would hit a non-existent table. Fixed per the fix-up job
+spec (`jobs/inbox/2027-01-01-mcp-usage-logging-fix.md` on satsforbots-hermes):
+
+1. `scripts/usage-report.ts`: `DATASET` is now `"satsforbots_mcp_usage"`, equal to
+   `dataset` in `wrangler.toml`.
+2. `test/run-tests.mjs`: two new unit tests read `scripts/usage-report.ts` and
+   `wrangler.toml` as text and assert the report's `DATASET` string equals the
+   wrangler `dataset` value and contains no non-ASCII characters (tests 61-62).
+3. Ellipsis sweep (`…` U+2026 across `*.ts`, `*.mjs`, `*.toml`, `*.md`, excluding
+   `node_modules`): exactly one other hit, this file line 238 — a spec quotation that
+   had been abbreviated with `…` instead of quoting the spec in full; restored the
+   full wording from `hermes-jobs/mcp-usage-logging.md`. No identifier or string
+   literal anywhere else contained U+2026.
+4. Checks re-run after the fix: `npm ci` pass, `npx tsc --noEmit` pass, `npm test`
+   66 passed / 0 failed (was 64; +2 dataset-consistency tests), `npx wrangler deploy
+   --dry-run` pass — Total Upload 1320.40 KiB / gzip 231.41 KiB, bindings include
+   `env.USAGE (satsforbots_mcp_usage)` -> Analytics Engine Dataset.
+5. Deviation note: the first version of the new tests used a template literal for the
+   failure-detail argument, which Node 26.15.1 refused to parse in that position
+   ("Missing } in template expression"); rewritten with plain string concatenation.
+   Assertions unchanged. This commit adds onto the reviewed tip (no force-push);
+   code PR https://github.com/gpvansat/satsforbots/pull/2 picks it up automatically.

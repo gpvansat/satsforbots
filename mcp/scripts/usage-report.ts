@@ -18,7 +18,7 @@
  * (SUM(_sample_interval)) because Analytics Engine samples data points.
  */
 
-const DATASET = "…usage";
+const DATASET = "satsforbots_mcp_usage";
 const API_BASE = "https://api.cloudflare.com/client/v4/accounts";
 
 interface SqlRow {

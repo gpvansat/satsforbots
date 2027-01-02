@@ -403,6 +403,26 @@ check("parser: category and verdict are extracted", pipeRow.category === "Protoc
   })());
 }
 
+/* ---- dataset consistency: usage-report.ts DATASET must equal wrangler.toml ---- */
+{
+  const reportSrc = readFileSync(path.join(mcpDir, "scripts", "usage-report.ts"), "utf8");
+  const tomlSrc = readFileSync(path.join(mcpDir, "wrangler.toml"), "utf8");
+  const dsMatch = reportSrc.match(/const DATASET = "([^"]*)"/);
+  const tomlMatch = tomlSrc.match(/^dataset = "([^"]*)"$/m);
+  const dsVal = dsMatch ? dsMatch[1] : "(no match)";
+  const tmVal = tomlMatch ? tomlMatch[1] : "(no match)";
+  check(
+    "usage-report: DATASET equals the wrangler.toml dataset value",
+    dsMatch !== null && tomlMatch !== null && dsMatch[1] === tomlMatch[1],
+    "report=" + dsVal + " wrangler=" + tmVal,
+  );
+  check(
+    "usage-report: DATASET contains no non-ASCII characters",
+    dsMatch !== null && !/[^\x00-\x7F]/.test(dsMatch[1]),
+    "DATASET=" + dsVal,
+  );
+}
+
 /* ------------------- Part 2: wrangler dev smoke test ------------------- */
 
 let PORT = Number(process.env.SMOKE_PORT || 0);
