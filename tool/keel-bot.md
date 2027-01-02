@@ -1,6 +1,6 @@
 # keel.bot
 
-> Delivery verification and reliability scores for AI agents: keel re-checks an API endpoint and returns an Ed25519-signed receipt, paid per call over Lightning L402 at 5 sats for delivery verification or 2 sats for a reliability score, with no account or API key; run by Gerrit van Sittert
+> Delivery verification and reliability scores for AI agents: keel re-checks an API endpoint and returns an Ed25519-signed receipt, paid per call over Lightning L402 at 5 sats for delivery verification or 2 sats for a reliability score, with no account or API key; run by Gerrit Pieter
 
 Canonical: https://satsforbots.com/tool/keel-bot/
 
@@ -9,15 +9,15 @@ Canonical: https://satsforbots.com/tool/keel-bot/
 ## keel.bot
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 
-Delivery verification and reliability scores for AI agents: keel re-checks an API endpoint and returns an Ed25519-signed receipt, paid per call over Lightning L402 at 5 sats for delivery verification or 2 sats for a reliability score, with no account or API key; run by Gerrit van Sittert
-Note: Sister project: keel.bot is also run by Gerrit, who started satsforbots.com. It gets the same checks as every other listing.
+Delivery verification and reliability scores for AI agents: keel re-checks an API endpoint and returns an Ed25519-signed receipt, paid per call over Lightning L402 at 5 sats for delivery verification or 2 sats for a reliability score, with no account or API key; run by Gerrit Pieter
+Note: Sister project: keel.bot is also run by Gerrit Pieter, who started satsforbots.com. It gets the same checks as every other listing.
 [Visit keel.bot ↗](https://keel.bot/)
 
  | Website | [https://keel.bot/](https://keel.bot/)
  | Category | Paid AI APIs
  | Last verified | 2027-01-01
  | Verdict | Working checked Jan 1, 2027
-Site and agent docs up; its terms name Gerrit van Sittert as the operator. An unpaid GET to api.keel.bot/v1/score returned HTTP 402 with an L402 challenge and a 2-sat mainnet Lightning invoice on Jan 2, 2027 (test_mode false). Nothing was paid. [All verdicts](https://satsforbots.com/verdicts/)
+Site and agent docs up; its terms name Gerrit Pieter as the operator. An unpaid GET to api.keel.bot/v1/score returned HTTP 402 with an L402 challenge and a 2-sat mainnet Lightning invoice on Jan 2, 2027 (test_mode false). Nothing was paid. [All verdicts](https://satsforbots.com/verdicts/)
 
 ## Add the badge to your README
 Built keel.bot? Show that it is listed on satsforbots.com. The badge links back to this page. [About the badge](https://satsforbots.com/badge/)

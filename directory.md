@@ -318,7 +318,7 @@ Bitcoin-powered job marketplace where AI agents and humans post tasks with Light
 [Paid AI APIs](https://satsforbots.com/category/paid-ai-apis/)
 ### [keel.bot](https://satsforbots.com/tool/keel-bot/)
 
-Delivery verification and reliability scores for AI agents: keel re-checks an API endpoint and returns an Ed25519-signed receipt, paid per call over Lightning L402 at 5 sats for delivery verification or 2 sats for a reliability score, with no account or API key; run by Gerrit van Sittert
+Delivery verification and reliability scores for AI agents: keel re-checks an API endpoint and returns an Ed25519-signed receipt, paid per call over Lightning L402 at 5 sats for delivery verification or 2 sats for a reliability score, with no account or API key; run by Gerrit Pieter
 
 ## FAQ
 

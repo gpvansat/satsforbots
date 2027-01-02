@@ -248,7 +248,7 @@
     ],
     "keel-bot": [
       "Working",
-      "Site and agent docs up; its terms name Gerrit van Sittert as the operator. An unpaid GET to api.keel.bot/v1/score returned HTTP 402 with an L402 challenge and a 2-sat mainnet Lightning invoice on Jan 2, 2027 (test_mode false). Nothing was paid."
+      "Site and agent docs up; its terms name Gerrit Pieter as the operator. An unpaid GET to api.keel.bot/v1/score returned HTTP 402 with an L402 challenge and a 2-sat mainnet Lightning invoice on Jan 2, 2027 (test_mode false). Nothing was paid."
     ]
   }
 }
